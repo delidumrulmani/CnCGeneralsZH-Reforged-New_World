@@ -1409,7 +1409,12 @@ void WeaponTemplate::trimOldHistoricDamage() const
 	if (m_historicDamage.empty())
 		return;
 
-	const UnsignedInt expirationFrame = TheGameLogic->getFrame() - m_historicBonusTime;
+	// in a match's first moments no hit can be too old yet, and the unsigned difference would wrap round
+	// and drop them all
+	const UnsignedInt now = TheGameLogic->getFrame(), window = m_historicBonusTime;
+	if (now < window)
+		return;
+	const UnsignedInt expirationFrame = now - window;
 
 	HistoricWeaponDamageList::iterator it = m_historicDamage.begin();
 	while (it != m_historicDamage.end())
