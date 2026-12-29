@@ -12,6 +12,7 @@ or sponsored by Electronic Arts Inc.
 | The released source code (commit `49843ea4`, 2025-02-27) | Electronic Arts Inc. | GPL-3.0-or-later, with EA's additional terms |
 | The upstream fork, CnCGeneralsZH-Reforged (2026) | Olcay Seygan | GPL-3.0-or-later, as a modification of EA's release |
 | The macOS and Linux port on this branch (2026) | İlyas Akın | GPL-3.0-or-later, as a modification of the above |
+| NewWorld (2026): `NW/`, `kurulum/`, `motor.patch`, `README.md` and the engine changes in `motor.patch` | Delidumrul | GPL-3.0-or-later, as a modification of the above |
 | The 3D grass, leafy shrubs and tree canopy look from Generals Modernized (2026): `GrassArt.h`, `GrassDetail.h`, `ShrubArt.h`, `leafshader.h` and the code around them | Richard Louie Orilla | GPL-3.0-or-later, as a modification of the above |
 
 The additional terms in LICENSE.md apply to the whole program, including every modification.
@@ -29,6 +30,9 @@ The additional terms in LICENSE.md apply to the whole program, including every m
 - `GeneralsMD/Code/Tools/license-headers.py --check` verifies all of the above.
 
 Files that upstream added or changed carry upstream's own notices, which this port does not alter.
+
+NewWorld changes engine files; each change is in the git history and in `motor.patch`, dated 2026. The origin of its models, textures,
+panels, maps and voices is in `NW/VARLIKLAR.md`. The main branch shows only NewWorld's own and changed files; the complete source is at the source tag.
 
 ## Trademarks
 

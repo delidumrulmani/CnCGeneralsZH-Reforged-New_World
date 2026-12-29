@@ -1,0 +1,156 @@
+MAP:NW_Kosovo01
+"Kosova 01 - İlk Mevzi"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K01_Prolog1
+"Anlatıcı: Bir kış sabahı. Kosova'dan çok uzakta, sıradan bir lojistik deposu."
+END
+
+MAP:NW_K01_Prolog2
+"Yüzbaşı Mehmet: Yüz kırk dört battaniye... yüz kırk üç. Yine biri eksik."
+END
+
+MAP:NW_K01_Prolog3
+"Astsubay Selim: Yüzbaşım, Albay Ahmet sizi arıyor. Acil dedi."
+END
+
+MAP:NW_K01_Prolog4
+"Albay Ahmet (telsiz): Mehmet, rutin işleri bırak. Kosova'da terk edilmiş sandığımız bir üsten sinyal aldık."
+END
+
+MAP:NW_K01_Prolog5
+"Albay Ahmet (telsiz): Seni helikopterle alıyorlar. Yarım saatin var."
+END
+
+MAP:NW_K01_Prolog6
+"Yüzbaşı Mehmet: Emredersiniz komutanım."
+END
+
+MAP:NW_K01_Prolog7
+"Albay Ahmet (telsiz): Sen sadece ayakta kal evlat."
+END
+
+MAP:NW_K01_Prolog8
+"Astsubay Selim: Ben de geliyorum yüzbaşım. Sizi tek başına bırakmam."
+END
+
+MAP:NW_K01_Prolog9
+"Yüzbaşı Mehmet: Aşağıdaki köylerde bacalardan duman çıkmıyordu."
+END
+
+MAP:NW_K01_Hikaye1
+"Anlatıcı: Kosova sınır vadisi, karlı ve sisli bir kış gecesi."
+END
+
+MAP:NW_K01_Hikaye2
+"Anlatıcı: Sırp milisleri ve paramiliter unsurlar bölgeyi abluka altına almış,"
+END
+
+MAP:NW_K01_Hikaye3
+"Anlatıcı: sivil sığınaklarına giden tek geçiş güzergâhı olan harabe Yugoslav sınır karargâhını ele geçirmek üzere harekete geçmiştir."
+END
+
+MAP:NW_K01_Hikaye4
+"Anlatıcı: Yüzbaşı Mehmet ve timi karargâhı savunmakla görevlendirilir."
+END
+
+MAP:NW_K01_Brifing1
+"Albay Ahmet (telsiz): Mehmet, sesim geliyor mu? Sahaya ayak bastığını biliyorum. Kosova'da durum bildiğinden de vahim."
+END
+
+MAP:NW_K01_Brifing2
+"Albay Ahmet (telsiz): Sırp birlikleri ve paramiliter gruplar sivil halkı kıskaca almış durumda."
+END
+
+MAP:NW_K01_Brifing3
+"Albay Ahmet (telsiz): NATO müdahale kararı alana kadar o masum insanların tek güvencesi sensin ve timin."
+END
+
+MAP:NW_K01_Brifing4
+"Albay Ahmet (telsiz): Bölgedeki yerel temas noktalarıyla irtibata geç. Allah yardımcınız olsun."
+END
+
+MAP:NW_K01_BrifingYanit1
+"Yüzbaşı Mehmet: Anlaşıldı albayım. Türk özel kuvvetleri sahada."
+END
+
+MAP:NW_K01_BrifingYanit2
+"Yüzbaşı Mehmet: Son sivil güvenliğe kavuşana kadar mevziyi terk etmek yok. Tamam."
+END
+
+MAP:NW_K01_BrifingArben1
+"Albay Ahmet (telsiz): Mehmet, yerel halk haklı. O karargâh stratejik bir kapı."
+END
+
+MAP:NW_K01_BrifingArben2
+"Albay Ahmet (telsiz): Derhal komuta merkezini kur, barikatları güçlendir ve ilk taarruz dalgasına karşı hattı tut."
+END
+
+MAP:NW_K01_Ahmet1
+"Albay Ahmet (telsiz): Mehmet, beni duyuyor musun? Sırp milisleri destek hatlarımızı kesti. İkmal yok, takviye yok."
+END
+
+MAP:NW_K01_Mehmet1
+"Yüzbaşı Mehmet: Burası bir üs mü? Yarısı yıkılmış."
+END
+
+MAP:NW_K01_Selim1
+"Astsubay Selim: Duvarlarda ABD işaretleri var yüzbaşım. Ama içeride kimse yok."
+END
+
+MAP:NW_K01_Ahmet2
+"Albay Ahmet (telsiz): O üs son noktamız. Düşerse Kosovalılar yalnız kalır. Son umut sensin."
+END
+
+MAP:NW_K01_Mehmet2
+"Yüzbaşı Mehmet: Elimde ne var komutanım?"
+END
+
+MAP:NW_K01_Ahmet3
+"Albay Ahmet (telsiz): Üssün kalıntıları, biraz kaynak ve sen."
+END
+
+MAP:NW_K01_Hedef
+"Görev: Ranger'larınla harabe binaları ele geçir ve 15 düşman dalgasını püskürt."
+END
+
+MAP:NW_K01_UsAlindi
+"Karargâh ele geçirildi. Nakit Ödülü etkin: öldürdüğün her düşman para kazandırır."
+END
+
+MAP:NW_K01_Dalga1
+"Astsubay Selim: Yüzbaşım, ufukta toz bulutu! Geliyorlar."
+END
+
+MAP:NW_K01_Selim2
+"Astsubay Selim: Yüzbaşım, bu kez motor sesi var! Araçlar geliyor."
+END
+
+MAP:NW_K01_Mehmet3
+"Yüzbaşı Mehmet: Bunlar ABD araçları! Üstelik yanlarında Çin yapımı olanlar da var. Nasıl ele geçirdiler?"
+END
+
+MAP:NW_K01_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K01_Zafer
+"Albay Ahmet (telsiz): Üs ayakta. İyi iş çıkardın Mehmet. Ama bu daha başlangıç. Kuzeyde bir okul var ve içinde sığınan insanlar."
+END
+
+MAP:NW_K01_Yenilgi
+"Albay Ahmet (telsiz): Mehmet, üs düştü! Toparlan, yeniden deneyeceğiz."
+END
+
+MAP:NW_K01_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+

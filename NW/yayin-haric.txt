@@ -1,0 +1,4 @@
+# -Yayin kurulumunda kopyalanmaz: hicbir yerden anilmayan varliklar. test/denetle_yayin.py --liste uretti.
+Art/Textures/NWTank.tga
+Art/Textures/NWTankResim.tga
+Art/W3D/NWTank.w3d

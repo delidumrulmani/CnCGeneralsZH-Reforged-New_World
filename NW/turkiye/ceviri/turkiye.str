@@ -1,0 +1,257 @@
+// Türkiye takımı -> Data\Patch.str (her dilde bulunur)
+
+INI:FactionTurkiye
+"Türkiye"
+END
+
+SIDE:Turkiye
+"Türkiye"
+END
+
+TOOLTIP:NWTurkiyeStrateji
+"Türkiye sağlam bir üs, zırhlı araçlar ve mühendislerin ürettiği düzenli gelirle savaşır"
+END
+
+GUI:NWTurkiyeOzellikler
+"Ar-Ge Merkezi \n Savunma Sanayi Tesisi \n Kirpi \n Kaplan STA \n Korkut \n Gözcü İHA"
+END
+
+OBJECT:TurkiyeCommandCenter
+"Komuta Kontrol Merkezi"
+END
+
+CONTROLBAR:ConstructTurkiyeCommandCenter
+"Komuta K&ontrol Merkezi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeCommandCenter
+"Construction Dozer ve Engineer üretir, radar sağlar"
+END
+
+OBJECT:TurkiyePowerPlant
+"Enerji Santrali"
+END
+
+CONTROLBAR:ConstructTurkiyePowerPlant
+"E&nerji Santrali"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyePowerPlant
+"Üsse enerji sağlar \n \n Sağlanan Enerji: 5"
+END
+
+OBJECT:TurkiyeBarracks
+"Kışla"
+END
+
+CONTROLBAR:ConstructTurkiyeBarracks
+"&Kışla"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeBarracks
+"Piyade üretir ve iyileştirir"
+END
+
+OBJECT:TurkiyeSupplyCenter
+"Lojistik Merkezi"
+END
+
+CONTROLBAR:ConstructTurkiyeSupplyCenter
+"&Lojistik Merkezi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeSupplyCenter
+"Autonomous Supply Truck üretir, toplanan kaynağı teslim alır"
+END
+
+OBJECT:TurkiyeWarFactory
+"Zırhlı Araç Tesisi"
+END
+
+CONTROLBAR:ConstructTurkiyeWarFactory
+"&Zırhlı Araç Tesisi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeWarFactory
+"Zırhlı araç üretir ve onarır"
+END
+
+OBJECT:TurkiyeResearchCenter
+"Ar-Ge Merkezi"
+END
+
+CONTROLBAR:ConstructTurkiyeResearchCenter
+"A&r-Ge Merkezi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeResearchCenter
+"İçine en fazla 10 Engineer girer; her biri aynı düzenli geliri sağlar. Bina yıkılırsa içindekiler ölür"
+END
+
+OBJECT:TurkiyeVehicleDozer
+"Construction Dozer"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleDozer
+"Construction &Dozer"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleDozer
+"Bina kurar, onarır ve mayın temizler"
+END
+
+OBJECT:TurkiyeInfantryEngineer
+"Engineer"
+END
+
+CONTROLBAR:ConstructTurkiyeInfantryEngineer
+"&Engineer"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeInfantryEngineer
+"Ar-Ge Merkezi içinde düzenli gelir sağlar. Savaşamaz"
+END
+
+OBJECT:TurkiyeVehicleSupplyTruck
+"Autonomous Supply Truck"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleSupplyTruck
+"&Autonomous Supply Truck"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleSupplyTruck
+"Kaynak noktalarından Lojistik Merkezi'ne kaynak taşır"
+END
+
+OBJECT:TurkiyeInfantryRifleman
+"Rifleman"
+END
+
+CONTROLBAR:ConstructTurkiyeInfantryRifleman
+"&Rifleman"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeInfantryRifleman
+"Çok yönlü piyade; geliştirmeyle bina ele geçirir \n \n Güçlü: piyade \n Zayıf: araçlar"
+END
+
+OBJECT:TurkiyeVehicleMRAP
+"Mine-Resistant Carrier"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleMRAP
+"&Mine-Resistant Carrier"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleMRAP
+"5 piyade taşır; içindekiler ateş edebilir \n \n Güçlü: piyade \n Zayıf: tanklar"
+END
+
+OBJECT:TurkiyeVehicleTankDestroyer
+"Tank Destroyer"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleTankDestroyer
+"Tank &Destroyer"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleTankDestroyer
+"Uzun menzilli tanksavar füzesi atar \n \n Güçlü: tanklar, araçlar \n Zayıf: piyade, hava birimleri"
+END
+
+OBJECT:TurkiyeVehicleAirDefense
+"Low-Altitude AA Vehicle"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleAirDefense
+"Low-Altitude &AA Vehicle"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleAirDefense
+"Hızlı atışlı uçaksavar topu \n \n Güçlü: hava birimleri, piyade \n Zayıf: tanklar"
+END
+
+UPGRADE:TurkiyeInfantryRifle
+"MPT Tüfeği"
+END
+
+CONTROLBAR:UpgradeTurkiyeInfantryRifle
+"&MPT Tüfeği"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeInfantryRifle
+"Kazanç: Rifleman yeni tüfek alır; hasarı ve menzili yaklaşık yüzde 15 artar \n Bedel: fiyatı yüzde 9 artar"
+END
+
+UPGRADE:TurkiyeAdvancedTargeting
+"Gelişmiş Hedefleme"
+END
+
+CONTROLBAR:UpgradeTurkiyeAdvancedTargeting
+"&Gelişmiş Hedefleme"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAdvancedTargeting
+"Kaplan STA menzilini beşte bir artırır"
+END
+
+UPGRADE:TurkiyeDomesticProduction
+"Yerli Üretim"
+END
+
+CONTROLBAR:UpgradeTurkiyeDomesticProduction
+"&Yerli Üretim"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeDomesticProduction
+"Piyade ve araç maliyetini onda bir düşürür. Komuta Kontrol Merkezi ya da Savunma Sanayi Tesisi ayakta kaldıkça sürer"
+END
+
+OBJECT:TurkiyeDefenseIndustry
+"Savunma Sanayi Tesisi"
+END
+
+CONTROLBAR:ConstructTurkiyeDefenseIndustry
+"&Savunma Sanayi Tesisi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeDefenseIndustry
+"Geliştirmeleri araştırır"
+END
+
+OBJECT:TurkiyeArmoredEmplacement
+"Zırhlı Mevzi"
+END
+
+CONTROLBAR:ConstructTurkiyeArmoredEmplacement
+"Zırhlı Me&vzi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeArmoredEmplacement
+"5 piyade siper alır ve içeriden ateş eder. Enerji gerektirmez \n \n Güçlü: içindeki piyadeye bağlı \n Zayıf: topçu"
+END
+
+OBJECT:TurkiyeAntiTankEmplacement
+"Tank Avcısı Mevzii"
+END
+
+CONTROLBAR:ConstructTurkiyeAntiTankEmplacement
+"&Tank Avcısı Mevzii"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeAntiTankEmplacement
+"Tanksavar füzesi atar. Enerji gerektirir \n \n Güçlü: tanklar, araçlar \n Zayıf: piyade, hava birimleri"
+END
+
+OBJECT:TurkiyeLowAltitudeTower
+"Alçak İrtifa Kulesi"
+END
+
+CONTROLBAR:ConstructTurkiyeLowAltitudeTower
+"&Alçak İrtifa Kulesi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeLowAltitudeTower
+"Hızlı atışlı uçaksavar topu. Enerji gerektirir \n \n Güçlü: hava birimleri \n Zayıf: kara birimlerine ateş edemez"
+END

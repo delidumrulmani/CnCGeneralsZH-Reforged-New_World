@@ -1,0 +1,5 @@
+# taraf  yapi  X  Y  aci   (paket.ps1: AIData.ini SkirmishBuildList sonuna eklenir)
+GLA GLAResearchLab 450 600 -135
+GLAToxinGeneral Chem_GLAResearchLab 450 600 -135
+GLADemolitionGeneral Demo_GLAResearchLab 450 600 -135
+GLAStealthGeneral Slth_GLAResearchLab 450 600 -135

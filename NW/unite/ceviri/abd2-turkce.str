@@ -1,0 +1,251 @@
+OBJECT:NWCruiseSalvo
+"Seyir Füzesi Salvosu"
+END
+
+OBJECT:ParticleCannon
+"Seyir Füzesi Salvosu"
+END
+
+CONTROLBAR:ConstructNWCruiseSalvo
+"Seyir &Füzesi Salvosu"
+END
+
+CONTROLBAR:ConstructAmericaParticleCannonUplink
+"Seyir &Füzesi Salvosu"
+END
+
+CONTROLBAR:ToolTipConstructNWCruiseSalvo
+"Harita kenarından gelen sekiz seyir füzesi hedefin çevresine dağılarak düşer. Füzeler engellenemez \n Bedeli: atıştan sonra hedef değiştirilemez \n \n Harcanan Enerji: 10 \n Geri Sayım: 4:00"
+END
+
+CONTROLBAR:NWCruiseSalvo
+"Seyir &Füzesi Salvosu"
+END
+
+CONTROLBAR:NWCruiseSalvoShortcut
+"Seyir Füzesi Salvosu"
+END
+
+CONTROLBAR:FireParticleUplinkCannon
+"Seyir &Füzesi Salvosu"
+END
+
+CONTROLBAR:FireParticleUplinkCannonShortcut
+"Seyir Füzesi Salvosu"
+END
+
+CONTROLBAR:ToolTipNWCruiseSalvo
+"Seçilen bölgeye sekiz seyir füzesi yollar. İlki tam ortaya, ötekiler çevresine düşer \n Bölgedeki dost birlikler de zarar görür"
+END
+
+GUI:SuperweaponParticleUplinkCannon
+"Seyir Füzesi Salvosu"
+END
+
+GUI:SupW_SuperweaponParticleUplinkCannon
+"Seyir Füzesi Salvosu"
+END
+
+GUI:SuperweaponParticleUplinkCannon_Short
+"Seyir F."
+END
+
+GUI:SupW_SuperweaponParticleUplinkCannon_Short
+"Seyir F."
+END
+
+GUI:Lazr_SuperweaponParticleUplinkCannon_Short
+"Seyir F."
+END
+
+CONTROLBAR:ToolTipSuperweaponTalent10B
+"Üs savunmaları daha hızlı onarılır; SR-72 ve Humvee'ler çatışma dışında kendini tamir eder."
+END
+
+CONTROLBAR:ToolTipSuperweaponTalent10A
+"Seyir Füzesi Salvosu yüzde 15 daha ucuza inşa edilir."
+END
+
+OBJECT:NWRailTank
+"Railgun Tank"
+END
+
+OBJECT:Lazr_Tank
+"Railgun Tank"
+END
+
+CONTROLBAR:ConstructNWRailTank
+"&Railgun Tank"
+END
+
+CONTROLBAR:Lazr_ConstructAmericaTankCrusader
+"&Railgun Tank"
+END
+
+CONTROLBAR:ToolTipConstructNWRailTank
+"Railgun taşıyan ana muharebe tankı. Atışı anında isabet eder \n Bedeli: 1 enerji harcar, üssün enerjisi yetmezse durur \n \n Güçlü: araçlar, binalar \n Zayıf: hava araçları, füzeli piyade"
+END
+
+OBJECT:NWRailDefense
+"Railgun Savunma Kulesi"
+END
+
+OBJECT:Lazr_PatriotBattery
+"Railgun Savunma Kulesi"
+END
+
+CONTROLBAR:ConstructNWRailDefense
+"Railgun &Savunma Kulesi"
+END
+
+CONTROLBAR:Lazr_ConstructAmericaPatriotBattery
+"Railgun &Savunma Kulesi"
+END
+
+CONTROLBAR:ToolTipConstructNWRailDefense
+"Hızlı atış yapan railgun kulesi. Kara ve hava hedeflerini vurur, yakındaki kuleler birbirine yardım eder \n Bedeli: enerji yetmezse kapanır \n \n Güçlü: araçlar, piyade, hava araçları \n Zayıf: topçular \n \n Harcanan Enerji: 5"
+END
+
+CONTROLBAR:ConstructNWLrrc
+"&LRRC"
+END
+
+CONTROLBAR:ToolTipConstructNWLrrc
+"Uzun menzilli railgun topçusu. Tek tek attığı ağır mermiler engellerin üstünden aşıp tankların erişemediği uzaklığa düşer \n Bedeli: dibindeki hedefe ateş edemez, füze düşüremez \n Strateji Merkezi gerektirir \n \n Güçlü: binalar, üs savunmaları \n Zayıf: hava araçları, yanına sokulan birlikler"
+END
+
+HELP:LaserTank-01
+"İPUCU: \n Railgun Tank kullanırken ek Enerji Santralleri kurun \n Enerji düşükken hareket edemez ve ateş edemezler"
+END
+
+HELP:LaserDefenseTurret-01
+"İPUCU: \n Railgun Savunma Kuleleri güçlüdür ama ek enerji gerektirir"
+END
+
+CONTROLBAR:ToolTipLaserTalent7A
+"Railgun Tank'ların canı beşte bir artar, 480'den 576'ya."
+END
+
+SCIENCE:LaserTalent7A
+"Railgun Tank Zırhı"
+END
+
+SCIENCE:LaserTalent7AShort
+"Railgun Tank'lar sağlam"
+END
+
+CONTROLBAR:ToolTipLaserTalent8A
+"Railgun Savunma Kuleleri 1000 yerine 1300 can taşır."
+END
+
+SCIENCE:LaserTalent8AShort
+"Railgun Kuleleri sağlam"
+END
+
+CONTROLBAR:ToolTipLaserTalent8B
+"Railgun Tank'lar yüzde 15 daha hızlı gider ve çatışma dışında kendi kendini tamir eder."
+END
+
+SCIENCE:LaserTalent8B
+"Railgun Tank Motoru"
+END
+
+SCIENCE:LaserTalent8BShort
+"Railgun Tank yüzde 15 hız + kendi tamir"
+END
+
+CONTROLBAR:ToolTipLaserTalent10A
+"Railgun Tank'lar Savaş Fabrikasından Elit olarak çıkar."
+END
+
+SCIENCE:LaserTalent10AShort
+"Railgun Tank Elit doğar"
+END
+
+CONTROLBAR:ToolTipLaserTalent10B
+"Railgun Savunma Kuleleri ve Ateş Üsleri yüzde 30 ucuza çıkar, 1000 yerine 700. Bir Komuta Merkezi, Kışla, Savaş Fabrikası ya da Dozer ayakta kaldıkça sürer."
+END
+
+OBJECT:NWStryker
+"Stryker"
+END
+
+CONTROLBAR:ConstructNWStryker
+"Str&yker"
+END
+
+CONTROLBAR:ToolTipConstructNWStryker
+"Hızlı, tekerlekli hafif tank. Humvee'den sağlam \n Bedeli: zırhı ve topu Abrams'tan zayıf \n \n Güçlü: hafif araçlar, binalar \n Zayıf: hava araçları, tanklar, füzeli piyade"
+END
+
+OBJECT:NWSentinel
+"Sentinel"
+END
+
+CONTROLBAR:ConstructNWSentinel
+"Sent&inel"
+END
+
+CONTROLBAR:ToolTipConstructNWSentinel
+"Araçlara ve uçaklara roket atan kara dronu. Dururken gizlidir, gizli birlikleri tespit eder \n Bedeli: Sentry Drone'dan yüzde 15 pahalı; Sentry Drone silah yükseltmesi alınana kadar silahsızdır \n \n Güçlü: tanklar, hava araçları \n Zayıf: piyade"
+END
+
+OBJECT:NWSpecialForces
+"Özel Kuvvetler"
+END
+
+CONTROLBAR:ConstructNWSpecialForces
+"Özel &Kuvvetler"
+END
+
+CONTROLBAR:ToolTipConstructNWSpecialForces
+"Seçkin piyade: Ranger'dan sağlam, hızlı ve etkili. Sersemletici bombaları baştan hazırdır \n Bedeli: Ranger'dan yüzde 30 pahalı \n Strateji Merkezi gerektirir \n \n Güçlü: piyade, garnizonlar \n Zayıf: tanklar"
+END
+
+TOOLTIP:BattleHonorApocalypse
+"Kıyamet Nişanı \n Oyuncu tek oyunculu ya da çevrimiçi çok oyunculu bir oyunda Seyir Füzesi Salvosu, Nükleer Füze ve SCUD Fırtınası inşa etti"
+END
+
+TOOLTIP:BattleHonorApocalypseDisabled
+"Kıyamet Madalyası \n Bu madalyayı kazanmak için Seyir Füzesi Salvosu, Nükleer Füze ve SCUD Fırtınası inşa edin"
+END
+
+TOOLTIP:LimitSuperweapons
+"Seyir Füzesi Salvosu, Scud Fırtınası gibi yapıları oyuncu başına bir taneyle sınırlamak için işaretleyin"
+END
+
+MAP:MD-CHI05_PartCannon_Detected
+"UYARI: \n Seyir Füzesi Salvosu tespit edildi"
+END
+
+MAP:MD-CHI05_Hint01
+"İPUCU: \n Saldırımızı ABD üssünde toplamalıyız \n Seyir Füzesi Salvolarını ortadan kaldırmalıyız"
+END
+
+MDGLA03:InfoMissionObjective01
+"GÖREV HEDEFİ #1: \n Doğudaki ABD Seyir Füzesi Salvosunu ele geçirin"
+END
+
+MDGLA03:Info-GotPowerPlants-01
+"GELEN MESAJ: \n Seyir Füzesi Salvosu artık çalışıyor \n Onu ve Enerji Santrallerimizi canımız pahasına savunmalıyız"
+END
+
+MDGLA03:Lose-ParticleCannonDestroyed-01
+"GELEN MESAJ: \n Seyir Füzesi Salvosu olmadan Uçak Gemisini yok edemezsiniz \n Yenildiniz, General. Bu seferlik"
+END
+
+MDGLA03:Help-UseParticleCannon-01
+"UYARI: \n Bu bölge sıkı savunuluyor gibi \n Seyir Füzesi Salvosu savunmayı yarmamıza yardım edebilir"
+END
+
+MDGLA03:Help-FewPowerPlants-02
+"UYARI: \n Enerji Santrallerinin neredeyse tamamı yok edildi \n Seyir Füzesi Salvosunu ateşlemek için birini elde tutun"
+END
+
+MDGLA03:Help-AttackingParticleCannon-01
+"GELEN MESAJ: \n Uçak gemisini yok etmek için bu Seyir Füzesi Salvosuna ihtiyacımız var \n Yok edilmesine izin vermeyin"
+END
+
+MDGLA03:Help-FindParticleCannon-01
+"İPUCU: \n Seyir Füzesi Salvosunu ele geçirin"
+END

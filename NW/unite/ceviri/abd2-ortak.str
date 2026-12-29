@@ -1,0 +1,203 @@
+OBJECT:NWCruiseSalvo
+"Cruise Missiles Salvo"
+END
+
+OBJECT:ParticleCannon
+"Cruise Missiles Salvo"
+END
+
+CONTROLBAR:ConstructNWCruiseSalvo
+"Cruise &Missiles Salvo"
+END
+
+CONTROLBAR:ConstructAmericaParticleCannonUplink
+"Cruise &Missiles Salvo"
+END
+
+CONTROLBAR:ToolTipConstructNWCruiseSalvo
+"Eight cruise missiles fly in from the edge of the map and spread over the target. They cannot be intercepted \n In return: the blast lands where you aimed, it cannot be steered \n \n Power used: 10 \n Recharge: 4:00"
+END
+
+CONTROLBAR:NWCruiseSalvo
+"Cruise &Missiles Salvo"
+END
+
+CONTROLBAR:NWCruiseSalvoShortcut
+"Cruise Missiles Salvo"
+END
+
+CONTROLBAR:FireParticleUplinkCannon
+"Cruise &Missiles Salvo"
+END
+
+CONTROLBAR:FireParticleUplinkCannonShortcut
+"Cruise Missiles Salvo"
+END
+
+CONTROLBAR:ToolTipNWCruiseSalvo
+"Launches eight cruise missiles at the chosen area. The first hits the center, the others land around it \n Friendly units in the area are hit too"
+END
+
+GUI:SuperweaponParticleUplinkCannon
+"Cruise Missiles Salvo"
+END
+
+GUI:SupW_SuperweaponParticleUplinkCannon
+"Cruise Missiles Salvo"
+END
+
+GUI:SuperweaponParticleUplinkCannon_Short
+"Cruise"
+END
+
+GUI:SupW_SuperweaponParticleUplinkCannon_Short
+"Cruise"
+END
+
+GUI:Lazr_SuperweaponParticleUplinkCannon_Short
+"Cruise"
+END
+
+CONTROLBAR:ToolTipSuperweaponTalent10B
+"Base defenses repair faster, and SR-72s and Humvees repair themselves out of combat."
+END
+
+CONTROLBAR:ToolTipSuperweaponTalent10A
+"Cruise Missiles Salvos cost 15 percent less to build."
+END
+
+OBJECT:NWRailTank
+"Railgun Tank"
+END
+
+OBJECT:Lazr_Tank
+"Railgun Tank"
+END
+
+CONTROLBAR:ConstructNWRailTank
+"&Railgun Tank"
+END
+
+CONTROLBAR:Lazr_ConstructAmericaTankCrusader
+"&Railgun Tank"
+END
+
+CONTROLBAR:ToolTipConstructNWRailTank
+"Main battle tank with a railgun. Its shot hits at once, without a shell in flight \n In return: it draws 1 power and stops when your base runs low \n \n Strong vs: vehicles, structures \n Weak vs: aircraft, missile infantry"
+END
+
+OBJECT:NWRailDefense
+"Railgun Defense"
+END
+
+OBJECT:Lazr_PatriotBattery
+"Railgun Defense"
+END
+
+CONTROLBAR:ConstructNWRailDefense
+"Railgun &Defense"
+END
+
+CONTROLBAR:Lazr_ConstructAmericaPatriotBattery
+"Railgun &Defense"
+END
+
+CONTROLBAR:ToolTipConstructNWRailDefense
+"Base defense with a fast railgun. Fires at ground and air targets; nearby towers help each other \n In return: it shuts down when power runs low \n \n Strong vs: vehicles, infantry, aircraft \n Weak vs: artillery \n \n Power used: 5"
+END
+
+CONTROLBAR:ConstructNWLrrc
+"&LRRC"
+END
+
+CONTROLBAR:ToolTipConstructNWLrrc
+"Long-range artillery with a railgun. Lobs single heavy shells far over obstacles, beyond the reach of tanks \n In return: it cannot fire at close targets and does not shoot down missiles \n Requires the Strategy Center \n \n Strong vs: structures, base defenses \n Weak vs: aircraft, units that get close"
+END
+
+HELP:LaserTank-01
+"TIP: \n Build extra Power Plants when you use Railgun Tanks \n Without power they can neither move nor fire"
+END
+
+HELP:LaserDefenseTurret-01
+"TIP: \n Railgun Defenses are strong but need extra power"
+END
+
+CONTROLBAR:ToolTipLaserTalent7A
+"Railgun Tanks take a fifth more damage before they die, 480 to 576."
+END
+
+SCIENCE:LaserTalent7A
+"Railgun Tank Armour"
+END
+
+SCIENCE:LaserTalent7AShort
+"Railgun Tanks tougher"
+END
+
+CONTROLBAR:ToolTipLaserTalent8A
+"Railgun Defenses stand 1300 instead of 1000."
+END
+
+SCIENCE:LaserTalent8AShort
+"Railgun Defenses tougher"
+END
+
+CONTROLBAR:ToolTipLaserTalent8B
+"Railgun Tanks move 15 percent faster and repair themselves out of combat."
+END
+
+SCIENCE:LaserTalent8B
+"Railgun Tank Engines"
+END
+
+SCIENCE:LaserTalent8BShort
+"Railgun Tanks +15% speed + self-repair"
+END
+
+CONTROLBAR:ToolTipLaserTalent10A
+"Railgun Tanks leave the War Factory as Elite units."
+END
+
+SCIENCE:LaserTalent10AShort
+"Railgun Tanks built as Elite"
+END
+
+CONTROLBAR:ToolTipLaserTalent10B
+"Railgun Defenses and Fire Bases cost 30 percent less, 700 instead of 1000, for as long as you have a Command Center, a Barracks, a War Factory or a Dozer left."
+END
+
+OBJECT:NWStryker
+"Stryker"
+END
+
+CONTROLBAR:ConstructNWStryker
+"Str&yker"
+END
+
+CONTROLBAR:ToolTipConstructNWStryker
+"Fast wheeled light tank. Tougher than the Humvee \n In return: lighter armor and a weaker gun than the Abrams \n \n Strong vs: light vehicles, structures \n Weak vs: aircraft, tanks, missile infantry"
+END
+
+OBJECT:NWSentinel
+"Sentinel"
+END
+
+CONTROLBAR:ConstructNWSentinel
+"Sent&inel"
+END
+
+CONTROLBAR:ToolTipConstructNWSentinel
+"Ground drone that fires rockets at vehicles and aircraft. Hidden while it stands still, detects stealth units \n In return: 15 percent dearer than the Sentry Drone; unarmed until the Sentry Drone Gun upgrade \n \n Strong vs: tanks, aircraft \n Weak vs: infantry"
+END
+
+OBJECT:NWSpecialForces
+"Special Forces"
+END
+
+CONTROLBAR:ConstructNWSpecialForces
+"Special &Forces"
+END
+
+CONTROLBAR:ToolTipConstructNWSpecialForces
+"Elite infantry: tougher, faster and harder hitting than the Ranger. Carries Flash-Bang Grenades from the start \n In return: 30 percent dearer than the Ranger \n Requires the Strategy Center \n \n Strong vs: infantry, garrisons \n Weak vs: tanks"
+END

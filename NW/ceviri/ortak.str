@@ -1,0 +1,899 @@
+MAP:NW_Kosovo01
+"Kosova 01 - İlk Mevzi"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K01_Hedef
+"Görev: Ranger'larınla harabe binaları ele geçir ve 15 düşman dalgasını püskürt."
+END
+
+MAP:NW_K01_UsAlindi
+"Karargâh ele geçirildi. Nakit Ödülü etkin: öldürdüğün her düşman para kazandırır."
+END
+
+MAP:NW_K01_Dalga1
+"Astsubay Selim: Yüzbaşım, ufukta toz bulutu! Geliyorlar."
+END
+
+MAP:NW_K01_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K01_Prolog1
+"Anlatıcı: Bir kış sabahı. Kosova'dan çok uzakta, sıradan bir lojistik deposu."
+END
+
+MAP:NW_K01_Prolog2
+"Yüzbaşı Mehmet: Yüz kırk dört battaniye... yüz kırk üç. Yine biri eksik."
+END
+
+MAP:NW_K01_Prolog3
+"Astsubay Selim: Yüzbaşım, Albay Ahmet sizi arıyor. Acil dedi."
+END
+
+MAP:NW_K01_Prolog4
+"Albay Ahmet (telsiz): Mehmet, rutin işleri bırak. Kosova'da terk edilmiş sandığımız bir üsten sinyal aldık."
+END
+
+MAP:NW_K01_Prolog5
+"Albay Ahmet (telsiz): Seni helikopterle alıyorlar. Yarım saatin var."
+END
+
+MAP:NW_K01_Prolog6
+"Yüzbaşı Mehmet: Emredersiniz komutanım."
+END
+
+MAP:NW_K01_Prolog7
+"Albay Ahmet (telsiz): Sen sadece ayakta kal evlat."
+END
+
+MAP:NW_K01_Prolog8
+"Astsubay Selim: Ben de geliyorum yüzbaşım. Sizi tek başına bırakmam."
+END
+
+MAP:NW_K01_Prolog9
+"Yüzbaşı Mehmet: Aşağıdaki köylerde bacalardan duman çıkmıyordu."
+END
+
+MAP:NW_K01_Hikaye1
+"Anlatıcı: Kosova sınır vadisi, karlı ve sisli bir kış gecesi."
+END
+
+MAP:NW_K01_Hikaye2
+"Anlatıcı: Sırp milisleri ve paramiliter unsurlar bölgeyi abluka altına almış,"
+END
+
+MAP:NW_K01_Hikaye3
+"Anlatıcı: sivil sığınaklarına giden tek geçiş güzergâhı olan harabe Yugoslav sınır karargâhını ele geçirmek üzere harekete geçmiştir."
+END
+
+MAP:NW_K01_Hikaye4
+"Anlatıcı: Yüzbaşı Mehmet ve timi karargâhı savunmakla görevlendirilir."
+END
+
+MAP:NW_K01_Brifing1
+"Albay Ahmet (telsiz): Mehmet, sesim geliyor mu? Sahaya ayak bastığını biliyorum. Kosova'da durum bildiğinden de vahim."
+END
+
+MAP:NW_K01_Brifing2
+"Albay Ahmet (telsiz): Sırp birlikleri ve paramiliter gruplar sivil halkı kıskaca almış durumda."
+END
+
+MAP:NW_K01_Brifing3
+"Albay Ahmet (telsiz): NATO müdahale kararı alana kadar o masum insanların tek güvencesi sensin ve timin."
+END
+
+MAP:NW_K01_Brifing4
+"Albay Ahmet (telsiz): Bölgedeki yerel temas noktalarıyla irtibata geç. Allah yardımcınız olsun."
+END
+
+MAP:NW_K01_BrifingYanit1
+"Yüzbaşı Mehmet: Anlaşıldı albayım. Türk özel kuvvetleri sahada."
+END
+
+MAP:NW_K01_BrifingYanit2
+"Yüzbaşı Mehmet: Son sivil güvenliğe kavuşana kadar mevziyi terk etmek yok. Tamam."
+END
+
+MAP:NW_K01_BrifingArben1
+"Albay Ahmet (telsiz): Mehmet, yerel halk haklı. O karargâh stratejik bir kapı."
+END
+
+MAP:NW_K01_BrifingArben2
+"Albay Ahmet (telsiz): Derhal komuta merkezini kur, barikatları güçlendir ve ilk taarruz dalgasına karşı hattı tut."
+END
+
+MAP:NW_K01_Ahmet1
+"Albay Ahmet (telsiz): Mehmet, beni duyuyor musun? Sırp milisleri destek hatlarımızı kesti. İkmal yok, takviye yok."
+END
+
+MAP:NW_K01_Mehmet1
+"Yüzbaşı Mehmet: Burası bir üs mü? Yarısı yıkılmış."
+END
+
+MAP:NW_K01_Selim1
+"Astsubay Selim: Duvarlarda ABD işaretleri var yüzbaşım. Ama içeride kimse yok."
+END
+
+MAP:NW_K01_Ahmet2
+"Albay Ahmet (telsiz): O üs son noktamız. Düşerse Kosovalılar yalnız kalır. Son umut sensin."
+END
+
+MAP:NW_K01_Mehmet2
+"Yüzbaşı Mehmet: Elimde ne var komutanım?"
+END
+
+MAP:NW_K01_Ahmet3
+"Albay Ahmet (telsiz): Üssün kalıntıları, biraz kaynak ve sen."
+END
+
+MAP:NW_K01_Zafer
+"Albay Ahmet (telsiz): Üs ayakta. İyi iş çıkardın Mehmet. Ama bu daha başlangıç. Kuzeyde bir okul var ve içinde sığınan insanlar."
+END
+
+MAP:NW_K01_Yenilgi
+"Albay Ahmet (telsiz): Mehmet, üs düştü! Toparlan, yeniden deneyeceğiz."
+END
+
+MAP:NW_K01_Selim2
+"Astsubay Selim: Yüzbaşım, bu kez motor sesi var! Araçlar geliyor."
+END
+
+MAP:NW_K01_Mehmet3
+"Yüzbaşı Mehmet: Bunlar ABD araçları! Üstelik yanlarında Çin yapımı olanlar da var. Nasıl ele geçirdiler?"
+END
+
+CAMPAIGN:NW_Kosova
+"KOSOVA"
+END
+
+LOAD:NW_K01_1
+"- Harabe Komuta Merkezi'ni Ranger ile ele geçir."
+END
+
+LOAD:NW_K01_2
+"- Üç yoldan gelen 15 dalgayı durdur."
+END
+
+LOAD:NW_K01_3
+"- Komuta Merkezi'nin yıkılmasına izin verme."
+END
+
+MAP:NW_K01_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_Kosovo02
+"Kosova 02 - Okul Kalkanı"
+END
+
+MAP:NW_K02_Okul
+"Prekaz İlkokulu"
+END
+
+MAP:NW_K02_Hikaye1
+"Anlatıcı: Prekaz kasabası, sisli şafak vakti."
+END
+
+MAP:NW_K02_Hikaye2
+"Anlatıcı: Köyü bombalanan masum köylüler ve seksenden fazla çocuk, Prekaz İlkokulu'nun sığınağına toplanmıştır."
+END
+
+MAP:NW_K02_Hikaye3
+"Anlatıcı: Sırp zırhlı kolları okulu haritadan silmek için ilerlemektedir."
+END
+
+MAP:NW_K02_Hikaye4
+"Anlatıcı: NATO tahliye konvoyu gelene kadar okulun ayakta kalması şarttır."
+END
+
+MAP:NW_K02_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Elena'nın sesi karargâha kadar geldi. O okuldaki tek bir çocuğun kılına zarar gelmeyecek."
+END
+
+MAP:NW_K02_Brifing2
+"Albay Ahmet (telsiz): Bölgeye acilen savunma kuleleri kurun ve o zırhlıları okula yaklaştırmayın."
+END
+
+MAP:NW_K02_Mehmet1
+"Yüzbaşı Mehmet: Burası bir okul. Pencereler çuvallarla kapatılmış."
+END
+
+MAP:NW_K02_Elena1
+"Elena: Drita öğretmenim, çocukları bodrum kata alıyorum!"
+END
+
+MAP:NW_K02_Drita1
+"Öğretmen Drita: Bizi bırakmayın. Yirmi aile burada sığınıyor."
+END
+
+MAP:NW_K02_Mehmet2
+"Yüzbaşı Mehmet: Kimse bu kapıdan içeri girmeyecek. Söz veriyorum."
+END
+
+MAP:NW_K02_Ahmet1
+"Albay Ahmet (telsiz): Mehmet, Sırp milisleri o yöne ilerliyor. Yanlarında zırhlılar var, Çin yapımı."
+END
+
+MAP:NW_K02_Ahmet2
+"Albay Ahmet (telsiz): Üsten uzakta olacaksın, tek kepçen var, dikkat et!"
+END
+
+MAP:NW_K02_Drita2
+"Öğretmen Drita: Bu okul benim yirmi yıllık hayatım. Yıkılmasına izin verme."
+END
+
+MAP:NW_K02_Drita3
+"Öğretmen Drita: Okulda tüm köyün çocukları var, zarar görmesine izin verme, bizi bu canilerden koruyun!"
+END
+
+MAP:NW_K02_Selim1
+"Astsubay Selim: Hedefleri okul olacak yüzbaşım. Savunmayı yola dizelim."
+END
+
+MAP:NW_K02_Hedef
+"Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 15 dalgayı püskürt."
+END
+
+MAP:NW_K02_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K02_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K02_Zafer1
+"Öğretmen Drita: Hepimiz sağız. Kurtardınız bizi. Minnettarız."
+END
+
+MAP:NW_K02_Zafer2
+"Yüzbaşı Mehmet: Henüz bitmedi. Komutanım, sıradaki ne?"
+END
+
+MAP:NW_K02_Zafer3
+"Albay Ahmet (telsiz): Güneyde bir depo var. İçinde bizi ayakta tutacak şeyler olabilir."
+END
+
+MAP:NW_K02_Yenilgi
+"Albay Ahmet (telsiz): Okul düştü Mehmet. Toparlan, bunu geri alacağız."
+END
+
+LOAD:NW_K02_1
+"- Prekaz İlkokulu'nu ayakta tut."
+END
+
+LOAD:NW_K02_2
+"- Kuzey ve doğu yolundan gelen 15 dalgayı durdur."
+END
+
+LOAD:NW_K02_3
+"- Savunmayı yola diz: Patriot ve Fire Base."
+END
+
+MAP:NW_Kosovo03
+"Kosova 03 - Cephanelik Baskını"
+END
+
+MAP:NW_K03_Depo
+"Mühimmat Deposu"
+END
+
+MAP:NW_K03_Muhendis
+"İstihkâm Mühendisi"
+END
+
+MAP:NW_K03_Hikaye1
+"Anlatıcı: Yoğun ormanlık bir dağ geçidi, sisli bir gündüz."
+END
+
+MAP:NW_K03_Hikaye2
+"Anlatıcı: Eski Yugoslav ordusundan kalma dağ altı devasa mühimmat sığınağı keşfedilmiştir. Çelik takviyeli kapılar kilitlidir."
+END
+
+MAP:NW_K03_Hikaye3
+"Anlatıcı: Yüzbaşı Mehmet'in mühendis timi kaynak ekipmanıyla kapıyı keserken, düşman üç koldan,"
+END
+
+MAP:NW_K03_Hikaye4
+"Anlatıcı: Kuzeybatı Geçidi, Doğu Sırtı ve Güney Vadi'den, sığınağı kuşatıp yok etmeye çalışır."
+END
+
+MAP:NW_K03_Brifing1
+"Albay Ahmet (telsiz): Mehmet, o mühimmat sonraki operasyonlarımız için kritik önemde."
+END
+
+MAP:NW_K03_Brifing2
+"Albay Ahmet (telsiz): Mühendislerin kapıyı keserken onları ne pahasına olursa olsun koru. Zamanla yarışıyorsunuz."
+END
+
+MAP:NW_K03_Dren1
+"Dren: Ben Dren. Bu yolu yalnızca avcılar bilir. Ve ben."
+END
+
+MAP:NW_K03_Mehmet1
+"Yüzbaşı Mehmet: Depo kapıları zincirli. Anahtar yok."
+END
+
+MAP:NW_K03_Ahmet1
+"Albay Ahmet (telsiz): Kilitler elektronik. Açılması zaman alır. O zamana kadar dayan."
+END
+
+MAP:NW_K03_Selim1
+"Astsubay Selim: Kapı sistemini çözüyorum yüzbaşım. Yüzde yüze ulaşınca açılır. O zamana kadar düşmanı yaklaştırmayın!"
+END
+
+MAP:NW_K03_Hedef
+"Görev: Mühendisler kapıyı açana dek depoyu koru."
+END
+
+MAP:NW_K03_Ilerleme
+"Depo kapısı, yüzde:"
+END
+
+MAP:NW_K03_Dalga1
+"Dren: Kuzeybatı patikasında hareket var. Mühendislerin peşindeler!"
+END
+
+MAP:NW_K03_Selim2
+"Astsubay Selim: Yüzde elli! Gürültüyü duymuşlar, üzerimize geliyorlar!"
+END
+
+MAP:NW_K03_MuhYok
+"Astsubay Selim: Mühendisler vuruldu! Kapı çalışması durdu, yeni ekip yolda."
+END
+
+MAP:NW_K03_MuhSayac
+"Yeni mühendis ekibi:"
+END
+
+MAP:NW_K03_MuhGeldi
+"Astsubay Selim: Yeni mühendisler üsten çıktı, kapıya gidiyorlar."
+END
+
+MAP:NW_K03_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K03_Zafer1
+"Yüzbaşı Mehmet: Bu modern teçhizat! Tam ihtiyacımız olan şey."
+END
+
+MAP:NW_K03_Zafer2
+"Depo açıldı. Yeni birimler ve geliştirmeler kullanıma hazır."
+END
+
+MAP:NW_K03_Zafer3
+"Albay Ahmet (telsiz): Güzel. Şimdi şehre yaklaş. Hastanenin ışığı hâlâ yanıyor ama ne kadar süre yanacağını bilmiyoruz."
+END
+
+MAP:NW_K03_Yenilgi
+"Astsubay Selim: Savunma çöktü yüzbaşım! Depoya erişemiyoruz!"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
+MAP:NW_Kosovo04
+"Kosova 04 - Sahra Hastanesi"
+END
+
+MAP:NW_K04_Hastane
+"Sahra Hastanesi"
+END
+
+MAP:NW_K04_Obus
+"Roket Bataryası"
+END
+
+MAP:NW_K04_YakitDepo
+"Yakıt Deposu"
+END
+
+MAP:NW_K04_Hikaye1
+"Anlatıcı: Priştine kenar mahalleleri, sisli ve dumanlı harabe bir şehir."
+END
+
+MAP:NW_K04_Hikaye2
+"Anlatıcı: Şehir ağır bombardıman altında kalmış, sadece sahra hastanesinin tek bir kanadı ayakta kalmıştır."
+END
+
+MAP:NW_K04_Hikaye3
+"Anlatıcı: Hastanenin jeneratör yakıtı bitmek üzeredir"
+END
+
+MAP:NW_K04_Hikaye4
+"Anlatıcı: ve elektrik kesilirse onlarca yoğun bakım hastası hayatını kaybedecektir."
+END
+
+MAP:NW_K04_Hikaye5
+"Anlatıcı: Düşman obüs ve Grad roketatarları hastaneyi vurmaya başlamıştır."
+END
+
+MAP:NW_K04_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Doktor Arben ve hastalarının yaşaması sana bağlı."
+END
+
+MAP:NW_K04_Brifing2
+"Albay Ahmet (telsiz): Çevredeki terk edilmiş ikmal araçlarından enerji ve tıbbi kaynak toplayın,"
+END
+
+MAP:NW_K04_Brifing3
+"Albay Ahmet (telsiz): bu sırada hastaneyi hedef alan düşman unsurlarını imha edin."
+END
+
+MAP:NW_K04_Arben1
+"Doktor Arben: Ben Doktor Arben. Jeneratör zor çalışıyor. Yaralılar cihazlara bağlı."
+END
+
+MAP:NW_K04_Mehmet1
+"Yüzbaşı Mehmet: Enerjiyi nasıl sağlarız?"
+END
+
+MAP:NW_K04_Arben2
+"Doktor Arben: Şehirde dört yakıt deposu var. Yakıt biterse içerideki yaralıları kaybederiz."
+END
+
+MAP:NW_K04_Ahmet1
+"Albay Ahmet (telsiz): Hem savunma hem enerji. İkisini birden yürüt Mehmet."
+END
+
+MAP:NW_K04_Selim1
+"Astsubay Selim: İki boş Humvee var yüzbaşım. Ranger'lar binsin."
+END
+
+MAP:NW_K04_Hedef
+"Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 15 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın."
+END
+
+MAP:NW_K04_Yakit
+"Jeneratör yakıtı:"
+END
+
+MAP:NW_K04_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K04_DepoAlindi
+"Yakıt alındı: jeneratöre +30."
+END
+
+MAP:NW_K04_BataryaSustu
+"Bir roket bataryası susturuldu."
+END
+
+MAP:NW_K04_Ahmet2
+"Albay Ahmet (telsiz): Roket bataryaları hastaneyi dövüyor. Yerlerini bul ve sustur!"
+END
+
+MAP:NW_K04_Arben3
+"Doktor Arben: Enerji düşüyor! Bir şeyler yapmak lazım, çabuk!"
+END
+
+MAP:NW_K04_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K04_Zafer1
+"Doktor Arben: Yaralıların hepsi kurtuldu. Size minnettarız."
+END
+
+MAP:NW_K04_Zafer2
+"Albay Ahmet (telsiz): BM birliğinden ses çıkmıyor."
+END
+
+MAP:NW_K04_Zafer3
+"Albay Ahmet (telsiz): Yerel kaynaklardan duyduğumuza göre şehir merkezinde keskin nişancılar sivilleri katlediyorlarmış."
+END
+
+MAP:NW_K04_Zafer4
+"Albay Ahmet (telsiz): Durumlar feci, derhal oraya geçin!"
+END
+
+MAP:NW_K04_YenilgiYakit
+"Doktor Arben: Elektrik kesildi. Yaralıları kaybettik."
+END
+
+MAP:NW_K04_YenilgiHastane
+"Albay Ahmet (telsiz): Hastane düştü Mehmet. Toparlan, yeniden deneyeceğiz."
+END
+
+MAP:NW_Kosovo05
+"Kosova 05 - Hayalet Keskin Nişancılar"
+END
+
+MAP:NW_K05_Kule
+"Saat Kulesi"
+END
+
+MAP:NW_K05_Hikaye1
+"Anlatıcı: Priştine şehir meydanı, dar sokaklar, saat kulesi ve yüksek apartman çatıları; yoğun sis."
+END
+
+MAP:NW_K05_Hikaye2
+"Anlatıcı: Şehrin ana meydanına hâkim saat kulesi ve yedi farklı bina çatısına yerleşen özel eğitimli düşman keskin nişancıları,"
+END
+
+MAP:NW_K05_Hikaye3
+"Anlatıcı: sivil halkı ve yardım görevlilerini hedef almaktadır."
+END
+
+MAP:NW_K05_Hikaye4
+"Anlatıcı: Şehre gizlice sızıp sekiz keskin nişancı noktasını imha etmek gerekmektedir."
+END
+
+MAP:NW_K05_Brifing1
+"Albay Ahmet (telsiz): Mehmet, bu yapılanlar bir insanlık suçudur. O nişancıların yerlerini tek tek tespit edin."
+END
+
+MAP:NW_K05_Brifing2
+"Albay Ahmet (telsiz): Özel avcı timlerinle o binaları temizle ve halkın güvenliğini sağla."
+END
+
+MAP:NW_K05_Ahmet1
+"Albay Ahmet (telsiz): Bu görevde malzeme yok, üretim binası yok. Elindeki birliklerle idare edeceksin."
+END
+
+MAP:NW_K05_Luan1
+"Luan: Ben Luan, gazeteciyim. Saat kulesindeki adam en tehlikelisi. Oradan beş mahalleyi gözetliyor."
+END
+
+MAP:NW_K05_Mehmet1
+"Yüzbaşı Mehmet: Keskin nişancılar her yerde. Başımı kaldırsam..."
+END
+
+MAP:NW_K05_Selim1
+"Astsubay Selim: Yüzbaşım, tek tek avlamamız lazım. Sekiz tane."
+END
+
+MAP:NW_K05_Mehmet2
+"Yüzbaşı Mehmet: Sakin ol. Nefes al. Hedefe odaklan."
+END
+
+MAP:NW_K05_Hedef
+"Görev: 8 keskin nişancıyı etkisiz hâle getir, Mehmet hayatta kalsın."
+END
+
+MAP:NW_K05_Sayi
+"Etkisiz keskin nişancı (hedef 8):"
+END
+
+MAP:NW_K05_Alarm
+"Alarm! Devriyeler ateş sesine geliyor."
+END
+
+MAP:NW_K05_Ahmet2
+"Albay Ahmet (telsiz): Dalgalar da yaklaşıyor, dikkat et!"
+END
+
+MAP:NW_K05_SonDalga
+"Son takviye geliyor! Dikkatli ol, Yüzbaşı."
+END
+
+MAP:NW_K05_Zafer1
+"Yüzbaşı Mehmet: Şehir temiz."
+END
+
+MAP:NW_K05_Zafer2
+"Albay Ahmet (telsiz): Aferin evlat. Ama yol uzun, daha çok iş var."
+END
+
+MAP:NW_K05_Yenilgi
+"Albay Ahmet (telsiz): Birlik düştü, toparlanın, geri çekiliyoruz."
+END
+
+LOAD:NW_K03_1
+"- Mühendisler deponun kapısını açana dek dayan."
+END
+
+LOAD:NW_K03_2
+"- Depo yıkılmasın."
+END
+
+LOAD:NW_K03_3
+"- Mühendisleri koru: onlar yokken kapı çalışması durur."
+END
+
+LOAD:NW_K04_1
+"- 4 yakıt deposuna ulaş, jeneratörü çalışır tut."
+END
+
+LOAD:NW_K04_2
+"- 2 roket bataryasını yok et."
+END
+
+LOAD:NW_K04_3
+"- Sahra Hastanesi ayakta kalsın."
+END
+
+LOAD:NW_K05_1
+"- 8 keskin nişancıyı etkisiz hâle getir."
+END
+
+LOAD:NW_K05_2
+"- Yüzbaşı Mehmet hayatta kalsın."
+END
+
+LOAD:NW_K05_3
+"- Nişancılar gizli: keşif dronuyla bul."
+END
+
+MAP:NW_Kosovo06
+"Kosova 06 - Semadaki Kalkan"
+END
+
+MAP:NW_K06_Hikaye1
+"Anlatıcı: Rüzgârlı ve engebeli bir dağ vadisi, stratejik yükseltiler."
+END
+
+MAP:NW_K06_Hikaye2
+"Anlatıcı: Katliam emirlerine karşı çıkarak telsiz kodlarını getiren Milorad,"
+END
+
+MAP:NW_K06_Hikaye3
+"Anlatıcı: düşman hava filosunun şehri topyekûn bombalamak üzere havalandığını bildirir."
+END
+
+MAP:NW_K06_Hikaye4
+"Anlatıcı: NATO'nun Uçuşa Yasak Bölge ilan edebilmesi için"
+END
+
+MAP:NW_K06_Hikaye5
+"Anlatıcı: vadideki on kritik tepeye Hava Savunma Bataryaları kurulması ve hava taarruzunun kırılması şarttır."
+END
+
+MAP:NW_K06_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Milorad'ın verdiği istihbarat NATO karargâhı tarafından doğrulandı. İşin rengi değişti."
+END
+
+MAP:NW_K06_Brifing2
+"Albay Ahmet (telsiz): Vadinin 10 kritik noktasına acilen hava savunma sistemleri (SAM) inşa edin. Gökyüzünü kilitleyin."
+END
+
+MAP:NW_K06_Mehmet1
+"Yüzbaşı Mehmet: BM bayrağı indirilmiş. Burası boşaltılmış."
+END
+
+MAP:NW_K06_Anlatici1
+"Anlatıcı: Kapının önünde bırakılmış eşyalar, çaresiz insanların son izleriydi."
+END
+
+MAP:NW_K06_Gozlemci1
+"BM gözlemcisi: Bizi geri çektiler. Ben kalmayı seçtim ama yetişemedim."
+END
+
+MAP:NW_K06_Milorad1
+"Milorad: Ben Milorad. Katliam emrini reddettim. Hava filosunun kodlarını getirdim. Artık sizin taraftayım."
+END
+
+MAP:NW_K06_Ahmet1
+"Albay Ahmet (telsiz): Uçuşa yasak bölge ilanı için hava savunması şart. Vadideki on tepeye hava savunması kurmalısın."
+END
+
+MAP:NW_K06_Milorad2
+"Milorad: Helikopterler de jetler de kuzeyden gelecek. Güney yolundan da karadan sızacaklar."
+END
+
+MAP:NW_K06_Mehmet2
+"Yüzbaşı Mehmet: Bir daha olmayacak. Kimse bir daha buradan geçmeyecek."
+END
+
+MAP:NW_K06_Hedef
+"Görev: On tepenin her birine Patriot kur, onunu da 15 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."
+END
+
+MAP:NW_K06_Sayac
+"Patriot kurulan tepe (hedef 10):"
+END
+
+MAP:NW_K06_IlkTepe
+"Milorad: Bataryayı gördüler. Kurdukça daha kalabalık gelecekler, inşaat ekiplerini koruyun!"
+END
+
+MAP:NW_K06_Kara
+"Astsubay Selim: Yüzbaşım, güney yolunda hareket var. Tepelere sızmaya çalışıyorlar."
+END
+
+MAP:NW_K06_Kalkan
+"Albay Ahmet (telsiz): On tepe de tamam! İlan yayınlanana kadar hepsini ayakta tut."
+END
+
+MAP:NW_K06_KalkanSayac
+"Uçuşa yasak bölge ilanı:"
+END
+
+MAP:NW_K06_Kayip
+"Albay Ahmet (telsiz): Kalkan delindi! Yıkılan bataryayı yeniden kur."
+END
+
+MAP:NW_K06_Zafer1
+"Anons: Uçuşa yasak bölge ilan edildi."
+END
+
+MAP:NW_K06_Zafer2
+"Albay Ahmet (telsiz): Gökyüzü artık bizim. Ama düşman zırhlıları son vadide toplanıyor."
+END
+
+MAP:NW_K06_Zafer3
+"Yüzbaşı Mehmet: Gökyüzü tek başına yetmez komutanım."
+END
+
+MAP:NW_K06_Yenilgi
+"Albay Ahmet (telsiz): Karargâh düştü. Geri çekil Mehmet!"
+END
+
+MAP:NW_Kosovo07
+"Kosova 07 - Son Hesaplaşma"
+END
+
+MAP:NW_K07_SiloMilo
+"Silo Milo"
+END
+
+MAP:NW_K07_Hikaye1
+"Anlatıcı: Fırtınalı ve karlı son vadi boğazı, genel taarruz cephesi."
+END
+
+MAP:NW_K07_Hikaye2
+"Anlatıcı: Katliamların baş sorumlusu Silo Milo, tüm zırhlı tugayını ve Akrepler özel birliklerini"
+END
+
+MAP:NW_K07_Hikaye3
+"Anlatıcı: ana üssü yok etmek üzere vadiye sürer."
+END
+
+MAP:NW_K07_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Silo Milo katliamların baş sorumlusudur."
+END
+
+MAP:NW_K07_Brifing2
+"Albay Ahmet (telsiz): Bu adamı ve özel birliğini burada durdurmazsak Kosova düşer."
+END
+
+MAP:NW_K07_Brifing3
+"Albay Ahmet (telsiz): NATO uçakları yolda ama gelene kadar ana üssü elde tutmak zorundasınız."
+END
+
+MAP:NW_K07_Brifing4
+"Albay Ahmet (telsiz): Bu senin ve timinin en büyük sınavı. Başarılar yüzbaşı."
+END
+
+MAP:NW_K07_BrifingYanit1
+"Yüzbaşı Mehmet: Emredersiniz albayım, bütün mevzilere duyurulsun."
+END
+
+MAP:NW_K07_BrifingYanit2
+"Yüzbaşı Mehmet: Son mermimize, son nefesimize kadar buradayız. Silo Milo bu vadiden geçemeyecek."
+END
+
+MAP:NW_K07_Ahmet1
+"Albay Ahmet (telsiz): Mehmet, tüm birliklerini topla. Silo Milo geliyor. Bu son."
+END
+
+MAP:NW_K07_Mehmet1
+"Yüzbaşı Mehmet: Gel bakalım, geleceğin varsa göreceğin de var!"
+END
+
+MAP:NW_K07_Ahmet2
+"Albay Ahmet (telsiz): Katliamların beyni. Tanklarını vadiye sürdü, arkasında kimseyi bırakmıyor."
+END
+
+MAP:NW_K07_Selim1
+"Astsubay Selim: Yüzbaşım, ufukta tanklar var. Onlarcası."
+END
+
+MAP:NW_K07_Ahmet3
+"Albay Ahmet (telsiz): NATO hava desteği yolda. Uçaklar gelene kadar dayan Mehmet."
+END
+
+MAP:NW_K07_Hedef
+"Görev: NATO uçakları gelene kadar üssü savun. Komuta Merkezi yıkılmasın, Mehmet ölmesin."
+END
+
+MAP:NW_K07_Sayac
+"NATO'nun varışına kalan:"
+END
+
+MAP:NW_K07_Dogu
+"Astsubay Selim: Doğu geçidinden Akrep milisleri geliyor! Yanlarında roketatarlar var."
+END
+
+MAP:NW_K07_Bati
+"Astsubay Selim: Batı kanyonunda tank sesi. Ağır geliyorlar!"
+END
+
+MAP:NW_K07_Yaklasti
+"Albay Ahmet (telsiz): Uçaklar havada Mehmet. Az kaldı, hattı bırakma!"
+END
+
+MAP:NW_K07_Nato
+"Albay Ahmet (telsiz): NATO uçakları üzerinizde! Başınızı eğin!"
+END
+
+MAP:NW_K07_Boss1
+"Silo Milo nihayet sahaya indi. Komuta tankı vadinin ağzını kapatıyor."
+END
+
+MAP:NW_K07_Boss2
+"Yüzbaşı Mehmet: Geliyor. Hazır ol."
+END
+
+MAP:NW_K07_Hedef2
+"Görev: Silo Milo'nun komuta tankını ve sahada kalan bütün düşmanı yok et."
+END
+
+MAP:NW_K07_Zirh
+"Silo Milo, kalan zırh (yüzde):"
+END
+
+MAP:NW_K07_Zafer1
+"Anons: Silo Milo etkisiz hâle getirildi."
+END
+
+MAP:NW_K07_Zafer2
+"Albay Ahmet (telsiz): Bitti Mehmet. Kosova'da gün doğuyor."
+END
+
+MAP:NW_K07_Zafer3
+"Doktor Arben: Biz burada kalmaya devam edeceğiz. Ama artık yalnız değiliz."
+END
+
+MAP:NW_K07_Zafer4
+"Elena: Çocuklar sabah ışığını gördü. İlk kez bu kadar çok güldüler."
+END
+
+MAP:NW_K07_Zafer5
+"Dren: Dağ bizimdi zaten. Şimdi de öyle."
+END
+
+MAP:NW_K07_Zafer6
+"Luan: Bu savaşı dünyaya anlatacağım. Kimse unutmayacak."
+END
+
+MAP:NW_K07_Zafer7
+"Milorad: Yanlış taraftaydım, çok uzun süre. Geç kalmadım umarım."
+END
+
+MAP:NW_K07_Zafer8
+"Yüzbaşı Mehmet: Geç kalmadın."
+END
+
+MAP:NW_K07_Yenilgi
+"Albay Ahmet (telsiz): Komuta Merkezi düştü. Geri çekil Mehmet!"
+END
+
+MAP:NW_K07_Yenilgi2
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
+LOAD:NW_K06_1
+"- On tepenin her birine Patriot kur."
+END
+
+LOAD:NW_K06_2
+"- Onunu aynı anda ayakta tut, uçuşa yasak bölge ilan edilsin."
+END
+
+LOAD:NW_K06_3
+"- Komuta Merkezi'ni ve santralleri helikopterlerden, jetlerden ve sızma timlerinden koru."
+END
+
+LOAD:NW_K07_1
+"- NATO uçakları gelene kadar üssü savun."
+END
+
+LOAD:NW_K07_2
+"- Silo Milo'nun komuta tankını ve kalan düşmanı yok et."
+END
+
+LOAD:NW_K07_3
+"- Komuta Merkezi'ni ve Yüzbaşı Mehmet'i kaybetme."
+END
+
+MAP:NW_K03_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END

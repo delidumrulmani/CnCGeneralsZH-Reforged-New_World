@@ -1,0 +1,116 @@
+MAP:NW_Kosovo06
+"Kosova 06 - Semadaki Kalkan"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K01_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
+MAP:NW_K06_Hikaye1
+"Anlatıcı: Rüzgârlı ve engebeli bir dağ vadisi, stratejik yükseltiler."
+END
+
+MAP:NW_K06_Hikaye2
+"Anlatıcı: Katliam emirlerine karşı çıkarak telsiz kodlarını getiren Milorad,"
+END
+
+MAP:NW_K06_Hikaye3
+"Anlatıcı: düşman hava filosunun şehri topyekûn bombalamak üzere havalandığını bildirir."
+END
+
+MAP:NW_K06_Hikaye4
+"Anlatıcı: NATO'nun Uçuşa Yasak Bölge ilan edebilmesi için"
+END
+
+MAP:NW_K06_Hikaye5
+"Anlatıcı: vadideki on kritik tepeye Hava Savunma Bataryaları kurulması ve hava taarruzunun kırılması şarttır."
+END
+
+MAP:NW_K06_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Milorad'ın verdiği istihbarat NATO karargâhı tarafından doğrulandı. İşin rengi değişti."
+END
+
+MAP:NW_K06_Brifing2
+"Albay Ahmet (telsiz): Vadinin 10 kritik noktasına acilen hava savunma sistemleri (SAM) inşa edin. Gökyüzünü kilitleyin."
+END
+
+MAP:NW_K06_Mehmet1
+"Yüzbaşı Mehmet: BM bayrağı indirilmiş. Burası boşaltılmış."
+END
+
+MAP:NW_K06_Anlatici1
+"Anlatıcı: Kapının önünde bırakılmış eşyalar, çaresiz insanların son izleriydi."
+END
+
+MAP:NW_K06_Gozlemci1
+"BM gözlemcisi: Bizi geri çektiler. Ben kalmayı seçtim ama yetişemedim."
+END
+
+MAP:NW_K06_Milorad1
+"Milorad: Ben Milorad. Katliam emrini reddettim. Hava filosunun kodlarını getirdim. Artık sizin taraftayım."
+END
+
+MAP:NW_K06_Ahmet1
+"Albay Ahmet (telsiz): Uçuşa yasak bölge ilanı için hava savunması şart. Vadideki on tepeye hava savunması kurmalısın."
+END
+
+MAP:NW_K06_Milorad2
+"Milorad: Helikopterler de jetler de kuzeyden gelecek. Güney yolundan da karadan sızacaklar."
+END
+
+MAP:NW_K06_Mehmet2
+"Yüzbaşı Mehmet: Bir daha olmayacak. Kimse bir daha buradan geçmeyecek."
+END
+
+MAP:NW_K06_Hedef
+"Görev: On tepenin her birine Patriot kur, onunu da 15 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."
+END
+
+MAP:NW_K06_Sayac
+"Patriot kurulan tepe (hedef 10):"
+END
+
+MAP:NW_K06_IlkTepe
+"Milorad: Bataryayı gördüler. Kurdukça daha kalabalık gelecekler, inşaat ekiplerini koruyun!"
+END
+
+MAP:NW_K06_Kara
+"Astsubay Selim: Yüzbaşım, güney yolunda hareket var. Tepelere sızmaya çalışıyorlar."
+END
+
+MAP:NW_K06_Kalkan
+"Albay Ahmet (telsiz): On tepe de tamam! İlan yayınlanana kadar hepsini ayakta tut."
+END
+
+MAP:NW_K06_KalkanSayac
+"Uçuşa yasak bölge ilanı:"
+END
+
+MAP:NW_K06_Kayip
+"Albay Ahmet (telsiz): Kalkan delindi! Yıkılan bataryayı yeniden kur."
+END
+
+MAP:NW_K06_Zafer1
+"Anons: Uçuşa yasak bölge ilan edildi."
+END
+
+MAP:NW_K06_Zafer2
+"Albay Ahmet (telsiz): Gökyüzü artık bizim. Ama düşman zırhlıları son vadide toplanıyor."
+END
+
+MAP:NW_K06_Zafer3
+"Yüzbaşı Mehmet: Gökyüzü tek başına yetmez komutanım."
+END
+
+MAP:NW_K06_Yenilgi
+"Albay Ahmet (telsiz): Karargâh düştü. Geri çekil Mehmet!"
+END
+

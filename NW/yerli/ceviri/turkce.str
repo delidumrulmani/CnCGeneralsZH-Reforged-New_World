@@ -1,0 +1,81 @@
+// Yerli: Turkce -> Data\Turkish\Generals.str
+
+OBJECT:TurkiyeAirfield
+"Hava Üssü"
+END
+
+CONTROLBAR:ConstructTurkiyeAirfield
+"Hava Ü&ssü"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeAirfield
+"En çok dört insansız uçak üretir, silahlandırır ve onarır \n \n Zırhlı Araç Tesisi gerektirir"
+END
+
+OBJECT:TurkiyeJetTB2
+"Bayraktar TB2"
+END
+
+CONTROLBAR:ConstructTurkiyeJetTB2
+"&Bayraktar TB2"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeJetTB2
+"Dört güdümlü mühimmatlı, yavaş insansız uçak. Havada uzun kalır, uzağı görür, yakınındaki gizli birimleri fark eder \n \n Güçlü: hafif araçlar, topçu \n Zayıf: savaş uçakları, uçaksavar savunmaları"
+END
+
+OBJECT:TurkiyeJetKizilelma
+"Bayraktar Kızılelma"
+END
+
+CONTROLBAR:ConstructTurkiyeJetKizilelma
+"Bayraktar &Kızılelma"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeJetKizilelma
+"Hızlı insansız savaş uçağı. Kara ve hava hedeflerine dört füze atar \n \n Savunma Sanayi Tesisi ve Kızılelma general gücü gerektirir \n \n Güçlü: hava araçları, tanklar \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+OBJECT:TurkiyeVehicleFirtina
+"T-155 Fırtına"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleFirtina
+"T-155 &Fırtına"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleFirtina
+"Engellerin üstünden art arda üç mermi atan zırhlı obüs. Üs savunmalarından uzağa vurur \n \n Savunma Sanayi Tesisi gerektirir \n \n Güçlü: binalar, piyade \n Zayıf: hava araçları, yakındaki tanklar"
+END
+
+OBJECT:TurkiyeVehicleKasirga
+"TR-300 Kasırga"
+END
+
+OBJECT:NWKasirgaRocket
+"Roket"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleKasirga
+"TR-300 K&asırga"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleKasirga
+"Ordunun en uzun menzilli silahı. Dört roketi bir alanı döver, ardından uzun süre dolum yapar. Yakındaki hedefi vuramaz \n \n Savunma Sanayi Tesisi ve Kasırga general gücü gerektirir \n \n Güçlü: binalar, toplu birlikler \n Zayıf: hava araçları, hızlı birimler"
+END
+
+SCIENCE:TurkiyeKizilelma
+"Bayraktar Kızılelma"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKizilelma
+"Hava Üssü Kızılelma üretebilir"
+END
+
+SCIENCE:TurkiyeKasirga
+"TR-300 Kasırga"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKasirga
+"Zırhlı Araç Tesisi Kasırga üretebilir"
+END

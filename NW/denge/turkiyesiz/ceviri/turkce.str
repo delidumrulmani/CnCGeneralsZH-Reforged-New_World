@@ -1,0 +1,437 @@
+// NW/denge: kaynak/denge/uret_bedel.py uretti; elle duzenlemeyin
+
+CONTROLBAR:ToolTipNWDengeAmericaCompositeArmor1
+"Tankların canı artar \n Artı: can yüzde 5 artar \n Eksi: hız yüzde 3 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaCompositeArmor2
+"Tankların canı artar \n Artı: can yüzde 10 artar \n Eksi: hız yüzde 6 azalır"
+END
+
+UPGRADE:NWDengeAmericaCompositeArmor2
+"Kompozit Zırh 2"
+END
+
+CONTROLBAR:NWDengeAmericaCompositeArmor2
+"Kompozit Zırh 2"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaCompositeArmor3
+"Tankların canı artar \n Artı: can yüzde 15 artar \n Eksi: hız yüzde 9 azalır"
+END
+
+UPGRADE:NWDengeAmericaCompositeArmor3
+"Kompozit Zırh 3"
+END
+
+CONTROLBAR:NWDengeAmericaCompositeArmor3
+"Kompozit Zırh 3"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaDroneArmor1
+"Dronların canı artar \n Artı: can yüzde 5 artar \n Eksi: hız yüzde 3 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaDroneArmor2
+"Dronların canı artar \n Artı: can yüzde 10 artar \n Eksi: hız yüzde 6 azalır"
+END
+
+UPGRADE:NWDengeAmericaDroneArmor2
+"Dron Zırhı 2"
+END
+
+CONTROLBAR:NWDengeAmericaDroneArmor2
+"Dron Zırhı 2"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaDroneArmor3
+"Dronların canı artar \n Artı: can yüzde 15 artar \n Eksi: hız yüzde 9 azalır"
+END
+
+UPGRADE:NWDengeAmericaDroneArmor3
+"Dron Zırhı 3"
+END
+
+CONTROLBAR:NWDengeAmericaDroneArmor3
+"Dron Zırhı 3"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaAircraftArmor1
+"MiG canı artar \n Artı: can yüzde 5 artar \n Eksi: hız yüzde 3 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaAircraftArmor2
+"MiG canı artar \n Artı: can yüzde 10 artar \n Eksi: hız yüzde 6 azalır"
+END
+
+UPGRADE:NWDengeChinaAircraftArmor2
+"MiG Zırhı 2"
+END
+
+CONTROLBAR:NWDengeChinaAircraftArmor2
+"MiG Zırhı 2"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaAircraftArmor3
+"MiG canı artar \n Artı: can yüzde 15 artar \n Eksi: hız yüzde 9 azalır"
+END
+
+UPGRADE:NWDengeChinaAircraftArmor3
+"MiG Zırhı 3"
+END
+
+CONTROLBAR:NWDengeChinaAircraftArmor3
+"MiG Zırhı 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAFortifiedStructure1
+"Binaların canı artar \n Artı: can yüzde 5 artar \n Eksi: fiyat yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAFortifiedStructure2
+"Binaların canı artar \n Artı: can yüzde 10 artar \n Eksi: fiyat yüzde 6 artar"
+END
+
+UPGRADE:NWDengeGLAFortifiedStructure2
+"Güçlendirilmiş Yapı 2"
+END
+
+CONTROLBAR:NWDengeGLAFortifiedStructure2
+"Güçlendirilmiş Yapı 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAFortifiedStructure3
+"Binaların canı artar \n Artı: can yüzde 15 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+UPGRADE:NWDengeGLAFortifiedStructure3
+"Güçlendirilmiş Yapı 3"
+END
+
+CONTROLBAR:NWDengeGLAFortifiedStructure3
+"Güçlendirilmiş Yapı 3"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaChainGuns1
+"Gatling silahlarının hasarı artar \n Artı: hasar yüzde 5 artar \n Eksi: fiyat yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaChainGuns2
+"Gatling silahlarının hasarı artar \n Artı: hasar yüzde 10 artar \n Eksi: fiyat yüzde 6 artar"
+END
+
+UPGRADE:NWDengeChinaChainGuns2
+"Zincirli Toplar 2"
+END
+
+CONTROLBAR:NWDengeChinaChainGuns2
+"Zincirli Toplar 2"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaChainGuns3
+"Gatling silahlarının hasarı artar \n Artı: hasar yüzde 15 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+UPGRADE:NWDengeChinaChainGuns3
+"Zincirli Toplar 3"
+END
+
+CONTROLBAR:NWDengeChinaChainGuns3
+"Zincirli Toplar 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPBullets1
+"Mermili silahların hasarı artar \n Artı: hasar yüzde 5 artar \n Eksi: fiyat yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPBullets2
+"Mermili silahların hasarı artar \n Artı: hasar yüzde 10 artar \n Eksi: fiyat yüzde 6 artar"
+END
+
+UPGRADE:NWDengeGLAAPBullets2
+"Zırh Delici Mermiler 2"
+END
+
+CONTROLBAR:NWDengeGLAAPBullets2
+"Zırh Delici Mermiler 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPBullets3
+"Mermili silahların hasarı artar \n Artı: hasar yüzde 15 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+UPGRADE:NWDengeGLAAPBullets3
+"Zırh Delici Mermiler 3"
+END
+
+CONTROLBAR:NWDengeGLAAPBullets3
+"Zırh Delici Mermiler 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPRockets1
+"Roketli silahların hasarı artar \n Artı: hasar yüzde 5 artar \n Eksi: fiyat yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPRockets2
+"Roketli silahların hasarı artar \n Artı: hasar yüzde 10 artar \n Eksi: fiyat yüzde 6 artar"
+END
+
+UPGRADE:NWDengeGLAAPRockets2
+"Zırh Delici Roketler 2"
+END
+
+CONTROLBAR:NWDengeGLAAPRockets2
+"Zırh Delici Roketler 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPRockets3
+"Roketli silahların hasarı artar \n Artı: hasar yüzde 15 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+UPGRADE:NWDengeGLAAPRockets3
+"Zırh Delici Roketler 3"
+END
+
+CONTROLBAR:NWDengeGLAAPRockets3
+"Zırh Delici Roketler 3"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaLaserMissiles1
+"Uçak füzelerinin hasarı artar \n Artı: hasar yüzde 5 artar \n Eksi: fiyat yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaLaserMissiles2
+"Uçak füzelerinin hasarı artar \n Artı: hasar yüzde 10 artar \n Eksi: fiyat yüzde 6 artar"
+END
+
+UPGRADE:NWDengeAmericaLaserMissiles2
+"Lazer Güdümlü Füzeler 2"
+END
+
+CONTROLBAR:NWDengeAmericaLaserMissiles2
+"Lazer Güdümlü Füzeler 2"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaLaserMissiles3
+"Uçak füzelerinin hasarı artar \n Artı: hasar yüzde 15 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+UPGRADE:NWDengeAmericaLaserMissiles3
+"Lazer Güdümlü Füzeler 3"
+END
+
+CONTROLBAR:NWDengeAmericaLaserMissiles3
+"Lazer Güdümlü Füzeler 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAWorkerShoes1
+"Worker hızı artar \n Artı: hız yüzde 5 artar \n Eksi: fiyat yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAWorkerShoes2
+"Worker hızı artar \n Artı: hız yüzde 10 artar \n Eksi: fiyat yüzde 6 artar"
+END
+
+UPGRADE:NWDengeGLAWorkerShoes2
+"İşçi Ayakkabısı 2"
+END
+
+CONTROLBAR:NWDengeGLAWorkerShoes2
+"İşçi Ayakkabısı 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAWorkerShoes3
+"Worker hızı artar \n Artı: hız yüzde 15 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+UPGRADE:NWDengeGLAWorkerShoes3
+"İşçi Ayakkabısı 3"
+END
+
+CONTROLBAR:NWDengeGLAWorkerShoes3
+"İşçi Ayakkabısı 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLABuggyAmmo1
+"Rocket Buggy yüzde 30 fazla roket taşır \n Artı: mühimmat yüzde 30 artar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaAdvancedTraining1
+"Birlikler yüzde 30 daha hızlı deneyim kazanır \n Eksi: üretim süresi yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeInfantryCaptureBuilding1
+"Temel piyade bina ele geçirebilir \n Eksi: fiyat yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaBunkerBusters1
+"Stealth Fighter mevzilenmiş askerleri vurur \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaChemicalSuits1
+"Piyade zehir ve radyasyona dayanır \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaCountermeasures1
+"Uçaklar füzeleri yanıltan fişek atar \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaMOAB1
+"Yakıt bombası MOAB olur \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaRangerFlashBangGrenade1
+"Ranger şok bombası atabilir \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaSentryDroneGun1
+"Sentry Drone makineli tüfek kazanır \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaSupplyLines1
+"Chinook sefer başına yüzde 10 fazla kaynak getirir \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaTOWMissile1
+"Humvee kara ve hava hedeflerine füze atar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeNWCinEleGecir1
+"Temel piyade bina ele geçirebilir \n Eksi: bu piyadelerin fiyatı yüzde 3 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaBlackNapalm1
+"Alev silahlarının hasarı yüzde 25 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaNeutronShells1
+"Nuke Cannon araç içindeki askeri öldüren mermi atabilir \n Eksi: atış hızı yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaSatelliteHackOne1
+"Düşman komuta merkezlerinin görüşünü açar \n Eksi: can yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaSatelliteHackTwo1
+"Düşman görüşünü aralıklarla açar \n Eksi: can yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaSubliminalMessaging1
+"Hoparlörler güçlenir \n Eksi: can yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeNationalism1
+"Kalabalık birlikler yüzde 25 daha hızlı ateş eder \n Eksi: üretim süresi yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeFanaticism1
+"Kalabalık birlikler yüzde 25 daha hızlı ateş eder \n Eksi: üretim süresi yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAArmTheMob1
+"Angry Mob AK-47 kullanır; hasar artışı en çok yüzde 30 \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAJunkRepair1
+"Araçlar kendini tamir eder \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeGLARadarVanScan1
+"Radar Van haritada bölge tarar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAScorpionRocket1
+"Scorpion roket atar; güç artışı en çok yüzde 30 \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAnthraxBeta1
+"Zehir hasarı yüzde 25 artar \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeChemGLAAnthraxGamma1
+"Zehir hasarı artar, en çok yüzde 30 \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLACamouflage1
+"Rebel ateş etmezken gizlenir \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAInfantryRebelBoobyTrapAttack1
+"Rebel binalara tuzak kurar \n Eksi: fiyat yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAToxinShells1
+"Scorpion ve Marauder mermisi zehir bırakır \n Eksi: atış hızı yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeDemoSuicideBomb1
+"Birlikler kendini patlatabilir \n Eksi: üretim süresi yüzde 9 artar"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaScoutDrone1
+"Araca gözcü dron takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaHellfireDrone1
+"Araca füzeli dron takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaOverlordGattlingCannon1
+"Tanka Gatling kulesi takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaOverlordBattleBunker1
+"Tanka asker sığınağı takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaOverlordPropagandaTower1
+"Tanka hoparlör takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaHelixGattlingCannon1
+"Helix'e Gatling takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaHelixBattleBunker1
+"Helix'e asker sığınağı takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeInfaChinaHelixBattleBunker1
+"Helix'e asker sığınağı takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaHelixPropagandaTower1
+"Helix'e hoparlör takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeHelixNapalmBomb1
+"Helix'e napalm bombası takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeNukeHelixNukeBomb1
+"Helix'e nükleer bomba takar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeGLABombTruckBioBomb1
+"Bomb Truck zehir yayar \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeGLABombTruckHighExplosiveBomb1
+"Bomb Truck patlaması güçlenir \n Eksi: hız yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaMines1
+"Binanın çevresine mayın döşer \n Eksi: can yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaEMPMines1
+"Mayınlar araçları durdurur \n Eksi: can yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaRadar1
+"Radarı açar \n Eksi: can yüzde 9 azalır"
+END
+
+CONTROLBAR:ToolTipNWDengeGLACamoNetting1
+"Yapı gizlenir \n Eksi: can yüzde 9 azalır"
+END

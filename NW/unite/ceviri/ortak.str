@@ -1,0 +1,525 @@
+// Unite: Ingilizce -> Data\Patch.str
+
+OBJECT:NWF16
+"Viper"
+END
+
+OBJECT:NWCobra
+"Cobra"
+END
+
+OBJECT:NWApache
+"Apache"
+END
+
+CONTROLBAR:ConstructNWF16
+"&Viper"
+END
+
+CONTROLBAR:ConstructNWCobra
+"&Cobra"
+END
+
+CONTROLBAR:ConstructNWApache
+"Apa&che"
+END
+
+CONTROLBAR:ToolTipConstructNWF16
+"Attacks ground and air targets with missiles \n \n Strong vs: aircraft, tanks, light vehicles \n Weak vs: missile infantry, anti-air defenses"
+END
+
+CONTROLBAR:ToolTipConstructNWCobra
+"Fires missiles and a cannon. Rearms in the air \n \n Strong vs: tanks, light vehicles, infantry \n Weak vs: missile infantry, anti-air defenses"
+END
+
+CONTROLBAR:ToolTipConstructNWApache
+"Heavy, slow attack helicopter with eight missiles. Rearms in the air \n \n Strong vs: tanks, structures, infantry \n Weak vs: aircraft, anti-air defenses"
+END
+
+UPGRADE:NWRocketPods
+"Rocket Pods"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRocketPods
+"Attack helicopters can fire a rocket barrage"
+END
+
+CONTROLBAR:ToolTipUpgradeNWLaserMissiles
+"Fighter and Stealth Fighter missiles do 25% more damage"
+END
+
+CONTROLBAR:ToolTipUSATalent8B
+"Attack helicopters, fighters and Stealth Fighters gain 20 to 25 percent more health and repair themselves out of combat."
+END
+
+SCIENCE:USATalent8BShort
+"Aircraft +20-25% HP + self-repair"
+END
+
+OBJECT:TurkiyeTankMBT
+"Main Battle Tank"
+END
+
+CONTROLBAR:ConstructTurkiyeTankMBT
+"Main &Battle Tank"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeTankMBT
+"Requires the Defense Industry Facility \n \n Strong vs: vehicles, structures \n Weak vs: aircraft, missile infantry"
+END
+
+OBJECT:NWBmp
+"Light Tank"
+END
+
+OBJECT:NWType86
+"Light Tank"
+END
+
+OBJECT:NWRailgun
+"LRRC"
+END
+
+CONTROLBAR:ConstructNWBmp
+"Light Tan&k"
+END
+
+CONTROLBAR:ConstructNWType86
+"Light Tan&k"
+END
+
+CONTROLBAR:ToolTipConstructNWBmp
+"As cheap and fast as a Scorpion with a quarter less health; uses the same upgrades. A GPS Scrambler can hide it \n \n Strong vs: tanks, vehicles \n Weak vs: aircraft, infantry"
+END
+
+CONTROLBAR:ToolTipConstructNWType86
+"Carries 5 infantry. Troops cannot fire from inside \n \n Strong vs: tanks, vehicles \n Weak vs: aircraft, infantry"
+END
+
+CONTROLBAR:ToolTipConstructNWAvenger
+"Fires eight small missiles at aircraft and helicopters and shoots down incoming missiles. Cannot attack ground units \n \n Strong vs: aircraft, missiles \n Weak vs: vehicles, infantry"
+END
+
+CONTROLBAR:ToolTipConstructNWTankCrawler
+"Transport. Comes with 4 Red Guards. Stronger armor, but slower and more expensive. Detects stealthed units \n \n Strong vs: infantry, structures \n Weak vs: tanks, aircraft"
+END
+
+CONTROLBAR:ToolTipUSABuildPaladin
+"Howitzer: a self-propelled artillery gun. Lobs single heavy shells far over obstacles \n It cannot hit targets next to it \n \n Strong vs: structures, infantry, slow vehicles \n Weak vs: aircraft, tanks at close range"
+END
+
+SCIENCE:USAPaladin
+"Paladin Howitzer"
+END
+
+CONTROLBAR:ToolTipUSASciencePaladin
+"Paladins are self-propelled howitzers that shell the enemy from long range, cheaper than the Tomahawk but shorter in reach \n \n Built at: War Factory"
+END
+
+CONTROLBAR:ToolTipUSATalent7A
+"Abrams tanks take a fifth more damage before they die, 420 to 516, and Paladins 500 to 600."
+END
+
+CONTROLBAR:ToolTipStealthTalent7B
+"Technicals and Rocket Buggies gain 20 percent more health and leave the Arms Dealer as veterans. Light Tanks gain 20 percent more health."
+END
+
+SCIENCE:StealthTalent7BShort
+"Technical, Buggy, Light Tank +20% HP"
+END
+
+CONTROLBAR:ToolTipInfantryTalent8B
+"Assault Troop Crawlers gain 25 percent health and 15 percent speed, Helix gunships 30 percent health and Light Tanks 25 percent health."
+END
+
+HELP:Avenger-01
+"TIP: \n The Avenger shoots incoming missiles down with its own small missiles \n Keep it close to your tanks"
+END
+
+HELP:Avenger-02
+"TIP: \n Avengers with Stinger missiles only attack aircraft \n Guard them with tanks"
+END
+
+OBJECT:Crusader
+"Abrams"
+END
+
+CONTROLBAR:ConstructAmericaTankCrusader
+"Ab&rams"
+END
+
+SCIENCE:USATalent7AShort
+"Abrams, Paladins tougher"
+END
+
+SCRIPT:TrainingUnits
+"Your new War Factory can build vehicles such as the Abrams tank. Left click the Abrams button to order one. Left click it several times to build more than one"
+END
+
+SCRIPT:TrainingAbilities
+"Some units have special abilities. Select a unit to see which ones it has. Left click an ability to use it. The USA Abrams tank, for example, can build a Repair Drone. Repair Drones are small robot helpers that repair Abrams tanks damaged by enemy fire"
+END
+
+OBJECT:NWSr71
+"Blackbird"
+END
+
+OBJECT:Aurora
+"Blackbird"
+END
+
+OBJECT:AirF_Aurora
+"Blackbird"
+END
+
+OBJECT:SupW_Aurora
+"SR-72"
+END
+
+CONTROLBAR:ConstructNWSr71
+"&Blackbird"
+END
+
+CONTROLBAR:ToolTipConstructNWSr71
+"Unlocks at the 4th general's star, spends no points. Requires the Strategy Center \n Cannot be hit during its supersonic attack; slows by half after it \n \n Strong vs: structures \n Weak vs: fighters, anti-air units"
+END
+
+HELP:AuroraAlpha-01
+"TIP: \n The SR-72 drops a bomb 15 percent \n stronger than the Blackbird"
+END
+
+CONTROLBAR:ToolTipSuperweaponTalent7A
+"SR-72s gain 25 percent more health and leave the Airfield as veterans."
+END
+
+SCIENCE:SuperweaponTalent7AShort
+"SR-72 +25% HP, Veteran"
+END
+
+OBJECT:NWF22
+"Raptor"
+END
+
+OBJECT:KingRaptor
+"Raptor"
+END
+
+CONTROLBAR:ConstructNWF22
+"Ra&ptor"
+END
+
+CONTROLBAR:ConstructAmericaJetKingRaptor
+"Ra&ptor"
+END
+
+CONTROLBAR:ToolTipConstructNWF22
+"Fires six missiles at ground and air targets and detects stealth units \n Becomes stealthy with the Radar-Absorbent Coating \n \n Strong vs: aircraft, tanks, light vehicles \n Weak vs: missile infantry, anti-air defenses"
+END
+
+HELP:KingRaptor-01
+"TIP: \n The Raptor carries extra missiles and has heavier armor"
+END
+
+SCIENCE:AirForceTalent7B
+"Raptor Armour"
+END
+
+CONTROLBAR:ToolTipAirForceTalent7B
+"Raptors gain 20 percent more health and Blackbirds 30 percent."
+END
+
+CONTROLBAR:ToolTipAirForceTalent10A
+"Raptors and Comanches leave the Airfield as Elite units."
+END
+
+SCIENCE:AirForceTalent7BShort
+"Raptor +20%, Blackbird +30% HP"
+END
+
+SCIENCE:AirForceTalent10AShort
+"Raptor, Comanche built Elite"
+END
+
+CONTROLBAR:AirF_ToolTipUSABuildStealthFighter
+"Stealthed while moving \n \n Strong vs: enemy base defenses \n Weak vs: enemy fighters"
+END
+
+GUI:BioFeatures_Pos0
+"Raptor and Hornet fighters \n Stealthy Comanches \n Lancer and Fortress bombers \n Laser-guided Tomahawk strikes \n Sheridan light tank \n New-Generation Engines \n Spectre Gunship at a lower rank \n Starts with the Stealth Fighter"
+END
+
+GUI:BioFeatures_Pos3
+"SR-72 hypersonic bomber \n Stryker light tank \n Sentinel rocket drone \n Special Forces \n EMP Patriot System \n Natural Gas Power Plants \n Cheaper Cruise Missiles Salvo \n More expensive vehicles"
+END
+
+UPGRADE:NWFuelTanks
+"New Fuel Tanks"
+END
+
+CONTROLBAR:UpgradeNWFuelTanks
+"New F&uel Tanks"
+END
+
+CONTROLBAR:ToolTipUpgradeNWFuelTanks
+"Viper, Tomcat and Hornet carry a quarter more missiles, 5 instead of 4 \n Cost: they fly 9 percent slower and cost 9 percent more"
+END
+
+UPGRADE:NWAfterburner
+"Afterburner Engines"
+END
+
+CONTROLBAR:UpgradeNWAfterburner
+"&Afterburner Engines"
+END
+
+CONTROLBAR:ToolTipUpgradeNWAfterburner
+"Fighters, the Stealth Fighter and the Blackbird fly 10 percent faster \n Cost: they lose 10 percent of their health"
+END
+
+UPGRADE:NWRadarCoating
+"Radar-Absorbent Coating"
+END
+
+CONTROLBAR:UpgradeNWRadarCoating
+"Radar-Absorbent Coati&ng"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRadarCoating
+"The bombers called in by general powers become stealthy; only detectors reveal them \n Cost: these bombers fly 9 percent slower"
+END
+
+UPGRADE:NWMoreFlares
+"More Decoy Flares"
+END
+
+CONTROLBAR:UpgradeNWMoreFlares
+"More Decoy Flare&s"
+END
+
+CONTROLBAR:ToolTipUpgradeNWMoreFlares
+"Aircraft carry about 30 percent more decoy flares. Needs Countermeasures; aircraft in the air get them when they rearm \n Cost: fighters, the Blackbird and the Comanche cost 9 percent more"
+END
+
+CONTROLBAR:ToolTipConstructNWComancheRadar
+"Stealthy from the start; shows up while it attacks. Rearms in the air \n Rocket Pods take its stealth away \n \n Strong vs: tanks, light vehicles, infantry \n Weak vs: missile infantry, anti-air defenses"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRocketPodsRadar
+"Comanches get outer pods and can fire a rocket barrage along with their missiles \n Cost: they lose their stealth and fly 9 percent slower"
+END
+
+OBJECT:NWSheridan
+"Sheridan"
+END
+
+CONTROLBAR:ConstructNWSheridan
+"Sherida&n"
+END
+
+CONTROLBAR:ToolTipConstructNWSheridan
+"Fast light tank. Tougher than the Humvee, lighter than the Abrams \n \n Strong vs: light vehicles, structures \n Weak vs: aircraft, tanks, missile infantry"
+END
+
+CONTROLBAR:NWLaserDesignate
+"&Laser Designate"
+END
+
+CONTROLBAR:ToolTipNWLaserDesignate
+"Paint an enemy structure with a laser for 5.5 seconds; two Tomahawk missiles then come in from off the map and hit the marked spot \n Burton is visible while the laser is on. Ready again after 20 seconds"
+END
+
+UPGRADE:NWFirePorts
+"Fire Ports"
+END
+
+CONTROLBAR:UpgradeNWFirePorts
+"Fire P&orts"
+END
+
+CONTROLBAR:ToolTipUpgradeNWFirePorts
+"Infantry inside a Humvee can fire out of it \n Cost: Humvees drive 9 percent slower and cost 9 percent more"
+END
+
+CONTROLBAR:ToolTipUSABuildHumvee
+"Transport. Infantry inside can fire out after the Fire Ports upgrade \n \n Strong vs: infantry \n Weak vs: tanks"
+END
+
+CONTROLBAR:AirF_TooltipUSAUpgradeLaserMissiles
+"Raptor, Hornet and Stealth Fighter missiles do 12% more damage"
+END
+
+TOOLTIP:ProRules
+"The tournament list. No Cruise Missiles Salvo or SCUD Storm, except the Superweapon General's one salvo. The Nuclear Missile silo goes up but never fires. No Blackbird, no demo bike, no suicide bombs or Neutron Shells, and no Carpet Bomb before rank 3. A Microwave Tank cannot freeze a building still going up, nobody builds within 300 of an enemy building, and nobody puts more than two Patriots, Gatling Cannons or Stinger Sites round one group of oil derricks."
+END
+
+TOOLTIP:LegacySound
+"The original game's sound: no pitch bend on passing sounds, no Blackbird sonic boom, no cap on battle sounds or unit replies, no limiter, no map ambience and no music following the fight. Master volume, the device and the speakers still apply. Takes effect at once."
+END
+
+CONTROLBAR:ConstructAmericaJetAurora
+"&Blackbird"
+END
+
+CONTROLBAR:ToolTipUSABuildAurora
+"Unlocks at the 4th general's star, spends no points. Requires the Strategy Center \n Cannot be hit during its supersonic attack; slows by half after it \n \n Strong vs: structures \n Weak vs: fighters, anti-air units"
+END
+
+CONTROLBAR:AirF_ToolTipUSABuildAurora
+"Unlocks at the 4th general's star, spends no points. Requires the Strategy Center \n Cannot be hit during its supersonic attack; slows by half after it \n \n Strong vs: structures \n Weak vs: fighters, anti-air units"
+END
+
+CONTROLBAR:ToolTipUSABuildHyersonicAurora
+"Unlocks at the 4th general's star, spends no points. Requires the Strategy Center \n Cannot be hit during its supersonic attack; slows by half after it \n \n Strong vs: structures \n Weak vs: fighters, anti-air units"
+END
+
+CONTROLBAR:ToolTipUSABuildFuelAirAurora
+"Unlocks at the 4th general's star, spends no points. Requires the Strategy Center \n 15 percent faster than the Blackbird, with a 15 percent stronger bomb. Cannot be hit during its hypersonic attack \n In return: it slows down after the attack \n \n Strong vs: structures \n Weak vs: fighters, anti-air units"
+END
+
+CONTROLBAR:ConstructAmericaJetFuelAirAurora
+"S&R-72"
+END
+
+OBJECT:NWKomur
+"Coal Power Plant"
+END
+
+OBJECT:NWGaz
+"Natural Gas Power Plant"
+END
+
+CONTROLBAR:ConstructNWKomur
+"Coal Power Pla&nt"
+END
+
+CONTROLBAR:ConstructNWGaz
+"Natural Gas Power Pla&nt"
+END
+
+CONTROLBAR:ToolTipConstructNWKomur
+"Provides power to USA bases \n \n Power provided: 4"
+END
+
+CONTROLBAR:ToolTipConstructNWKomurLazer
+"Provides power to USA bases \n \n Power provided: 7"
+END
+
+CONTROLBAR:ToolTipConstructNWGaz
+"Provides power to USA bases, more than a Coal Power Plant \n In return: if it is lost, base defenses can be left without power \n \n Power provided: 5"
+END
+
+UPGRADE:NWConverters
+"Better Converters"
+END
+
+CONTROLBAR:UpgradeNWConverters
+"Better C&onverters"
+END
+
+CONTROLBAR:ToolTipUpgradeNWConverters
+"Every power plant, standing or new, gives about 25 percent more power: 4 to 5, 7 to 9, natural gas 5 to 6 \n Cost: new power plants cost 9 percent more"
+END
+
+SCRIPT:TrainingPower
+"You have freed a USA Power Plant. Power plants supply power to American and Chinese bases. Your power bar shows how much power your base has. If your base runs low on power, base defenses may shut down and your radar goes offline"
+END
+
+HELP:AdvancedRods-01
+"TIP: \n The Natural Gas Power Plant provides more power than the Coal Power Plant"
+END
+
+ACADEMY:RanOutOfPower
+"The GLA needs no power, but China and the USA eat it like candy. A general who wants a strong base must spend money on plenty of power to keep the war machine turning. Build Coal or Natural Gas Power Plants, or Nuclear Reactors. Low power can mean low performance"
+END
+
+GUI:BioFeatures_Pos5
+"Railgun Tank \n Railgun Defense \n LRRC artillery \n Cheaper Avengers \n More productive Coal Power Plants \n No Tomahawk Missile Launcher"
+END
+
+OBJECT:BattleDrone
+"Repair Drone"
+END
+
+UPGRADE:BattleDrone
+"Repair Drone"
+END
+
+CONTROLBAR:ConstructAmericaVehicleBattleDrone
+"Repair Dr&one"
+END
+
+CONTROLBAR:ToolTipUSABuildBattleDrone
+"Stays with its vehicle and repairs it. Unarmed \n A vehicle carries one drone at a time"
+END
+
+OBJECT:NWQuadDrone
+"Avcı"
+END
+
+UPGRADE:NWQuadDrone
+"Avcı"
+END
+
+CONTROLBAR:ConstructNWQuadDrone
+"&Avcı"
+END
+
+CONTROLBAR:ToolTipConstructNWQuadDrone
+"Four-rotor drone with a machine gun; attacks what its vehicle attacks. Costs 15 percent more than the Repair Drone and does not repair \n A vehicle carries one drone at a time \n \n Strong vs: infantry \n Weak vs: tanks, missile infantry"
+END
+
+OBJECT:NWBomberAirfield
+"Large Airfield"
+END
+
+CONTROLBAR:ConstructNWBomberAirfield
+"&Large Airfield"
+END
+
+CONTROLBAR:ToolTipConstructNWBomberAirfield
+"One wide runway and two large hangars. Builds only the Lancer and the Fortress \n Requires the Strategy Center \n \n Power used: 1"
+END
+
+OBJECT:NWB1
+"Lancer"
+END
+
+OBJECT:NWB52
+"Fortress"
+END
+
+CONTROLBAR:ConstructNWB1
+"&Lancer"
+END
+
+CONTROLBAR:ConstructNWB52
+"&Fortress"
+END
+
+CONTROLBAR:ToolTipConstructNWB1
+"Fast carpet bomber. Drops 12 bombs in a line in one pass, then returns to rearm \n The only upgrade it takes is Countermeasures. You can own 4 Lancers and Fortresses in all \n \n Strong vs: structures, vehicles \n Weak vs: fighters, anti-air units"
+END
+
+CONTROLBAR:ToolTipConstructNWB52
+"Slow, sturdy carpet bomber. Drops 24 bombs in a wide line in one pass, then returns to rearm \n The only upgrade it takes is Countermeasures. You can own 4 Lancers and Fortresses in all \n \n Strong vs: structures, vehicles \n Weak vs: fighters, anti-air units"
+END
+
+CONTROLBAR:NWCarpetBomb
+"&Carpet Bombing"
+END
+
+CONTROLBAR:ToolTipNWCarpetBomb
+"Drops every bomb along the flight path, centered on the chosen point \n Friendly units under the line are hit too"
+END
+
+OBJECT:NWSr72
+"SR-72"
+END
+
+CONTROLBAR:ConstructNWSr72
+"S&R-72"
+END
+
+CONTROLBAR:ToolTipConstructNWSr72
+"Unlocks at the 4th general's star, spends no points. Requires the Strategy Center \n 15 percent faster than the Blackbird, with a 15 percent stronger bomb. Cannot be hit during its hypersonic attack \n In return: it slows down after the attack \n \n Strong vs: structures \n Weak vs: fighters, anti-air units"
+END

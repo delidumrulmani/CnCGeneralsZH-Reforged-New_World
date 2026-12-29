@@ -1,0 +1,156 @@
+MAP:NW_Kosovo07
+"Kosova 07 - Son Hesaplaşma"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K01_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
+MAP:NW_K07_SiloMilo
+"Silo Milo"
+END
+
+MAP:NW_K07_Hikaye1
+"Anlatıcı: Fırtınalı ve karlı son vadi boğazı, genel taarruz cephesi."
+END
+
+MAP:NW_K07_Hikaye2
+"Anlatıcı: Katliamların baş sorumlusu Silo Milo, tüm zırhlı tugayını ve Akrepler özel birliklerini"
+END
+
+MAP:NW_K07_Hikaye3
+"Anlatıcı: ana üssü yok etmek üzere vadiye sürer."
+END
+
+MAP:NW_K07_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Silo Milo katliamların baş sorumlusudur."
+END
+
+MAP:NW_K07_Brifing2
+"Albay Ahmet (telsiz): Bu adamı ve özel birliğini burada durdurmazsak Kosova düşer."
+END
+
+MAP:NW_K07_Brifing3
+"Albay Ahmet (telsiz): NATO uçakları yolda ama gelene kadar ana üssü elde tutmak zorundasınız."
+END
+
+MAP:NW_K07_Brifing4
+"Albay Ahmet (telsiz): Bu senin ve timinin en büyük sınavı. Başarılar yüzbaşı."
+END
+
+MAP:NW_K07_BrifingYanit1
+"Yüzbaşı Mehmet: Emredersiniz albayım, bütün mevzilere duyurulsun."
+END
+
+MAP:NW_K07_BrifingYanit2
+"Yüzbaşı Mehmet: Son mermimize, son nefesimize kadar buradayız. Silo Milo bu vadiden geçemeyecek."
+END
+
+MAP:NW_K07_Ahmet1
+"Albay Ahmet (telsiz): Mehmet, tüm birliklerini topla. Silo Milo geliyor. Bu son."
+END
+
+MAP:NW_K07_Mehmet1
+"Yüzbaşı Mehmet: Gel bakalım, geleceğin varsa göreceğin de var!"
+END
+
+MAP:NW_K07_Ahmet2
+"Albay Ahmet (telsiz): Katliamların beyni. Tanklarını vadiye sürdü, arkasında kimseyi bırakmıyor."
+END
+
+MAP:NW_K07_Selim1
+"Astsubay Selim: Yüzbaşım, ufukta tanklar var. Onlarcası."
+END
+
+MAP:NW_K07_Ahmet3
+"Albay Ahmet (telsiz): NATO hava desteği yolda. Uçaklar gelene kadar dayan Mehmet."
+END
+
+MAP:NW_K07_Hedef
+"Görev: NATO uçakları gelene kadar üssü savun. Komuta Merkezi yıkılmasın, Mehmet ölmesin."
+END
+
+MAP:NW_K07_Sayac
+"NATO'nun varışına kalan:"
+END
+
+MAP:NW_K07_Dogu
+"Astsubay Selim: Doğu geçidinden Akrep milisleri geliyor! Yanlarında roketatarlar var."
+END
+
+MAP:NW_K07_Bati
+"Astsubay Selim: Batı kanyonunda tank sesi. Ağır geliyorlar!"
+END
+
+MAP:NW_K07_Yaklasti
+"Albay Ahmet (telsiz): Uçaklar havada Mehmet. Az kaldı, hattı bırakma!"
+END
+
+MAP:NW_K07_Nato
+"Albay Ahmet (telsiz): NATO uçakları üzerinizde! Başınızı eğin!"
+END
+
+MAP:NW_K07_Boss1
+"Silo Milo nihayet sahaya indi. Komuta tankı vadinin ağzını kapatıyor."
+END
+
+MAP:NW_K07_Boss2
+"Yüzbaşı Mehmet: Geliyor. Hazır ol."
+END
+
+MAP:NW_K07_Hedef2
+"Görev: Silo Milo'nun komuta tankını ve sahada kalan bütün düşmanı yok et."
+END
+
+MAP:NW_K07_Zirh
+"Silo Milo, kalan zırh (yüzde):"
+END
+
+MAP:NW_K07_Zafer1
+"Anons: Silo Milo etkisiz hâle getirildi."
+END
+
+MAP:NW_K07_Zafer2
+"Albay Ahmet (telsiz): Bitti Mehmet. Kosova'da gün doğuyor."
+END
+
+MAP:NW_K07_Zafer3
+"Doktor Arben: Biz burada kalmaya devam edeceğiz. Ama artık yalnız değiliz."
+END
+
+MAP:NW_K07_Zafer4
+"Elena: Çocuklar sabah ışığını gördü. İlk kez bu kadar çok güldüler."
+END
+
+MAP:NW_K07_Zafer5
+"Dren: Dağ bizimdi zaten. Şimdi de öyle."
+END
+
+MAP:NW_K07_Zafer6
+"Luan: Bu savaşı dünyaya anlatacağım. Kimse unutmayacak."
+END
+
+MAP:NW_K07_Zafer7
+"Milorad: Yanlış taraftaydım, çok uzun süre. Geç kalmadım umarım."
+END
+
+MAP:NW_K07_Zafer8
+"Yüzbaşı Mehmet: Geç kalmadın."
+END
+
+MAP:NW_K07_Yenilgi
+"Albay Ahmet (telsiz): Komuta Merkezi düştü. Geri çekil Mehmet!"
+END
+
+MAP:NW_K07_Yenilgi2
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+

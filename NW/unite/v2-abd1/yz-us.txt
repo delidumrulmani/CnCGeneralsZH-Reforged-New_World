@@ -1,0 +1,2 @@
+# taraf  yapi  X  Y  aci   (paket.ps1: bilgisayar oyuncunun us listesinin sonuna eklenir)
+AmericaAirForceGeneral AirF_NWBomberAirfield 865 545 -45

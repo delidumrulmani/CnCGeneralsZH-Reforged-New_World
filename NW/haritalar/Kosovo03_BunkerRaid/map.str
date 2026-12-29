@@ -1,0 +1,112 @@
+MAP:NW_Kosovo03
+"Kosova 03 - Cephanelik Baskını"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K03_Depo
+"Mühimmat Deposu"
+END
+
+MAP:NW_K03_Muhendis
+"İstihkâm Mühendisi"
+END
+
+MAP:NW_K03_Hikaye1
+"Anlatıcı: Yoğun ormanlık bir dağ geçidi, sisli bir gündüz."
+END
+
+MAP:NW_K03_Hikaye2
+"Anlatıcı: Eski Yugoslav ordusundan kalma dağ altı devasa mühimmat sığınağı keşfedilmiştir. Çelik takviyeli kapılar kilitlidir."
+END
+
+MAP:NW_K03_Hikaye3
+"Anlatıcı: Yüzbaşı Mehmet'in mühendis timi kaynak ekipmanıyla kapıyı keserken, düşman üç koldan,"
+END
+
+MAP:NW_K03_Hikaye4
+"Anlatıcı: Kuzeybatı Geçidi, Doğu Sırtı ve Güney Vadi'den, sığınağı kuşatıp yok etmeye çalışır."
+END
+
+MAP:NW_K03_Brifing1
+"Albay Ahmet (telsiz): Mehmet, o mühimmat sonraki operasyonlarımız için kritik önemde."
+END
+
+MAP:NW_K03_Brifing2
+"Albay Ahmet (telsiz): Mühendislerin kapıyı keserken onları ne pahasına olursa olsun koru. Zamanla yarışıyorsunuz."
+END
+
+MAP:NW_K03_Dren1
+"Dren: Ben Dren. Bu yolu yalnızca avcılar bilir. Ve ben."
+END
+
+MAP:NW_K03_Mehmet1
+"Yüzbaşı Mehmet: Depo kapıları zincirli. Anahtar yok."
+END
+
+MAP:NW_K03_Ahmet1
+"Albay Ahmet (telsiz): Kilitler elektronik. Açılması zaman alır. O zamana kadar dayan."
+END
+
+MAP:NW_K03_Selim1
+"Astsubay Selim: Kapı sistemini çözüyorum yüzbaşım. Yüzde yüze ulaşınca açılır. O zamana kadar düşmanı yaklaştırmayın!"
+END
+
+MAP:NW_K03_Hedef
+"Görev: Mühendisler kapıyı açana dek depoyu koru."
+END
+
+MAP:NW_K03_Ilerleme
+"Depo kapısı, yüzde:"
+END
+
+MAP:NW_K03_Dalga1
+"Dren: Kuzeybatı patikasında hareket var. Mühendislerin peşindeler!"
+END
+
+MAP:NW_K03_Selim2
+"Astsubay Selim: Yüzde elli! Gürültüyü duymuşlar, üzerimize geliyorlar!"
+END
+
+MAP:NW_K03_MuhYok
+"Astsubay Selim: Mühendisler vuruldu! Kapı çalışması durdu, yeni ekip yolda."
+END
+
+MAP:NW_K03_MuhSayac
+"Yeni mühendis ekibi:"
+END
+
+MAP:NW_K03_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K03_MuhGeldi
+"Astsubay Selim: Yeni mühendisler üsten çıktı, kapıya gidiyorlar."
+END
+
+MAP:NW_K03_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K03_Zafer1
+"Yüzbaşı Mehmet: Bu modern teçhizat! Tam ihtiyacımız olan şey."
+END
+
+MAP:NW_K03_Zafer2
+"Depo açıldı. Yeni birimler ve geliştirmeler kullanıma hazır."
+END
+
+MAP:NW_K03_Zafer3
+"Albay Ahmet (telsiz): Güzel. Şimdi şehre yaklaş. Hastanenin ışığı hâlâ yanıyor ama ne kadar süre yanacağını bilmiyoruz."
+END
+
+MAP:NW_K03_Yenilgi
+"Astsubay Selim: Savunma çöktü yüzbaşım! Depoya erişemiyoruz!"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
