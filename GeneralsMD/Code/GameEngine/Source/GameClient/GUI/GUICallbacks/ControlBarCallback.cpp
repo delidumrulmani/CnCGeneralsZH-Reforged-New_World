@@ -168,6 +168,8 @@ static void radarPickEnemy( Drawable *draw, void *userData )
 		return;
 	if( obj->getRadarPriority() == RADAR_PRIORITY_LOCAL_UNIT_ONLY )
 		return;
+	if( obj->testStatus( OBJECT_STATUS_RADAR_STEALTH ) )
+		return;
 	if( draw->getStealthLook() == STEALTHLOOK_INVISIBLE || draw->isDrawableEffectivelyHidden() )
 		return;
 	const Bool detected = obj->testStatus( OBJECT_STATUS_DETECTED );

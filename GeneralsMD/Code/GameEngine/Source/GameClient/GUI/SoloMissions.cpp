@@ -92,7 +92,13 @@ static void drawUnderSeats( const OnlineBoard &board, Real right, Real top, Real
 	homeKey( board.pane, board.at( 0, key, right, key + KEY_TALL ), TheGameText->fetch( "GUI:SoloOpenOnLan" ), soloLanMission, 0, !TheGlobalData->m_noMultiplayer, HOME_TAB_TEXT );
 }
 
-static const MissionsActions ACTIONS = { won, openMissions, picked, lookAt, drawUnderSeats };
+static void drawNothing( const OnlineBoard &, Real, Real, Real )
+{
+	// a New World mission is one player's
+}
+
+static const MissionsActions ACTIONS = { won, openMissions, picked, lookAt, drawUnderSeats, FALSE };
+static const MissionsActions NEW_WORLD_ACTIONS = { won, openMissions, picked, lookAt, drawNothing, TRUE };		// NW
 
 static void pressStart( Int )
 {
@@ -135,23 +141,34 @@ static void turn( Int lines )
 	missionsPageTurn( lines );
 }
 
-void SoloMissionsInit( WindowLayout *layout, void * )
+static void openPage( WindowLayout *layout, const MissionsActions &actions, const char *master, const char *parent, UIStyle::OnlineTab tab )
 {
 	s_isStarted = FALSE;
 	s_record = NEW MissionRecord;
 	s_name = OnlineNickBytes( SkirmishPreferences().getUserName() );
 	s_face = homeArmyPicture( soloLastArmy() );
 	followRecord();
-	missionsPageOpen( ACTIONS );
+	missionsPageOpen( actions );
 
 	SoloPage page = {};
-	page.master = "SoloMissions.wnd";
-	page.parent = "SoloMissionsParent";
-	page.tab = UIStyle::SOLO_TAB_MISSIONS;
+	page.master = master;
+	page.parent = parent;
+	page.tab = tab;
 	page.draw = drawPage;
 	page.wheel = turn;
 	page.busy = isWaiting;
 	soloOpen( layout, page );
+}
+
+void SoloMissionsInit( WindowLayout *layout, void * )
+{
+	openPage( layout, ACTIONS, "SoloMissions.wnd", "SoloMissionsParent", UIStyle::SOLO_TAB_MISSIONS );
+}
+
+/// NW: the same page with the New World regions alone
+void SoloNewWorldInit( WindowLayout *layout, void * )
+{
+	openPage( layout, NEW_WORLD_ACTIONS, "SoloNewWorld.wnd", "SoloNewWorldParent", UIStyle::SOLO_TAB_NEWWORLD );
 }
 
 void SoloMissionsUpdate( WindowLayout *layout, void * )

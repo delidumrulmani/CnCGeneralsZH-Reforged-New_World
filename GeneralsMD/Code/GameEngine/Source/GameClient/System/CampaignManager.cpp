@@ -369,6 +369,18 @@ Campaign *CampaignManager::findTrack( const AsciiString &track )
 }
 
 //-----------------------------------------------------------------------------
+AsciiString Campaign::getPictureSide( void ) const
+{
+	return isNewWorld() ? m_playerFactionName : getSide();
+}
+
+//-----------------------------------------------------------------------------
+Bool Campaign::isNewWorld( void ) const
+{
+	return m_name.startsWith( "nw_" );
+}
+
+//-----------------------------------------------------------------------------
 Campaign *CampaignManager::getCurrentCampaign( void )
 {
 	return m_currentCampaign;

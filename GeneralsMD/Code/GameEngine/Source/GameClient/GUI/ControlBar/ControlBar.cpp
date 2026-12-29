@@ -145,6 +145,7 @@ const FieldParse CommandButton::s_commandButtonFieldParseTable[] =
 	{ "ButtonBorderType",			INI::parseLookupList,				 CommandButtonMappedBorderTypeNames, offsetof( CommandButton, m_commandButtonBorder ) },
 	{ "RadiusCursorType",			INI::parseIndexList,				 TheRadiusCursorNames, offsetof( CommandButton, m_radiusCursor ) },
 	{ "UnitSpecificSound",		INI::parseAudioEventRTS,		 NULL, offsetof( CommandButton, m_unitSpecificSound ) }, 
+	{ "NextLevelButton",			INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_nextLevelName ) },		// NW
 
 	{ NULL,						NULL,												 NULL, 0 }  // keep this last
 
@@ -1907,6 +1908,7 @@ CommandButton::CommandButton( void )
 	m_science.clear();
 	m_specialPower = NULL;
 	m_buttonImage = NULL;
+	m_nextLevel = NULL;
 
 	//Code renderer handles these states now.
 	//m_disabledImage = NULL;
@@ -2044,6 +2046,24 @@ Bool CommandButton::isReady(const Object *sourceObj) const
 		return true;
 
 	return false;
+}
+
+//-------------------------------------------------------------------------------------------------
+const CommandButton* CommandButton::getLevelFor( const Player *player, const Object *obj ) const
+{
+	const CommandButton *button = this;
+	if( player == NULL )
+		return button;
+	// a chain that names itself ends too
+	enum { MOST_LEVELS = 16 };
+	for( Int step = 0; step < MOST_LEVELS && button->m_nextLevel != NULL && button->m_upgradeTemplate != NULL; ++step )
+	{
+		if( !player->hasUpgradeComplete( button->m_upgradeTemplate ) &&
+				( obj == NULL || !obj->hasUpgrade( button->m_upgradeTemplate ) ) )
+			break;
+		button = button->m_nextLevel;
+	}
+	return button;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2209,6 +2229,14 @@ const CommandButton* CommandSet::getCommandButton(Int i) const
 		return button;
 
 	return m_command[i]; 
+}
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+const CommandButton* CommandSet::getCommandButton( Int i, const Object *obj ) const
+{
+	const CommandButton *button = getCommandButton( i );
+	return button != NULL ? button->getLevelFor( obj != NULL ? obj->getControllingPlayer() : NULL, obj ) : NULL;
 }
 
 //-------------------------------------------------------------------------------------------------

@@ -193,6 +193,7 @@ WeaponSet::WeaponSet()
 	m_totalDamageTypeMask.clear();
 	m_hasPitchLimit = false;
 	m_hasDamageWeapon = false;
+	m_clipChange = 0;
 	for (Int i = 0; i < WEAPONSLOT_COUNT; ++i)
 		m_weapons[i] = NULL;
 }
@@ -400,6 +401,7 @@ void WeaponSet::updateWeaponSet(const Object* obj)
 			if (set->getNth((WeaponSlotType)i))
 			{
 				m_weapons[i] = TheWeaponStore->allocateNewWeapon(set->getNth((WeaponSlotType)i), (WeaponSlotType)i);
+				m_weapons[i]->setClipChange( m_clipChange, FALSE );		// NW
 				m_weapons[i]->loadAmmoNow(obj);	// start 'em all with full clips.
 
 				// no, do NOT do this; always start with the cur weapon being primary, even if there is no primary
@@ -503,6 +505,15 @@ Int WeaponSet::getVictimAntiMask(const Object* victim)
 	{
 		return WEAPON_ANTI_GROUND;
 	}
+}
+
+//-------------------------------------------------------------------------------------------------
+void WeaponSet::setClipChange( Int change, Bool restock )
+{
+	m_clipChange = change;
+	for( Int i = 0; i < WEAPONSLOT_COUNT; i++ )
+		if( m_weapons[ i ] )
+			m_weapons[ i ]->setClipChange( change, restock );
 }
 
 //-------------------------------------------------------------------------------------------------

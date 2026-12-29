@@ -533,7 +533,7 @@ static const CommandButton *upgradeButton( const UpgradeTemplate *upgrade )
 	const CommandSet *set = seller ? TheControlBar->findCommandSet( seller->getCommandSetString() ) : NULL;
 	for( Int slot = 0; set && slot < MAX_COMMANDS_PER_SET; ++slot )
 	{
-		const CommandButton *button = set->getCommandButton( slot );
+		const CommandButton *button = set->getCommandButton( slot, seller );		// NW
 		if( button && button->getUpgradeTemplate() == upgrade && button->getTextLabel().isNotEmpty() )
 			return button;
 	}
@@ -568,11 +568,23 @@ static UnicodeString gainsText( const std::vector< FigureChange > &changes )
 	return text;
 }
 
+/// NW: the player's UnitModifier lines on the figures, as the unit comes out of the factory
+static void applyUnitModifier( UnitFigures &figures, const UnitModifier &modifier )
+{
+	figures.health *= modifier.factor( UNITMOD_HEALTH );
+	for( Int slot = PRIMARY_WEAPON; slot < WEAPONSLOT_COUNT; ++slot )
+	{
+		figures.slots[ slot ].damage *= modifier.factor( UNITMOD_DAMAGE );
+		figures.slots[ slot ].range *= modifier.factor( UNITMOD_RANGE );
+		figures.slots[ slot ].attacksPerSecond *= modifier.factor( UNITMOD_RATE_OF_FIRE );
+	}
+}
+
 //-------------------------------------------------------------------------------------------------
 /** A unit's health and weapon with the upgrades the player owns, in green what they would be with the
 	* rest, and a row for each upgrade that changes one of them: what it adds, or that he has it. */
 //-------------------------------------------------------------------------------------------------
-static void putWeaponAndUpgrades( BuildCard &card, const ThingTemplate *thing, const Player *player )
+static void putWeaponAndUpgrades( BuildCard &card, const ThingTemplate *thing, const Player *player, const UnitModifier &modifier )
 {
 	const UpgradeEffects effects = findUpgradeEffects( thing );
 	UpgradeEffect all = {};
@@ -601,7 +613,9 @@ static void putWeaponAndUpgrades( BuildCard &card, const ThingTemplate *thing, c
 		card.rows.push_back( row );
 	}
 
-	const UnitFigures now = figuresOf( thing, ownedEffect( effects, player, "" ) ), later = figuresOf( thing, all );
+	UnitFigures now = figuresOf( thing, ownedEffect( effects, player, "" ) ), later = figuresOf( thing, all );
+	applyUnitModifier( now, modifier );		// NW
+	applyUnitModifier( later, modifier );
 	if( REAL_TO_INT( now.health ) > 0 )
 		card.body.push_back( figure( ControlBarTooltipImages::ICON_HEALTH, TheGameText->fetch( "TOOLTIP:StatHealth" ), now.health, later.health ) );
 	const Int main = now.mainSlot();
@@ -1168,9 +1182,11 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 						{
 							cardWarning = TheGameText->fetch( "TOOLTIP:TooltipCannotPurchaseBecauseQueueFull" );
 						}
-						else if( !TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeTemplate, FALSE ) )
+						else if( TheUpgradeCenter->isUnlocked( ThePlayerList->getLocalPlayer(), selectedObject, upgradeTemplate ) &&		// NW: else the card says what it waits for
+										 !TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeTemplate, FALSE ) )
 						{
-							cardWarning = TheGameText->fetch( "TOOLTIP:TooltipNotEnoughMoneyToBuild" );
+							cardWarning = TheGameText->fetch( upgradeTemplate->getResearchCost() > 0 ? "TOOLTIP:NotEnoughResearch"		// NW
+								: "TOOLTIP:TooltipNotEnoughMoneyToBuild" );
 						}
 					}
 				}
@@ -1201,14 +1217,16 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 			card.kind = isStructure ? BuildCard::KIND_BUILDING : BuildCard::KIND_UNIT;
 			card.time = clockText( thingTemplate->calcTimeToBuild( player ) );
 			const ThingTemplate *built = builtAs( thingTemplate );
-			putWeaponAndUpgrades( card, built, player );
+			UnitModifier modifier;		// NW
+			TheUpgradeCenter->findUnitModifier( built, player->getCompletedUpgradeMask(), NULL, &modifier );
+			putWeaponAndUpgrades( card, built, player, modifier );
 			const UnicodeString armor = armorClass( built );
 			if( !armor.isEmpty() )
 			{
 				const BuildCard::Figure put = { ControlBarTooltipImages::ICON_ARMOR, TheGameText->fetch( "TOOLTIP:StatArmor" ), armor, UnicodeString::TheEmptyString };
 				card.body.push_back( put );
 			}
-			const Int speed = isStructure ? 0 : topSpeed( built );
+			const Int speed = isStructure ? 0 : REAL_TO_INT( topSpeed( built ) * modifier.factor( UNITMOD_SPEED ) );
 			if( speed > 0 )
 				card.body.push_back( figure( ControlBarTooltipImages::ICON_SPEED, TheGameText->fetch( "TOOLTIP:StatSpeed" ), (Real)speed, (Real)speed ) );
 			powerSaid = thingTemplate->getEnergyProduction();
@@ -1315,10 +1333,23 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 					card.cost = UIStyle::grouped( costToBuild );
 					card.costIsMoney = TRUE;
 				}
+				else if( upgradeTemplate->getResearchCost() > 0 )		// NW
+					card.cost.format( TheGameText->fetch( "TOOLTIP:ResearchCost" ), upgradeTemplate->getResearchCost() );
 				card.time = clockText( upgradeTemplate->calcTimeToBuild( player ) );
 
 				if( missingScience )
 					cardRequires.format( TheGameText->fetch( "CONTROLBAR:Requirements" ).str(), TheGameText->fetch( "CONTROLBAR:GeneralsPromotion" ).str() );
+				else if( playerUpgradeButton || objectUpgradeButton )		// NW: the tier before
+				{
+					const Drawable *draw = TheInGameUI->getFirstSelectedDrawable();
+					if( !TheUpgradeCenter->isUnlocked( player, draw ? draw->getObject() : NULL, upgradeTemplate ) )
+					{
+						const UpgradeTemplate *before = upgradeTemplate->getRequiredUpgrade();
+						const CommandButton *seller = upgradeButton( before );
+						const UnicodeString beforeName = ControlBar_withoutHotkey( TheGameText->fetch( seller ? seller->getTextLabel() : before->getDisplayNameLabel() ) );
+						cardRequires.format( TheGameText->fetch( "CONTROLBAR:Requirements" ).str(), beforeName.str() );
+					}
+				}
 			}
 		}	
 		else if( st != SCIENCE_INVALID && !fireScienceButton )

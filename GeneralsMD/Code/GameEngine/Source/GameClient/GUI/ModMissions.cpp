@@ -317,7 +317,7 @@ static const char *const SIDES[] = { "usa", "china", "gla" };
 /// its place in SIDES, their count for a campaign of no side
 static size_t sidePlace( const Campaign *campaign )
 {
-	const AsciiString side = campaign->getSide();
+	const AsciiString side = campaign->getPictureSide();
 	size_t place = 0;
 	while (place < ARRAY_SIZE( SIDES ) && side.compareNoCase( SIDES[ place ] ) != 0)
 		++place;

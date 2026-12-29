@@ -40,6 +40,7 @@
 #include "Common/RandomValue.h"
 #include "Common/Player.h"
 #include "Common/ThingTemplate.h"
+#include "Common/Upgrade.h"
 #include "Common/Xfer.h"
 #include "GameClient/GameText.h"
 #include "GameClient/InGameUI.h"
@@ -137,7 +138,8 @@ Bool SalvageCrateCollide::eligibleForWeaponSet( Object *other )
 	if( other->testWeaponSetFlag(WEAPONSET_CRATEUPGRADE_TWO) )
 		return FALSE;
 
-	return TRUE;
+	// NW: how far his salvage upgrades let him take it
+	return TheUpgradeCenter->getSalvageLimit( other->getControllingPlayer() ) >= ( other->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_ONE ) ? 2 : 1 );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -152,7 +154,8 @@ Bool SalvageCrateCollide::eligibleForArmorSet( Object *other )
 	if( other->testArmorSetFlag(ARMORSET_CRATE_UPGRADE_TWO) )
 		return FALSE;
 
-	return TRUE;
+	// NW: as the weapon's
+	return TheUpgradeCenter->getSalvageLimit( other->getControllingPlayer() ) >= ( other->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_ONE ) ? 2 : 1 );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -169,7 +172,8 @@ Bool SalvageCrateCollide::eligibleForLevel( Object *other )
 	if( !other->getExperienceTracker()->isTrainable() )
 		return FALSE;
 
-	return TRUE;
+	// NW: the rank a fully fitted salvager may take off a wreck is the third and last step
+	return TheUpgradeCenter->getSalvageLimit( other->getControllingPlayer() ) >= 3;
 }
 
 // ------------------------------------------------------------------------------------------------

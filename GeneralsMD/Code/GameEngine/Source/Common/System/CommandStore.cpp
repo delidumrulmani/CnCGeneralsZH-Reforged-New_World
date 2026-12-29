@@ -169,6 +169,39 @@ const CommandSet *CommandStore::findCommandSet( const AsciiString& name )
 }
 
 //-------------------------------------------------------------------------------------------------
+/** NW: a button may name one defined after it, so the names wait for the whole file, and for a map.ini's
+	* overrides.  Kept as pointers because the computer players' workers read command sets side by side. */
+//-------------------------------------------------------------------------------------------------
+void CommandStore::resolveNextLevels( void )
+{
+	for( CommandButton *listed = m_commandButtons; listed; listed = listed->friend_getNext() )
+	{
+		// a set holds the button as it was when the set was read, so every version gets the link
+		for( Overridable *version = listed; version; version = version->friend_getNextOverride() )
+		{
+			CommandButton *button = (CommandButton *)version;
+			const AsciiString &name = button->friend_getNextLevelName();
+			const CommandButton *next = name.isEmpty() || name.compareNoCase( "None" ) == 0 ? NULL : findCommandButton( name );
+			if( next == NULL && name.isNotEmpty() && name.compareNoCase( "None" ) != 0 )
+				DEBUG_LOG(( "CommandButton %s: NextLevelButton '%s' is no button\n", button->getName().str(), name.str() ));
+			button->friend_setNextLevel( next );
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+const CommandButton *CommandStore::findNextLevelOf( const UpgradeTemplate *upgrade )
+{
+	for( const CommandButton *button = m_commandButtons; button; button = button->getNext() )
+	{
+		const CommandButton *final = (const CommandButton *)button->getFinalOverride();
+		if( final->getUpgradeTemplate() == upgrade && final->getNextLevel() != NULL )
+			return final->getNextLevel();
+	}
+	return NULL;
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Allocate a new command button, assign name, and tie to list */
 //-------------------------------------------------------------------------------------------------
 CommandButton *CommandStore::newCommandButton( const AsciiString& name )

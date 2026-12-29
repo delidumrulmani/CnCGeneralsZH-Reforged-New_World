@@ -392,6 +392,7 @@ Player::Player( Int playerIndex )
 	m_seatsGone = 0;
 	m_rankLevel = 0;
 	m_sciencePurchasePoints = 0;
+	m_researchPoints = 0;
 	m_side = 0;
 	m_baseSide = 0;
 	m_skillPoints = 0;
@@ -3010,6 +3011,13 @@ Bool Player::addScience(ScienceType science)
 }
 
 //=============================================================================
+void Player::addResearchPoints( Int delta )
+{
+	// both sides are far inside an Int: the pool by its cap, a delta by the INI ranges that feed it
+	m_researchPoints = max( 0, min( m_researchPoints + delta, (Int)MAX_RESEARCH_POINTS ) );
+}
+
+//=============================================================================
 void Player::addSciencePurchasePoints(Int delta)
 {
 	//DEBUG_LOG(("Adding SciencePurchasePoints %d -> %d\n",m_sciencePurchasePoints,m_sciencePurchasePoints+delta));
@@ -4170,6 +4178,12 @@ void Player::onUpgradeCompleted( const UpgradeTemplate *upgradeTemplate )
 }
 
 //=================================================================================================
+static void refreshObjectUnitModifier( Object *obj, void * /*userData*/ )		// NW
+{
+	obj->refreshUnitModifier();
+}
+
+//=================================================================================================
 /** Remove upgrade from a player */
 //=================================================================================================
 void Player::removeUpgrade( const UpgradeTemplate *upgradeTemplate )
@@ -4191,7 +4205,11 @@ void Player::removeUpgrade( const UpgradeTemplate *upgradeTemplate )
 		m_upgradesCompleted.clear( oldMask );
 
 		if( upgrade->getStatus() == UPGRADE_STATUS_COMPLETE )
+		{
 			onUpgradeRemoved();
+			if( upgradeTemplate->hasUnitModifiers() )		// NW: every unit gives back what it made of them
+				iterateObjects( refreshObjectUnitModifier, NULL );
+		}
 
 	if( ThePlayerList->getLocalPlayer() == this )
 	{
@@ -5495,6 +5513,10 @@ void Player::crc( Xfer *xfer )
 	if( talents > 0 )
 		xfer->xferInt( &talents );
 
+	// NW: the research points, only once there are some, so a match without them keeps the CRC it has.
+	if( m_researchPoints != 0 )
+		xfer->xferInt( &m_researchPoints );
+
 }  // end crc
 
 // ------------------------------------------------------------------------------------------------
@@ -5513,13 +5535,15 @@ void Player::crc( Xfer *xfer )
 	* 11: m_attackedFrame, which the skirmish AI's base-under-attack test reads (fork).
 	* 12: m_radarJammedUntilFrame, an enemy's electronic blinding (fork).
 	* 13: m_logicalRetaliationModeEnabled (fork).
+	* 14: a co-op mission's extra seats (fork).
+	* 15: m_researchPoints (NW).
 	*/
 // ------------------------------------------------------------------------------------------------
 void Player::xfer( Xfer *xfer )
 {
 
 	// version
-	const XferVersion currentVersion = 14;	// 14 a co-op mission's extra seats
+	const XferVersion currentVersion = 15;	// 15 the research points (NW)
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -6129,6 +6153,12 @@ void Player::xfer( Xfer *xfer )
 	}
 	else if( xfer->getXferMode() == XFER_LOAD )
 		setSeatCount( 1 );
+
+	// NW: the research points; an older save has none
+	if( version >= 15 )
+		xfer->xferInt( &m_researchPoints );
+	else
+		m_researchPoints = 0;
 
 }  // end xfer
 

@@ -409,7 +409,9 @@ public:
 	const AttackPriorityInfo *getDefaultAttackInfo(void);
 	const AttackPriorityInfo *getAttackInfo(const AsciiString& name);
 	
-	const TCounter *getCounter(const AsciiString& counterName);	
+	const TCounter *getCounter(const AsciiString& counterName);
+	Int findNextWaveTimer( void ) const;	///< slot of the running wave timer that ends first, 0 for none
+	Bool callNextWave( void );						///< ends that timer now; FALSE when no wave is being counted to	
 	
 	void createNamedMapReveal(const AsciiString& revealName, const AsciiString& waypointName, Real radiusToReveal, const AsciiString& playerName);
 	void doNamedMapReveal(const AsciiString& revealName);

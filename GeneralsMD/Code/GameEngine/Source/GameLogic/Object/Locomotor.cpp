@@ -835,6 +835,7 @@ Locomotor::Locomotor(const LocomotorTemplate* tmpl)
 	m_driveAccelY = 0.0f;
 	m_driveSpeed = 0.0f;
 	m_driveFrame = 0;
+	m_speedChange = 0;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -870,6 +871,7 @@ Locomotor::Locomotor(const Locomotor& that)
 	m_driveAccelY = that.m_driveAccelY;
 	m_driveSpeed = that.m_driveSpeed;
 	m_driveFrame = that.m_driveFrame;
+	m_speedChange = that.m_speedChange;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -898,6 +900,7 @@ Locomotor& Locomotor::operator=(const Locomotor& that)
 		m_driveAccelY = that.m_driveAccelY;
 		m_driveSpeed = that.m_driveSpeed;
 		m_driveFrame = that.m_driveFrame;
+		m_speedChange = that.m_speedChange;
 	}
 	return *this;
 }
@@ -1001,14 +1004,16 @@ void Locomotor::startMove(void)
 }
 
 //-------------------------------------------------------------------------------------------------
+Real Locomotor::getTemplateSpeed( Bool healthy ) const
+{
+	const Real speed = healthy ? m_template->m_maxSpeed : m_template->m_maxSpeedDamaged;
+	return m_speedChange == 0 ? speed : speed * (Real)( 10000 + m_speedChange ) / 10000.0f;
+}
+
+//-------------------------------------------------------------------------------------------------
 Real Locomotor::getMaxSpeedForCondition(BodyDamageType condition) const
 {
-	Real speed;
-
-	if( IS_CONDITION_BETTER( condition, TheGlobalData->m_movementPenaltyDamageState ) )
-		speed = m_template->m_maxSpeed;
-	else
-		speed = m_template->m_maxSpeedDamaged;
+	Real speed = getTemplateSpeed( IS_CONDITION_BETTER( condition, TheGlobalData->m_movementPenaltyDamageState ) );
 
 	if (speed > m_maxSpeed)
 		speed = m_maxSpeed;
@@ -2346,7 +2351,7 @@ static const Real JET_ORBIT_CORRECTION = PI / 3.0f;	// circling, a radius off th
 Real Locomotor::getJetCornerSpeed(BodyDamageType condition) const
 {
 	Bool healthy = IS_CONDITION_BETTER( condition, TheGlobalData->m_movementPenaltyDamageState );
-	return JET_CORNER_SHARE * (healthy ? m_template->m_maxSpeed : m_template->m_maxSpeedDamaged);
+	return JET_CORNER_SHARE * getTemplateSpeed( healthy );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2759,7 +2764,7 @@ void Locomotor::flyJet(Object* obj, PhysicsBehavior *physics, Real headingError,
 	// locomotor says "not much braking, so we go supersonic->sluggish slowly"). The airbrake took 480
 	// down to 160 in a second and left it crawling over the target.
 	Bool healthy = IS_CONDITION_BETTER( bdt, TheGlobalData->m_movementPenaltyDamageState );
-	const Bool coasting = speed > (healthy ? m_template->m_maxSpeed : m_template->m_maxSpeedDamaged);
+	const Bool coasting = speed > getTemplateSpeed( healthy );
 	Real decel = coasting ? getBraking() : getJetBraking(bdt);
 	// Landing (the precision JetTakeoffOrLandingState asks for), flaps and airbrakes take it down at its
 	// full Acceleration. The final is planned at MinSpeed; on the airbrake alone a jet turned onto it at
@@ -3970,6 +3975,7 @@ LocomotorSet::LocomotorSet()
 	m_locomotors.clear();
 	m_validLocomotorSurfaces = 0;
 	m_downhillOnly = FALSE;
+	m_speedChange = 0;
 
 }
 
@@ -4127,6 +4133,7 @@ void LocomotorSet::addLocomotor(const LocomotorTemplate* lt)
 	Locomotor* loco = TheLocomotorStore->newLocomotor(lt);
 	if (loco)
 	{
+		loco->setSpeedChange( m_speedChange );		// NW
 		m_locomotors.push_back(loco);
 		m_validLocomotorSurfaces |= loco->getLegalSurfaces();
 		if (loco->getIsDownhillOnly())
@@ -4139,6 +4146,15 @@ void LocomotorSet::addLocomotor(const LocomotorTemplate* lt)
 		}
 
 	}
+}
+
+//-------------------------------------------------------------------------------------------------
+void LocomotorSet::setSpeedChange( Int change )
+{
+	m_speedChange = change;
+	for (LocomotorVector::iterator it = m_locomotors.begin(); it != m_locomotors.end(); ++it)
+		if (*it)
+			(*it)->setSpeedChange( change );
 }
 
 //-------------------------------------------------------------------------------------------------

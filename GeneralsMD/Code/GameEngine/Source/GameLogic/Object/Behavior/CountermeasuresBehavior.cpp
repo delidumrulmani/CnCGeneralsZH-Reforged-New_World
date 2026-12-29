@@ -37,6 +37,7 @@
 #include "Common/INI.h"
 #include "Common/Player.h"
 #include "Common/ThingFactory.h"
+#include "Common/Upgrade.h"
 #include "Common/Xfer.h"
 #include "GameClient/ParticleSys.h"
 #include "GameClient/Anim2D.h"
@@ -308,6 +309,15 @@ void CountermeasuresBehavior::reloadCountermeasures()
 {
 	const CountermeasuresBehaviorModuleData *data = getCountermeasuresBehaviorModuleData();
 	m_availableCountermeasures = data->m_numberOfVolleys * data->m_volleySize;
+	if( data->m_extraFlaresUpgrade.isNotEmpty() )
+	{
+		const UpgradeTemplate *extra = TheUpgradeCenter->findUpgrade( data->m_extraFlaresUpgrade );
+		const Player *owner = getObject()->getControllingPlayer();
+		if( extra != NULL && owner != NULL && owner->hasUpgradeComplete( extra ) )
+			m_availableCountermeasures += data->m_extraFlares;
+	}
+	// NW: and what a UnitModifier line's Flares makes of the load
+	m_availableCountermeasures = UnitModifier_applyUp( m_availableCountermeasures, getObject()->getUnitModifier().m_change[ UNITMOD_FLARES ] );
 	m_reloadFrame = 0;
 }
  
@@ -320,6 +330,10 @@ void CountermeasuresBehavior::launchVolley()
 	Real volleySize = (Real)data->m_volleySize;
 	for( int i = 0; i < data->m_volleySize; i++ )
 	{
+		// extra flares need not fill the last volley, and the count is unsigned
+		if( m_availableCountermeasures == 0 )
+			break;
+
 		//Each flare in a volley will calculate a different vector to fly out. We have a +/- angle to 
 		//spread out equally. With only one flare, it'll come straight out the back. Two flares will
 		//launch at the extreme positive and negative angle. Three flares will launch at extreme angles

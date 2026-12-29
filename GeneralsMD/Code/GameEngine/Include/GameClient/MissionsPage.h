@@ -77,6 +77,7 @@ struct MissionsActions
 	void (*lookAt)( Int seat );
 	/// what the screen has between the seats and the key: from x 0 to right, top to foot
 	void (*drawUnderSeats)( const OnlineBoard &board, Real right, Real top, Real foot );
+	Bool isNewWorld;				///< NW: the New World regions and nothing else, for one player; FALSE: everything but them
 };
 
 /// on the next mission of the campaign he had open last
@@ -95,6 +96,8 @@ Mission *missionAt( Campaign *campaign, Int index );
 Int missionCount( Campaign *campaign );
 /// the first map of a campaign is there: the original Generals ones need their own game installed
 Bool missionsInstalled( const char *campaign );
+/// NW: the New World regions, the campaigns NW_Region1.. whose first map is there, in order
+const std::vector<Campaign *> &newWorldCampaigns( void );
 /// the player template both play in a co-op room: the general's, or the one of the campaign's side; -1 where the data has none
 Int coopArmy( const GameInfo &game );
 

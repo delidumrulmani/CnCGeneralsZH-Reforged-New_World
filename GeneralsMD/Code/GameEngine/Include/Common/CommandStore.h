@@ -60,6 +60,9 @@ public:
 	CommandButton *findNonConstCommandButton( const AsciiString& name );
 	CommandSet *findNonConstCommandSet( const AsciiString& name );
 
+	void resolveNextLevels( void );		///< NW: NextLevelButton names to buttons, once a match and after its map.ini
+	const CommandButton *findNextLevelOf( const UpgradeTemplate *upgrade );		///< NW: the button after the one that sells `upgrade`, or NULL
+
 	const CommandButton *getCommandButtons( void ) { return m_commandButtons; }
 	CommandButton *friend_getCommandButtons( void ) { return m_commandButtons; }	///< for ControlBar::postProcessCommands' image cache
 	CommandSet *friend_getCommandSets( void ) { return m_commandSets; }				///< for ControlBar::initWindows' count of slots

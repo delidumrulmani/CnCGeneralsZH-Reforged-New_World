@@ -1090,6 +1090,15 @@ Real AIUpdateInterface::getCurLocomotorSpeed() const
 }
 
 //=============================================================================
+void AIUpdateInterface::setSpeedChange( Int change )
+{
+	m_locomotorSet.setSpeedChange( change );
+	// a group marches at its slowest member's speed
+	if( getGroup() )
+		getGroup()->recomputeGroupSpeed();
+}
+
+//=============================================================================
 void AIUpdateInterface::setLocomotorUpgrade(Bool set)
 {
 	m_upgradedLocomotors = set;

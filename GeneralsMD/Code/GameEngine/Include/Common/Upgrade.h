@@ -41,7 +41,9 @@
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Player;
+class Object;
 class UpgradeTemplate;
+class ThingTemplate;
 enum NameKeyType : Int;
 class Image;
 enum AcademyClassificationType : Int;
@@ -110,6 +112,76 @@ inline void FLIP_UPGRADE_MASK( UpgradeMaskType& m )
 
 
 //-------------------------------------------------------------------------------------------------
+/** NW: what the upgrades an owner and an object have make of a unit, the sum of their UnitModifier lines.
+	* Hundredths of a percent and whole numbers, so every machine adds them up alike in any order.  Nothing
+	* here is saved: it is always worked out again from the upgrade masks. */
+//-------------------------------------------------------------------------------------------------
+enum UnitModifierField : Int
+{
+	UNITMOD_COST = 0,
+	UNITMOD_BUILD_TIME,
+	UNITMOD_SPEED,
+	UNITMOD_HEALTH,
+	UNITMOD_DAMAGE,
+	UNITMOD_RATE_OF_FIRE,
+	UNITMOD_RANGE,
+	UNITMOD_CLIP,
+	UNITMOD_FLARES,
+
+	UNITMOD_COUNT
+};
+
+enum { UNITMOD_WHOLE = 10000 };		///< 100% in the unit the fields are kept in
+
+struct UnitModifier
+{
+	Int m_change[ UNITMOD_COUNT ];
+
+	UnitModifier() { clear(); }
+	void clear() { for( Int i = 0; i < UNITMOD_COUNT; ++i ) m_change[ i ] = 0; }
+	Bool any() const
+	{
+		for( Int i = 0; i < UNITMOD_COUNT; ++i )
+			if( m_change[ i ] != 0 )
+				return TRUE;
+		return FALSE;
+	}
+	Bool isSameAs( const UnitModifier &that ) const
+	{
+		for( Int i = 0; i < UNITMOD_COUNT; ++i )
+			if( m_change[ i ] != that.m_change[ i ] )
+				return FALSE;
+		return TRUE;
+	}
+	Int whole( UnitModifierField field ) const { return UNITMOD_WHOLE + m_change[ field ]; }		///< 10900 for +9%
+	Real factor( UnitModifierField field ) const { return (Real)whole( field ) / (Real)UNITMOD_WHOLE; }
+};
+
+/// NW: a count, a cost or a time with a change on it, rounded up; 0 stays 0
+inline Int UnitModifier_applyUp( Int value, Int change )
+{
+	if( value <= 0 || change == 0 )
+		return value;
+	return (Int)( ( (Int64)value * ( UNITMOD_WHOLE + change ) + ( UNITMOD_WHOLE - 1 ) ) / UNITMOD_WHOLE );
+}
+
+/// NW: a unit's price with a change on it, up to the next 5; a price nothing changes is left as it was
+inline Int UnitModifier_applyToCost( Int cost, Int change )
+{
+	if( cost <= 0 || change == 0 )
+		return cost;
+	return ( UnitModifier_applyUp( cost, change ) + 4 ) / 5 * 5;
+}
+
+/// NW: one UnitModifier line of an Upgrade block
+struct UnitModifierLine
+{
+	std::vector< AsciiString > m_targets;					///< as written, a trailing * is a prefix; empty: the object the upgrade is on
+	std::vector< UnsignedShort > m_targetIDs;			///< the templates they name, sorted (UpgradeCenter::resolveLinks)
+	UnitModifier m_modifier;
+};
+
+//-------------------------------------------------------------------------------------------------
 /** A single upgrade *INSTANCE* */
 //-------------------------------------------------------------------------------------------------
 class Upgrade : public MemoryPoolObject,
@@ -175,7 +247,19 @@ public:
 	// virtual destructor defined by memory pool object
 
 	Int calcTimeToBuild( Player *player ) const;			///< time in logic frames it will take this player to "build" this UpgradeTemplate
-	Int calcCostToBuild( Player *player ) const;			///< calc the cost to build this upgrade
+	Int calcCostToBuild( Player *player ) const;			///< calc the cost to build this upgrade, in money: 0 for one paid in research points
+	Int getResearchCost( void ) const { return m_researchCost; }		///< NW: its price in research points, 0 when it is bought with money
+
+	// NW: unit modifiers, tiers and salvage
+	static void parseUnitModifier( INI *ini, void *instance, void *store, const void *userData );
+	Bool hasUnitModifiers( void ) const { return !m_unitModifiers.empty(); }
+	Bool modifiesUnit( const ThingTemplate *thing ) const;				///< one of its UnitModifier lines names this template
+	void addUnitModifiers( const ThingTemplate *thing, UnitModifier *total ) const;
+	Int getModifierGroupID( void ) const { return m_modifierGroupID; }		///< -1 for none
+	Int getModifierLevel( void ) const { return m_modifierLevel; }
+	Int getSalvageLevel( void ) const { return m_salvageLevel; }
+	const UpgradeTemplate *getRequiredUpgrade( void ) const { return m_requiredUpgrade; }
+	Int getMaskBit( void ) const { return (Int)m_nameKey - 1; }		///< see setUpgradeNameKey
 
 	// field access
 	void setUpgradeName( const AsciiString& name ) { m_name = name; }
@@ -210,6 +294,10 @@ public:
 	const UpgradeTemplate *friend_getPrev( void ) const { return m_prev; }
 	void friend_setUpgradeMask( UpgradeMaskType mask ) { m_upgradeMask = mask; }
 	void friend_makeVeterancyUpgrade(VeterancyLevel v);
+	void friend_beginBlock( void ) { m_unitModifiersFromEarlierBlock = TRUE; }
+	void friend_resolveLinks( void );
+	void friend_setModifierGroupID( Int id ) { m_modifierGroupID = id; }
+	const AsciiString& friend_getModifierGroup( void ) const { return m_modifierGroup; }
 
 protected:
 
@@ -219,6 +307,7 @@ protected:
 	AsciiString m_displayNameLabel;			///< String manager label for UI display name
 	Real m_buildTime;										///< database # for how long it takes to "build" this
 	Int m_cost;													///< cost for production 
+	Int m_researchCost;									///< NW: ResearchCost, paid in research points in place of m_cost
 	UpgradeMaskType m_upgradeMask;			///< Unique bitmask for this upgrade template
 	AudioEventRTS	m_researchSound;			///< Sound played when upgrade researched.
 	AudioEventRTS	m_unitSpecificSound;	///< Secondary sound played when upgrade researched.
@@ -229,6 +318,16 @@ protected:
 
 	AsciiString m_buttonImageName;			///< "Queue" images to show in the build queue
 	const Image *m_buttonImage;
+
+	// NW
+	std::vector< UnitModifierLine > m_unitModifiers;
+	Bool m_unitModifiersFromEarlierBlock;		///< the lines above are not this block's: its first one replaces them
+	AsciiString m_modifierGroup;						///< of a group's owned upgrades only the highest level counts
+	Int m_modifierGroupID;									///< the group's number in this match, -1 for none
+	Int m_modifierLevel;
+	AsciiString m_requiredUpgradeName;			///< RequiresUpgrade, the tier before
+	const UpgradeTemplate *m_requiredUpgrade;
+	Int m_salvageLevel;											///< how far salvage may take this player's vehicles, 0: not a salvage upgrade
 
 	/// INI field table
 	static const FieldParse m_upgradeFieldParseTable[];		///< the parse table
@@ -258,8 +357,20 @@ public:
 	UpgradeTemplate *newUpgrade( const AsciiString& name );				///< allocate, link, and return new upgrade
 
 	/// does this player have all the necessary things to make this upgrade
+	Bool usesResearchPoints( void ) const;		///< NW: some upgrade is priced in research points
 	Bool canAffordUpgrade( Player *player, const UpgradeTemplate *upgradeTemplate, Bool displayReason = FALSE ) const;
 	std::vector<AsciiString> getUpgradeNames( void ) const;	// For WorldBuilder only!!!
+
+	// NW: read by the computer players' workers side by side, so nothing here caches on a read
+	void resolveLinks( void );							///< names to templates, once a match and after its map.ini
+	Bool hasUnitModifiers( void ) const { return !m_modifierUpgrades.empty(); }
+	/// what the upgrades in the masks make of a unit of this template; `objectMask` may be NULL.  FALSE: nothing
+	Bool findUnitModifier( const ThingTemplate *thing, const UpgradeMaskType &playerMask, const UpgradeMaskType *objectMask,
+												 UnitModifier *total ) const;
+	/// RequiresUpgrade is met; `object` is who a required object upgrade has to be on, NULL to leave that unasked
+	Bool isUnlocked( const Player *player, const Object *object, const UpgradeTemplate *upgradeTemplate ) const;
+	/// the furthest salvage may take this player's vehicles: 3 (no limit) while no upgrade has a SalvageLevel
+	Int getSalvageLimit( const Player *player ) const;
 
 	static void parseUpgradeDefinition( INI *ini );
 
@@ -278,6 +389,9 @@ protected:
 	/// The upgrades a map.ini added, and the mask bit the first of them took; reset() removes them and hands the bits back.
 	std::vector< UpgradeTemplate * > m_addedByMap;
 	Int m_maskBitBeforeMapOverrides;
+
+	std::vector< const UpgradeTemplate * > m_modifierUpgrades;		///< NW: those with a UnitModifier line, for this match
+	std::vector< const UpgradeTemplate * > m_salvageUpgrades;			///< NW: those with a SalvageLevel, for this match
 
 };
 

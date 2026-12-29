@@ -1321,7 +1321,7 @@ public:  // ********************************************************************
 	/** Cash that landed on owner's purse (amount > 0) or left it (amount < 0), floating at pos.  Every
 		* money figure goes through here, which decides who sees it: the owner and his allies, and an
 		* observer or replay viewer, never an enemy.  Client only; logic may call it mid-tick. */
-	void addMoneyText( Int amount, const Coord3D *pos, const Player *owner );
+	void addMoneyText( Int amount, const Coord3D *pos, const Player *owner, const char *gainLabel = "GUI:AddCash" );	///< NW: gainLabel is a literal, GUI:AddResearch for research points
 	/** What a signal was put on, as the local player knew it when it came: a truck that takes a disguise after
 		* that, or drops one, is no longer the thing the signal named, and nothing follows it. */
 	struct SignalTarget
@@ -2056,6 +2056,7 @@ extern UnicodeString HudSeat_name( Player *player );
 	* ten times a second and without its sounds, until the script hands the controls back.  Only the pace
 	* changes, so the scripts run every frame they would have and the mission starts as it would after the
 	* scene; a replay of it plays the scene at its own speed. */
+extern Bool WaveCall_available( void );				///< a NewWorld mission counts down to a wave the player may call now
 extern Bool CutsceneSkip_available( void );		///< a skippable scene is on screen now
 extern void CutsceneSkip_start( void );				///< Space was pressed: skip from here
 extern Bool CutsceneSkip_active( void );			///< skipping now; ends itself, sounds back on, once the scene is over

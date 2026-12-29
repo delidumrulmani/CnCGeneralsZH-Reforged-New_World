@@ -1250,6 +1250,26 @@ GUI:IncomeReadoutSecond
 "+%d/s"
 END
 
+GUI:ResearchReadout
+"%d RP"
+END
+
+GUI:AddResearch
+"+%d RP"
+END
+
+GUI:NotEnoughResearchToUpgrade
+"Not enough research points for this upgrade"
+END
+
+TOOLTIP:NotEnoughResearch
+"Not enough research points"
+END
+
+TOOLTIP:ResearchCost
+"%d RP"
+END
+
 GUI:IncomeReadoutMinute
 "+%d/min"
 END
@@ -7119,6 +7139,10 @@ END
 
 GUI:ApocalypseVersion
 "v1.0"
+END
+
+GUI:NewWorld
+"NEW WORLD"
 END
 
 GUI:Mods

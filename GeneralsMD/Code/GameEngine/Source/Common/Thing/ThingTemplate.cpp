@@ -1780,7 +1780,14 @@ Int ThingTemplate::calcCostToBuild( const Player* player) const
 	// changePercent format is "-.2 equals 20% cheaper"
 	Real factionModifier = 1 + player->getProductionCostChangePercent( getNameKey() );
 	factionModifier *= player->getProductionCostChangeBasedOnKindOf( m_kindof );
-	return getBuildCost() * factionModifier * player->getHandicap()->getHandicap(Handicap::BUILDCOST, this);
+	const Int cost = getBuildCost() * factionModifier * player->getHandicap()->getHandicap(Handicap::BUILDCOST, this);
+
+	// NW: the player's upgrades, in whole numbers and up to the next 5.  The one place a price changes
+	UnitModifier modifier;
+	if( TheUpgradeCenter && TheUpgradeCenter->hasUnitModifiers() &&
+			TheUpgradeCenter->findUnitModifier( this, player->getCompletedUpgradeMask(), NULL, &modifier ) )
+		return UnitModifier_applyToCost( cost, modifier.m_change[ UNITMOD_COST ] );
+	return cost;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1822,6 +1829,12 @@ Int ThingTemplate::calcTimeToBuild( const Player* player) const
 
 	Real factionModifier = 1 + player->getProductionTimeChangePercent( getNameKey() );
 	buildTime *= factionModifier;
+
+	// NW: the player's upgrades
+	UnitModifier modifier;
+	if( TheUpgradeCenter && TheUpgradeCenter->hasUnitModifiers() &&
+			TheUpgradeCenter->findUnitModifier( this, player->getCompletedUpgradeMask(), NULL, &modifier ) )
+		buildTime = UnitModifier_applyUp( buildTime, modifier.m_change[ UNITMOD_BUILD_TIME ] );
 
 	if( player->buildsInstantly() )
 	{

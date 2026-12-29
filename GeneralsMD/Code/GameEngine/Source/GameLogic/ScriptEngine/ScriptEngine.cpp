@@ -6434,6 +6434,37 @@ const TCounter *ScriptEngine::getCounter(const AsciiString& counterName)
 }
 
 //-------------------------------------------------------------------------------------------------
+/** The NewWorld missions name their wave timers "Dalga" and two digits; no other map's script does.
+	* The names decide it, not the hash map's order: the smallest value wins, the smaller slot on a tie. */
+//-------------------------------------------------------------------------------------------------
+Int ScriptEngine::findNextWaveTimer( void ) const
+{
+	Int found = 0;
+	for (Int i = 1; i < m_numCounters; ++i)
+	{
+		const TCounter &counter = m_counters[i];
+		if (!counter.isCountdownTimer || counter.value < 1)
+			continue;
+		const char *name = counter.name.str();
+		if (strncmp( name, "Dalga", 5 ) != 0 || name[5] < '0' || name[5] > '9' || name[6] < '0' || name[6] > '9' || name[7] != 0)
+			continue;
+		if (found == 0 || counter.value < m_counters[found].value)
+			found = i;
+	}
+	return found;
+}
+
+Bool ScriptEngine::callNextWave( void )
+{
+	const Int slot = findNextWaveTimer();
+	if (slot == 0)
+		return FALSE;
+	m_counters[slot].value = 0;
+	DEBUG_LOG(( "WAVE CALLED early: '%s' at frame %u\n", m_counters[slot].name.str(), TheGameLogic->getFrame() ));
+	return TRUE;
+}
+
+//-------------------------------------------------------------------------------------------------
 void ScriptEngine::createNamedMapReveal(const AsciiString& revealName, const AsciiString& waypointName, Real radiusToReveal, const AsciiString& playerName)
 {
 	VecNamedRevealIt it;

@@ -1305,6 +1305,7 @@ UnsignedInt WeaponTemplate::fireWeaponTemplate
 		Player *owningPlayer = sourceObj->getControllingPlayer(); //Need to know so missiles don't collide with firer
 		Object *projectile = TheThingFactory->newObject( getProjectileTemplate(), owningPlayer->getDefaultTeam() );
 		projectile->setProducer(sourceObj);
+		projectile->setLaunchDamageChange( sourceObj->getUnitModifier().m_change[ UNITMOD_DAMAGE ] + sourceObj->getLaunchDamageChange() );		// NW
 		
 		//If the player has battle plans (America Strategy Center), then apply those bonuses
 		//to this object if applicable. Internally it validates certain kinds of objects.
@@ -2172,6 +2173,7 @@ Weapon::Weapon(const WeaponTemplate* tmpl, WeaponSlotType wslot)
 	m_wslot = wslot;
 	m_status = OUT_OF_AMMO;
 	m_ammoInClip = 0;
+	m_clipChange = 0;
 	m_whenWeCanFireAgain = 0;
 	m_whenPreAttackFinished = 0;
 	m_whenLastReloadStarted = 0;
@@ -2193,6 +2195,7 @@ Weapon::Weapon(const Weapon& that)
 	this->m_wslot = that.m_wslot;
 	this->m_status = OUT_OF_AMMO;
 	this->m_ammoInClip = 0;
+	this->m_clipChange = that.m_clipChange;
 	this->m_whenPreAttackFinished = 0;
 	this->m_whenLastReloadStarted = 0;
 	this->m_whenWeCanFireAgain = 0;
@@ -2216,6 +2219,7 @@ Weapon& Weapon::operator=(const Weapon& that)
 		this->m_wslot = that.m_wslot;
 		this->m_status = OUT_OF_AMMO;
 		this->m_ammoInClip = 0;
+		this->m_clipChange = that.m_clipChange;
 		this->m_whenPreAttackFinished = 0;
 		this->m_whenLastReloadStarted = 0;
 		this->m_whenWeCanFireAgain = 0;
@@ -2290,6 +2294,16 @@ void Weapon::computeBonus(const Object *source, WeaponBonusConditionFlags extraB
 	if (extra)
 		extra->appendBonuses(flags, bonus);
 
+	// NW: what its upgrades' UnitModifier lines make of it.  A projectile goes off with its firer's change on it.
+	const UnitModifier &modifier = source->getUnitModifier();
+	if( modifier.m_change[ UNITMOD_RATE_OF_FIRE ] != 0 )
+		bonus.setField( WeaponBonus::RATE_OF_FIRE, bonus.getField( WeaponBonus::RATE_OF_FIRE ) * modifier.factor( UNITMOD_RATE_OF_FIRE ) );
+	if( modifier.m_change[ UNITMOD_RANGE ] != 0 )
+		bonus.setField( WeaponBonus::RANGE, bonus.getField( WeaponBonus::RANGE ) * modifier.factor( UNITMOD_RANGE ) );
+	const Int damageChange = modifier.m_change[ UNITMOD_DAMAGE ] + source->getLaunchDamageChange();
+	if( damageChange != 0 && lobbyHandicapScalesDamage( m_template->getDamageType() ) )
+		bonus.setField( WeaponBonus::DAMAGE, bonus.getField( WeaponBonus::DAMAGE ) * (Real)( UNITMOD_WHOLE + damageChange ) / (Real)UNITMOD_WHOLE );
+
 	// The lobby's handicap. In the bonus, so a shell or a delayed hit carries it past its firer's death.
 	// A point defense laser stays whole: a Tomahawk has 200 health and deals 150, the laser's two hits of 100
 	// stop one, and at half they stop none.  AntiSmallMissile is the mark of those lasers alone; the mask cannot
@@ -2331,10 +2345,10 @@ Int Weapon::getClipReloadTime(const Object *source) const
 //-------------------------------------------------------------------------------------------------
 void Weapon::setClipPercentFull(Real percent, Bool allowReduction)
 {
-	if (m_template->getClipSize() == 0)
+	if (getClipSize() == 0)
 		return;
 
-	Int ammo = REAL_TO_INT_FLOOR(m_template->getClipSize() * percent);
+	Int ammo = REAL_TO_INT_FLOOR(getClipSize() * percent);
 	if (ammo > m_ammoInClip || (allowReduction && ammo < m_ammoInClip))
 	{
 		m_ammoInClip = ammo;
@@ -2348,6 +2362,19 @@ void Weapon::setClipPercentFull(Real percent, Bool allowReduction)
 		//CRCDEBUG_LOG(("Just set m_whenWeCanFireAgain to %d in Weapon::setClipPercentFull\n", m_whenWeCanFireAgain));
 		rebuildScatterTargets();
 	}
+}
+
+//-------------------------------------------------------------------------------------------------
+void Weapon::setClipChange( Int change, Bool restock )
+{
+	const Int before = getClipSize();
+	m_clipChange = change;
+	const Int after = getClipSize();
+	if( !restock || before <= 0 || before == after )
+		return;
+	// one being reloaded says full already (getRemainingAmmo), so it comes out of the wait with the new size
+	if( (Int)m_ammoInClip == before || (Int)m_ammoInClip > after )
+		m_ammoInClip = after;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2366,12 +2393,12 @@ void Weapon::rebuildScatterTargets()
 //-------------------------------------------------------------------------------------------------
 void Weapon::reloadWithBonus(const Object *sourceObj, const WeaponBonus& bonus, Bool loadInstantly)
 {
-	if (m_template->getClipSize() > 0 
-			&& m_ammoInClip == m_template->getClipSize()
+	if (getClipSize() > 0 
+			&& m_ammoInClip == getClipSize()
 			&& !sourceObj->isReloadTimeShared())
 		return;	// don't restart our reload delay.
 
-	m_ammoInClip = m_template->getClipSize();
+	m_ammoInClip = getClipSize();
 	if (m_ammoInClip <= 0)
 		m_ammoInClip = 0x7fffffff;	// 0 == unlimited (or effectively so)
 
@@ -3149,6 +3176,9 @@ Bool Weapon::privateFireWeapon(
 			// To erase from a vector, put the last on the one you used and pop the back.
 			m_scatterTargetsUnused[randomPick] = m_scatterTargetsUnused.back();
 			m_scatterTargetsUnused.pop_back();
+			// NW: a clip an upgrade made longer than the pattern goes round it again
+			if( m_clipChange > 0 && m_scatterTargetsUnused.empty() )
+				rebuildScatterTargets();
 			m_template->fireWeaponTemplate(sourceObj, m_wslot, m_curBarrel, victimObj, &targetPos, bonus, isProjectileDetonation, ignoreRanges, this, projectileID, inflictDamage );
 		}
 		else
@@ -3387,7 +3417,7 @@ Int Weapon::getPreAttackDelay( const Object *source, const Object *victim ) cons
 	WeaponPrefireType type = m_template->getPrefireType();
 	if( type == PREFIRE_PER_CLIP )
 	{
-		if( m_template->getClipSize() > 0  &&  m_ammoInClip < m_template->getClipSize() )
+		if( getClipSize() > 0  &&  m_ammoInClip < getClipSize() )
 			return 0;// I only delay once a clip, and this is not the first shot
 	}
 	else if( type == PREFIRE_PER_ATTACK )

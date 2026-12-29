@@ -2106,6 +2106,24 @@ static Bool executeTally( const ScenarioAction &action, Player *player )
 								 widest <= action.radius ? "PASS" : "FAIL",
 								 action.frame, action.slot, action.selector.str(), widest, action.radius));
 	}
+	// NW: the first one's figures with its owner's and its own upgrades on them, once the data has any that change some
+	const Object *shown = TheUpgradeCenter->hasUnitModifiers() ? findFirstMatching( player, action.selector ) : NULL;
+	if (shown != NULL)
+	{
+		const Weapon *weapon = shown->getCurrentWeapon();
+		WeaponBonus bonus;
+		if (weapon != NULL)
+			weapon->computeBonus( shown, 0, bonus );
+		DEBUG_LOG(("HEADLESS UNITMOD: frame %d slot %d '%s' %d: costs %d in %d frames, health %.1f of %.1f, speed %.2f, damage x%.4f, rate of fire x%.4f, range %.1f, clip %d of %d, salvage %d\n",
+							 action.frame, action.slot, shown->getTemplate()->getName().str(), (Int)shown->getID(),
+							 shown->getTemplate()->calcCostToBuild( player ), shown->getTemplate()->calcTimeToBuild( player ),
+							 shown->getBodyModule()->getHealth(), shown->getBodyModule()->getMaxHealth(),
+							 shown->getAI() != NULL && shown->getAI()->getCurLocomotor() != NULL ? shown->getAI()->getCurLocomotorSpeed() * LOGICFRAMES_PER_SECOND : 0.0f,
+							 bonus.getField( WeaponBonus::DAMAGE ), bonus.getField( WeaponBonus::RATE_OF_FIRE ),
+							 weapon != NULL ? weapon->getAttackRange( shown ) : 0.0f,
+							 weapon != NULL && weapon->getClipSize() > 0 ? (Int)weapon->getRemainingAmmo() : 0, weapon != NULL ? weapon->getClipSize() : 0,
+							 shown->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_TWO ) ? 2 : shown->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_ONE ) ? 1 : 0));
+	}
 	if (action.count >= 0 && action.name == "inside")
 		DEBUG_LOG(("HEADLESS EXPECT: %s: frame %d slot %d '%s': %d inside, wanted %d\n",
 							 inside == action.count ? "PASS" : "FAIL",
@@ -4312,6 +4330,11 @@ Bool ScenarioDrill_describeVisible( Int slot, Int maxObjects, std::string *membe
 						player->getEnergy()->getProduction(), player->getEnergy()->getConsumption(), player->getRankLevel(),
 						player->getSciencePurchasePoints() );
 	std::string out( piece );
+	if (TheUpgradeCenter->usesResearchPoints())		// NW
+	{
+		snprintf( piece, sizeof( piece ), "\"research\":%d,", player->getResearchPoints() );
+		out.insert( out.rfind( "\"sciences\"" ), piece );
+	}
 	const ScienceVec &sciences = player->getSciences();
 	for (ScienceVec::const_iterator it = sciences.begin(); it != sciences.end(); ++it)
 	{
@@ -5360,6 +5383,8 @@ static Bool cmdBuild( const Player *constPlayer, const AsciiString *tokens, Int 
 		}
 		else if (obj->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ))
 			why->format( "%s %d is still under construction", objName, objId );
+		else if (!TheUpgradeCenter->isUnlocked( player, obj, upgrade ))		// NW
+			why->format( "%s needs %s first", upgradeName, upgrade->getRequiredUpgrade()->getUpgradeName().str() );
 		else if (!obj->canProduceUpgrade( upgrade ))
 			why->format( "%s %d has no button for %s", objName, objId, upgradeName );
 		else if (forPlayer ? player->hasUpgradeComplete( upgrade ) : obj->hasUpgrade( upgrade ))
@@ -5368,6 +5393,9 @@ static Bool cmdBuild( const Player *constPlayer, const AsciiString *tokens, Int 
 			why->format( "%s is already being researched", upgradeName );
 		else if (!forPlayer && !obj->affectedByUpgrade( upgrade ))
 			why->format( "%s does not apply to %s %d", upgradeName, objName, objId );
+		else if (player->getResearchPoints() < upgrade->getResearchCost())		// NW
+			why->format( "not enough research points: %s costs %d, the player has %d", upgradeName, upgrade->getResearchCost(),
+									 player->getResearchPoints() );
 		else if (!TheUpgradeCenter->canAffordUpgrade( player, upgrade, FALSE ))
 			why->format( "not enough money: %s costs %d, the player has %u", upgradeName, upgrade->calcCostToBuild( player ),
 									 player->getMoney()->countMoney() );

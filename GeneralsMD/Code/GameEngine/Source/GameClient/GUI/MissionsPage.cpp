@@ -143,6 +143,22 @@ Bool missionsInstalled( const char *campaign )
 	return first && TheFileSystem->doesFileExist( first->m_mapName.str() );
 }
 
+const std::vector<Campaign *> &newWorldCampaigns( void )
+{
+	enum { REGIONS = 6 };
+	static std::vector<Campaign *> s_regions;		// the data is read once, at the start
+	static Bool s_isRead = FALSE;
+	for (Int region = 1; !s_isRead && region <= REGIONS; ++region)
+	{
+		AsciiString name;
+		name.format( "NW_Region%d", region );
+		if (missionsInstalled( name.str() ))
+			s_regions.push_back( TheCampaignManager->findCampaign( name ) );
+	}
+	s_isRead = TRUE;
+	return s_regions;
+}
+
 /// a Challenge general the data can play; one that leads to a story, as Cold War Crisis's do, is among the campaigns
 static Bool isPlayable( const GeneralPersona &persona )
 {
@@ -213,7 +229,7 @@ Int coopArmy( const GameInfo &game )
 	if (leader >= 0)
 		return ThePlayerTemplateStore->getTemplateNumByName( generals[ leader ].getPlayerTemplateName() );
 	const Campaign *campaign = TheCampaignManager->findCampaign( name );
-	const Int side = sideOf( campaign ? campaign->getSide() : name );
+	const Int side = sideOf( campaign ? campaign->getPictureSide() : name );
 	const Int army = mod >= 0 ? armyOfSide( mod, side ) : -1;
 	return army >= 0 ? army : ThePlayerTemplateStore->getTemplateNumByName( SIDE_ARMIES[ side ] );
 }
@@ -375,6 +391,31 @@ static void findPictures( const Campaign &campaign, const AsciiString &path, con
 		art = map;
 }
 
+/// NW: a region's mission says its title and its objectives in Campaign.ini.  The first stands under the title, as
+/// a retail mission's place does, and the rest are its goal
+static void sayNewWorld( const Mission &mission, MissionCard &card )
+{
+	card.title = TheGameText->fetch( mission.m_locationNameLabel );
+	UnicodeString rest;
+	Bool isFirst = TRUE;
+	for (Int i = 0; i < MAX_OBJECTIVE_LINES; ++i)
+	{
+		const AsciiString &label = mission.m_missionObjectivesLabel[ i ];
+		if (label.isEmpty() || label.startsWithNoCase( "GUI:Objectives" ))		// the load screen's heading over them
+			continue;
+		const UnicodeString objective = TheGameText->fetch( label );
+		if (isFirst)
+			card.line = missionGoal( objective );
+		else
+		{
+			rest.concat( objective );
+			rest.concat( u'\n' );
+		}
+		isFirst = FALSE;
+	}
+	card.goal = missionGoal( rest );
+}
+
 static MissionCard missionCard( Campaign *campaign, Int index, Bool isWon )
 {
 	const Mission *mission = missionAt( campaign, index );
@@ -383,10 +424,12 @@ static MissionCard missionCard( Campaign *campaign, Int index, Bool isWon )
 	const AsciiString &map = mission->m_mapName;
 	const MissionLabels *labels = labelsOf( mapStem( map ) );
 	MissionCard card;
-	card.side = sideOf( campaign->getSide() );
+	card.side = sideOf( campaign->getPictureSide() );
 	findPictures( *campaign, map, card.art, card.map );
-	card.isNamed = labels || campaign->getMod() >= 0;
-	if (labels)
+	card.isNamed = labels || campaign->getMod() >= 0 || campaign->isNewWorld();
+	if (campaign->isNewWorld())
+		sayNewWorld( *mission, card );
+	else if (labels)
 	{
 		missionOpening( TheGameText->fetch( labels->opening ), card.line, card.title );
 		if (labels->objective)
@@ -537,6 +580,12 @@ struct CampaignGroup
 static std::vector<CampaignGroup> groupsOf( Int source )
 {
 	std::vector<CampaignGroup> groups;
+	if (s_actions->isNewWorld)
+	{
+		const CampaignGroup regions = { TheGameText->fetch( "GUI:NewWorld" ), newWorldCampaigns() };
+		groups.push_back( regions );
+		return groups;
+	}
 	if (source >= 0)
 	{
 		const CampaignGroup own = { TheGameText->fetch( "GUI:SPCampaign" ), modCampaigns( source ) };
@@ -587,19 +636,32 @@ static void pressSeat( Int seat )
 	s_actions->lookAt( seat );
 }
 
+/// NW: the campaign the page opens on when the pick is none of its own
+static AsciiString firstCampaign( void )
+{
+	return s_actions->isNewWorld && !newWorldCampaigns().empty() ? newWorldCampaigns().front()->m_name : AsciiString( CAMPAIGNS[ GROUP_ZERO_HOUR ][ SIDE_USA ] );
+}
+
+/// NW: a region stands on the New World page alone, and every other campaign on the rest
+static Bool isOfThisPage( const CoopPick &pick )
+{
+	const Campaign *campaign = TheCampaignManager->findCampaign( pick.campaign );
+	return ( campaign != NULL && campaign->isNewWorld() ) == ( s_actions->isNewWorld != FALSE );
+}
+
 void missionsPageOpen( const MissionsActions &actions )
 {
 	s_actions = &actions;
 	s_rowsPane = NULL;		// the last visit's
 	s_sources.assign( 1, -1 );
-	for (Int mod = 0; mod < (Int)TheGlobalData->m_modNames.size(); ++mod)
+	for (Int mod = 0; !actions.isNewWorld && mod < (Int)TheGlobalData->m_modNames.size(); ++mod)
 		if (!modCampaigns( mod ).empty() || !playableGenerals( mod ).empty())
 			s_sources.push_back( mod );
 	CoopPick pick = s_pick;
-	if (isChallenge( pick ) ? !isPlayable( TheChallengeGenerals->getGeneralsOf( shownSource() )[ pick.general ] ) : !missionsInstalled( pick.campaign.str() ))
+	if (!isOfThisPage( pick ) || ( isChallenge( pick ) ? !isPlayable( TheChallengeGenerals->getGeneralsOf( shownSource() )[ pick.general ] ) : !missionsInstalled( pick.campaign.str() ) ))
 	{
 		pick.kind = GameInfo::COOP_KIND_CAMPAIGN;
-		pick.campaign = CAMPAIGNS[ GROUP_ZERO_HOUR ][ SIDE_USA ];
+		pick.campaign = firstCampaign();
 		pick.general = -1;
 	}
 	pick.mission = nextMission( pick.campaign );
@@ -687,6 +749,8 @@ static void drawMedal( const OnlineBoard &board, Bool isDuel, Int side, Int diff
 
 static UnicodeString campaignName( Campaign *campaign )
 {
+	if (campaign->isNewWorld())
+		return TheGameText->fetch( campaign->m_campaignNameLabel );
 	return campaign->getMod() >= 0 ? modCampaignName( campaign ) : TheGameText->fetch( SIDE_WORDS[ sideOf( campaign->getSide() ) ] );
 }
 
@@ -696,7 +760,7 @@ static void drawCampaign( const OnlineBoard &board, Int tile, Real top, Real rig
 		MEDAL_IN = 12, PICKED_LIGHT = 70, ART_DARK = 51 };
 	static const Real EMBLEM_LINE = 0.42f;
 	Campaign *campaign = s_tiles[ tile ];
-	const Int side = sideOf( campaign->getSide() );
+	const Int side = sideOf( campaign->getPictureSide() );
 	const IRegion2D at = board.at( 0, top, right, top + tall ), art = board.at( right - ART_WIDE, top, right, top + tall );
 	const Bool isPicked = campaign->m_name == s_pick.campaign, answers = s_facts.mayPick && !isPicked;
 	const Real middle = top + tall / 2, room = right - INDENT - 2 * MEDAL_IN - MEDAL;
@@ -809,7 +873,7 @@ static void drawTracks( GameWindow *pane )
 		}
 		y += GROUP_GAP;
 	}
-	const std::vector<Int> generals = playableGenerals( shownSource() );
+	const std::vector<Int> generals = s_actions->isNewWorld ? std::vector<Int>() : playableGenerals( shownSource() );
 	if (generals.empty())
 		return;
 	board.head( 0, y, GROUP_WORDS[ GROUP_CHALLENGE ] );
@@ -897,7 +961,7 @@ static void drawRow( const OnlineBoard &board, const MissionCard &card, const Mi
 		drawLock( board, right - LOCK_IN, middle );
 	else if (row.win >= 0)
 	{
-		drawMedal( board, card.portrait != NULL, sideOf( TheCampaignManager->findCampaign( s_pick.campaign )->getSide() ), row.win, right - MEDAL_IN, middle, MEDAL );
+		drawMedal( board, card.portrait != NULL, sideOf( TheCampaignManager->findCampaign( s_pick.campaign )->getPictureSide() ), row.win, right - MEDAL_IN, middle, MEDAL );
 		board.words( right - WORD_IN, middle, difficultyWord( row.win ), TEXT_HINT, UIStyle::INK, TRUE, HOME_RIGHT, WORD_ROOM );
 	}
 	else if (row.isWon)
@@ -939,7 +1003,8 @@ static void drawRows( GameWindow *pane )
 	const Int open = s_actions->open( s_pick.campaign, progress.count );
 
 	const Bool isModStory = shownSource() >= 0 && !isChallenge( s_pick );
-	const Real whose = board.capitals( 0, -HEAD_UP, isModStory ? RoomModName( shownSource() ) : TheGameText->fetch( GROUP_WORDS[ groupOf( s_pick ) ] ), UIStyle::ACTIVE )
+	const Real whose = board.capitals( 0, -HEAD_UP, isModStory ? RoomModName( shownSource() )
+		: TheGameText->fetch( s_actions->isNewWorld ? "GUI:NewWorld" : GROUP_WORDS[ groupOf( s_pick ) ] ), UIStyle::ACTIVE )
 		+ HEAD_GAP;
 	board.words( whose, -HEAD_UP, whoseMissions(), TEXT_HINT, UIStyle::INK, TRUE, HOME_LEFT, right - whose - COUNT_ROOM );
 	UnicodeString howFar;
@@ -1093,7 +1158,9 @@ static void drawBar( GameWindow *pane )
 	const std::vector<UnicodeString> &goal = homeLines( card.goal, homeFont( TEXT_TAB ), homePx( right ), GOAL_LINES );
 	for (size_t i = 0; i < goal.size(); ++i)
 		board.words( 0, (Real)( ( card.isNumbered ? places.line : places.goal ) + i * GOAL_PITCH ), goal[ i ], TEXT_TAB, UIStyle::MUTED );
-	drawDifficulty( board, places, right, campaign->isChallengeCampaign(), sideOf( campaign->getSide() ) );
+	drawDifficulty( board, places, right, campaign->isChallengeCampaign(), sideOf( campaign->getPictureSide() ) );
+	if (s_actions->isNewWorld)
+		return;		// one player's: no seats
 	const Real wide = board.head( 0, (Real)places.players, "GUI:Players" );
 	UnicodeString count;
 	count.format( u"%d / %d", isFull ? 2 : 1, (Int)COOP_SEATS );

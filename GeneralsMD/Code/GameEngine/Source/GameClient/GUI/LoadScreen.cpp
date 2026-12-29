@@ -2833,7 +2833,7 @@ void SinglePlayerLoadScreen::init( GameInfo *game )
 	// format the progress bar: USA to blue, GLA to green, China to red
 	// and set the background image.  Before the movie, which may not open: the original Generals
 	// campaigns' movies come from a Generals install, and without one the side's picture was lost too.
-	AsciiString campaignName = TheCampaignManager->getCurrentCampaign()->getSide();
+	AsciiString campaignName = TheCampaignManager->getCurrentCampaign()->getPictureSide();
 	GameWindow *backgroundWin = TheWindowManager->winGetWindowFromId( m_loadScreen,TheNameKeyGenerator->nameToKey( AsciiString( "SinglePlayerLoadScreen.wnd:ParentSinglePlayerLoadScreen" ) ));
 	if (const Image *picture = missionLoadPicture( *TheCampaignManager->getCurrentCampaign() ))
 		backgroundWin->winSetEnabledImage( 0, picture );

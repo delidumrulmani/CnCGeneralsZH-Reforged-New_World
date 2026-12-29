@@ -1372,6 +1372,7 @@ Data/Window/Menus/RCNonBuddiesMenu.wnd
 Data/Window/Menus/SaveLoad.wnd
 Data/Window/Menus/SkirmishGameOptionsMenu.wnd
 Data/Window/Menus/SoloMissions.wnd
+Data/Window/Menus/SoloNewWorld.wnd
 Data/Window/Menus/Victorious.wnd
 Data/Window/Menus/WOLBuddyOverlay.wnd
 Data/Window/Menus/WOLCustomLobby.wnd
@@ -4438,6 +4439,7 @@ Tests/test_minimap_input.inc
 Tests/test_model_preview.cpp
 Tests/test_modern_water_config.cpp
 Tests/test_msvc_float_casts.cpp
+Tests/test_new_world.inc
 Tests/test_observer_camera.inc
 Tests/test_observerhud.cpp
 Tests/test_online.cpp

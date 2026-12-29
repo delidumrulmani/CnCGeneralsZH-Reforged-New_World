@@ -368,6 +368,8 @@ public:
 		DEBUG_ASSERTCRASH(!(speed <= 0.0f && m_template->m_appearance == LOCO_THRUST), ("THRUST locos may not have zero speeds!\n")); 
 		m_maxSpeed = speed; 
 	}
+	/// NW: a change of the template's top speed in hundredths of a percent (LocomotorSet::setSpeedChange)
+	inline void setSpeedChange( Int change ) { m_speedChange = change; }
 	inline void setMaxAcceleration(Real accel) { m_maxAccel = accel; }
 	inline void setMaxBraking(Real braking) { m_maxBraking = braking; }
 	inline void setMaxTurnRate(Real turn) { m_maxTurnRate = turn; }
@@ -462,6 +464,7 @@ protected:
 	void moveTowardsPositionJet(Object* obj, PhysicsBehavior *physics, const Coord3D& goalPos, Real onPathDistToGoal, Real desiredSpeed);
 	void flyJet(Object* obj, PhysicsBehavior *physics, Real headingError, Real goalSpeed);
 	Real getJetBraking(BodyDamageType condition) const;
+	Real getTemplateSpeed( Bool healthy ) const;		///< NW: the template's top speed with the owner's upgrades on it
 
 	void maintainCurrentPositionThrust(Object* obj, PhysicsBehavior *physics);
 	void maintainCurrentPositionOther(Object* obj, PhysicsBehavior *physics);
@@ -558,6 +561,7 @@ private:
 	Real				m_driveAccelY;	///< a ground vehicle uses X alone, for its pull along the nose
 	Real				m_driveSpeed;		///< the speed along the nose a ground vehicle's last drive left it at
 	UnsignedInt m_driveFrame;		///< and the frame that drive was on
+	Int					m_speedChange;	///< NW: not saved, see setSpeedChange
 
 
 };

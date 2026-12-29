@@ -1709,6 +1709,14 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, AIGroup *orderedGroup 
 		}
 		
 		//---------------------------------------------------------------------------------------------
+		case GameMessage::MSG_CALL_NEXT_WAVE:
+		{
+			if (getGameMode() == GAME_SINGLE_PLAYER && TheScriptEngine)
+				TheScriptEngine->callNextWave();
+			break;
+		}
+
+		//---------------------------------------------------------------------------------------------
 		case GameMessage::MSG_CREATE_FORMATION:
 		{
 			if (currentlySelectedGroup)

@@ -273,6 +273,7 @@ static FunctionLexicon::TableEntry winLayoutInitTable[] =
 	{ NAMEKEY_INVALID, "SoloHomeInit",									(void *)SoloHomeInit },
 	{ NAMEKEY_INVALID, "SoloSkirmishInit",							(void *)SoloSkirmishInit },
 	{ NAMEKEY_INVALID, "SoloMissionsInit",							(void *)SoloMissionsInit },
+	{ NAMEKEY_INVALID, "SoloNewWorldInit",							(void *)SoloNewWorldInit },
 	{ NAMEKEY_INVALID, "SoloLanInit",										(void *)SoloLanInit },
 	{ NAMEKEY_INVALID, "SoloSavedInit",									(void *)SoloSavedInit },
 	{ NAMEKEY_INVALID, "WOLMissionsScreenInit",					(void *)WOLMissionsScreenInit },

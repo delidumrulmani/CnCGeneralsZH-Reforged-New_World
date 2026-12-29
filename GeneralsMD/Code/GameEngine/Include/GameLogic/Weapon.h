@@ -37,6 +37,7 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "Common/AudioEventRTS.h"
 #include "Common/GameCommon.h"
+#include "Common/Upgrade.h"		// UnitModifier (NW)
 
 #include "GameLogic/Damage.h"
 
@@ -740,7 +741,10 @@ public:
 	inline DeathType getDeathType() const { return m_template->getDeathType(); }
 	inline Real getContinueAttackRange() const { return m_template->getContinueAttackRange(); }
 	inline Bool isShowsAmmoPips() const { return m_template->isShowsAmmoPips(); }
-	inline Int getClipSize() const { return m_template->getClipSize(); }
+	/// what a full clip holds, the owner's upgrades counted (NW), rounded up; 0 is a weapon without clips
+	inline Int getClipSize() const { return UnitModifier_applyUp( m_template->getClipSize(), m_clipChange ); }
+	/// NW: a change of the clip in hundredths of a percent; `restock` fills one that was full and trims one over the new size
+	void setClipChange( Int change, Bool restock );
 	// Contact weapons (like car bombs) need to basically collide with their target.
 	inline Bool isContactWeapon() const { return m_template->isContactWeapon(); }
 
@@ -834,6 +838,7 @@ private:
 	WeaponSlotType						m_wslot;										///< are we primary, secondary, etc. weapon? (used for projectile placement on reload)
 	mutable WeaponStatus			m_status;										///< weapon status
 	UnsignedInt								m_ammoInClip;								///< how many shots left in current clip
+	Int												m_clipChange;								///< NW: not saved, see setClipChange
 	UnsignedInt								m_whenWeCanFireAgain;				///< the first frame the weapon can fire again
 	UnsignedInt								m_whenPreAttackFinished;		///< the frame the pre attack will complete.
 	UnsignedInt								m_whenLastReloadStarted;		///< the frame the current reload/between-shots began. (only valid if status is RELOADING_CLIP or BETWEEN_FIRING_SHOTS)

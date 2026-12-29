@@ -512,6 +512,24 @@ StateReturnType HackInternetState::update()
 		//Decrement frame counter.
 		m_framesRemaining--;
 	}
+	else if( ai->getResearchAmount() > 0 )
+	{
+		// NW: a scientist earns research points and never cash, and only inside a building
+		const Object *center = owner->getContainedBy();
+		if( center )
+		{
+			owner->getControllingPlayer()->addResearchPoints( ai->getResearchAmount() );
+
+			Coord3D pos = *owner->getPosition();
+			const Real width = center->getGeometryInfo().getMajorRadius() * 0.3f;
+			const Real depth = center->getGeometryInfo().getMinorRadius() * 0.3f;
+			pos.x += GameClientRandomValue( -width, width );
+			pos.y += GameClientRandomValue( -depth, depth );
+			pos.z += 20.0f;
+			TheInGameUI->addMoneyText( ai->getResearchAmount(), &pos, owner->getControllingPlayer(), "GUI:AddResearch" );
+		}
+		m_framesRemaining = ai->getCashUpdateDelay();
+	}
 	else
 	{
 		//We have waited the full amount of the delay, so hack some cash from the heavens!

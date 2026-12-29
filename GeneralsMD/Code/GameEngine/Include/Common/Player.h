@@ -1017,6 +1017,9 @@ private:
 public:
 	Int getSkillPoints() const						{ return m_skillPoints; }
 	Int getSciencePurchasePoints() const	{ return m_sciencePurchasePoints; }
+	Int getResearchPoints() const					{ return m_researchPoints; }		///< NW: what upgrades with a ResearchCost are paid in
+	void addResearchPoints( Int delta );		///< NW: whole points, held between 0 and MAX_RESEARCH_POINTS
+	enum { MAX_RESEARCH_POINTS = 100000000 };
 	Int getRankLevel() const							{ return m_rankLevel; }
 	const ScienceVec &getSciences() const	{ return m_sciences; }
 	Int getSkillPointsLevelUp() const			{ return m_levelUp;	}
@@ -1140,6 +1143,7 @@ private:
 	Int										m_rankLevel;			///< (SAVE) our RankLevel, 1...n
 	Int										m_skillPoints;		///< (SAVE) our cumulative SkillPoint total
 	Int										m_sciencePurchasePoints;		///< (SAVE) our unspent SciencePurchasePoint total
+	Int										m_researchPoints;						///< (SAVE) NW: research points in hand, apart from the money
 	Int										m_levelUp, m_levelDown;			///< (NO-SAVE) skill points to go up/down a level (runtime only)
 	UnicodeString					m_generalName;		///< (SAVE) This is the name of the general the player is allowed to change.
 	

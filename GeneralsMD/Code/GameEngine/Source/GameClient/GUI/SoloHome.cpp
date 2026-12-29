@@ -158,6 +158,11 @@ static void goMissions( Int )
 	soloGo( UIStyle::SOLO_TAB_MISSIONS );
 }
 
+static void goNewWorld( Int )		// NW
+{
+	soloGo( UIStyle::SOLO_TAB_NEWWORLD );
+}
+
 static void goReplays( Int )
 {
 	soloShowReplays();
@@ -253,6 +258,11 @@ static WayOn readMissions( void )
 		way.age = (Int)time( NULL ) - record.getLastPlayed();
 	if (campaign == NULL)
 		return way;
+	if (campaign->isNewWorld() && !newWorldCampaigns().empty())		// NW: played on a page of its own
+	{
+		way.kind = TheGameText->fetch( "GUI:NewWorld" );
+		way.press = goNewWorld;
+	}
 	const Int count = missionCount( campaign ), next = min( MissionRecord::firstToWin( record.getBest( campaign->m_name ), count ), count - 1 );
 	if (!missionFace( campaign, next, way.title, way.art ))
 		way.title = CampaignShownName( campaign );

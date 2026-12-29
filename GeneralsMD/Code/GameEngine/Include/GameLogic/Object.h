@@ -322,6 +322,14 @@ public:
 	Real getHandicapHealthFactor() const;	///< what the owner's lobby handicap makes of this object's max health and of flat healing into it
 	Real getOwnerHandicap() const;				///< the owner's lobby handicap for what this object deals, whatever it is; 1 with no owner
 	void friend_ownerChangedHandicap( const Player *oldOwner );	///< a new owner's factor, its share of health kept: no damage, no heal
+
+	/// NW: what the UnitModifier lines of its owner's upgrades and its own make of it now; none while it is being built
+	const UnitModifier &getUnitModifier() const { return m_unitModifier; }
+	/// NW: works it out again and carries the difference to its body, locomotors and weapons, its share of health kept
+	void refreshUnitModifier();
+	/// NW: a projectile's, the damage change of whoever fired it, in hundredths of a percent
+	Int getLaunchDamageChange() const { return m_launchDamageChange; }
+	void setLaunchDamageChange( Int change ) { m_launchDamageChange = change; }
 	Relationship getRelationship(const Object *that) const;
 
 	Color getIndicatorColor() const;
@@ -420,6 +428,7 @@ public:
 	inline Bool testStatus( ObjectStatusTypes bit ) const { return m_status.test( bit ); }
 	void setStatus( ObjectStatusMaskType objectStatus, Bool set = true );
 	inline void clearStatus( ObjectStatusMaskType objectStatus ) { setStatus( objectStatus, false ); }
+	void findUnitModifier( UnitModifier *modifier ) const;		///< NW: getUnitModifier worked out afresh, nothing changed
 	void updateUpgradeModules();	///< We need to go through our Upgrade Modules and see which should be activated
 	UpgradeMaskType getObjectCompletedUpgradeMask() const { return m_objectUpgradesCompleted; } ///< Upgrades I complete locally
 
@@ -894,6 +903,8 @@ private:
 	WeaponSet											m_weaponSet;
 	WeaponSetFlags								m_curWeaponSetFlags;
 	WeaponBonusConditionFlags			m_weaponBonusCondition;
+	UnitModifier									m_unitModifier;					///< NW: not saved, worked out again from the upgrade masks
+	Int														m_launchDamageChange;		///< NW: not saved, read off the one who fired it
 	Byte													m_lastWeaponCondition[WEAPONSLOT_COUNT];
 
 	SpecialPowerMaskType					m_specialPowerBits; ///< bits determining what kind of special abilities this object has access to.

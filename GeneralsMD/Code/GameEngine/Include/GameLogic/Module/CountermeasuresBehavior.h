@@ -62,10 +62,13 @@ public:
 	DurationFrames						m_countermeasureReactionFrames;
 	Bool									m_mustReloadAtAirfield;
 	Bool									m_startsActive;					///< fitted from birth: no upgrade, and no decoy on the ground where no flare can fly
+	AsciiString						m_extraFlaresUpgrade;		///< a player upgrade that loads m_extraFlares more; empty = none (NW)
+	UnsignedInt						m_extraFlares;
 
 	CountermeasuresBehaviorModuleData()
 	{
 		m_startsActive					= FALSE;
+		m_extraFlares						= 0;
     m_volleySize            = 0;
 		m_volleyArcAngle				= 0.0f;
     m_framesBetweenVolleys.setRaw( 0 );
@@ -94,6 +97,8 @@ public:
 			{ "MissileDecoyDelay",			SPEED_FIELD( CountermeasuresBehaviorModuleData, m_missileDecoyFrames ) },
 			{ "ReactionLaunchLatency",	SPEED_FIELD( CountermeasuresBehaviorModuleData, m_countermeasureReactionFrames ) },
 			{ "StartsActive",						INI::parseBool,									NULL, offsetof( CountermeasuresBehaviorModuleData, m_startsActive ) },
+			{ "ExtraFlaresUpgrade",			INI::parseAsciiString,					NULL, offsetof( CountermeasuresBehaviorModuleData, m_extraFlaresUpgrade ) },
+			{ "ExtraFlares",						INI::parseUnsignedInt,					NULL, offsetof( CountermeasuresBehaviorModuleData, m_extraFlares ) },
 			{ 0, 0, 0, 0 }
 		};
 
@@ -155,6 +160,9 @@ protected:
 
 	virtual void upgradeImplementation() 
 	{ 
+		// the constructor loaded the plain count, before the owner's upgrades could be asked about
+		if( getCountermeasuresBehaviorModuleData()->m_extraFlaresUpgrade.isNotEmpty() )
+			reloadCountermeasures();
 		setWakeFrame(getObject(), UPDATE_SLEEP_NONE);
 	}
 

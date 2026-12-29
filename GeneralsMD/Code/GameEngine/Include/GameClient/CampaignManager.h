@@ -101,6 +101,8 @@ public:
 	AsciiString getFinalVictoryMovie( void );
 	Bool isChallengeCampaign( void ) { return m_isChallengeCampaign; }
 	AsciiString getSide( void ) const;		///< the name with a mod's M<n>~ and the original Generals campaigns' GEN_ taken off: GEN_USA plays as usa
+	AsciiString getPictureSide( void ) const;		///< NW: the side whose pictures and colours it has: PlayerFaction for a New World region (NW_), else getSide
+	Bool isNewWorld( void ) const;				///< NW: a New World region's, "nw_region1"
 	Int getMod( void ) const;							///< the -mod whose own campaign it is, -1 for retail's and the original Generals'
 	void keepPlayableMissions( void );		///< a mod's: the chain keeps the missions whose map is there, in list order too, and ends
 

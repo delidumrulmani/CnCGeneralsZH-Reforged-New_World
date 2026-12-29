@@ -411,6 +411,8 @@ static const Player *s_incomePlayer = NULL;
 static Int s_incomeShown = -1;			///< the figure drawIncomeReadout puts beside the money
 static Int s_incomeModeShown = 0;		///< and how, INCOME_READOUT_OFF for not at all
 static DisplayString *s_incomeText = NULL;	///< its words, made on first use
+static Int s_researchShown = -1;		///< NW: the research points drawResearchReadout writes, -1 for no readout
+static DisplayString *s_researchText = NULL;
 
 /// the income a second or a minute for `player` (NULL: none, which also forgets the readings), and in
 /// `mode` which of the two, INCOME_READOUT_OFF when the option is off
@@ -3750,6 +3752,7 @@ void InGameUI::update( void )
 		s_incomeShown = incomeReadoutRate( TheControlBar->isObserverControlBarOn() ? NULL : moneyPlayer, &s_incomeModeShown );
 		if( unlimited )
 			s_incomeModeShown = INCOME_READOUT_OFF;
+		s_researchShown = TheUpgradeCenter->usesResearchPoints() ? moneyPlayer->getResearchPoints() : -1;		// NW
 		if( m_lastMoneyDisplayed != currentMoney )
 		{
 			UnicodeString buffer;
@@ -3779,6 +3782,7 @@ void InGameUI::update( void )
 		powerWin->winHide(TRUE);
 		m_moneyShownPlayer = NULL;
 		s_incomeModeShown = INCOME_READOUT_OFF;
+		s_researchShown = -1;
 	}
 	
 	// Update the floating Text;
@@ -9079,17 +9083,11 @@ void InGameUI::disregardDrawable( Drawable *draw )
 }
 
 //-------------------------------------------------------------------------------------------------
-/** The IncomeReadout option's figure, "+2,400/min", on a readout plate of the side's own at the money
-	* box's right end: over the box's top edge on a bar along the bottom of the screen, under its foot
-	* where the box stands at the top.  Its own plate and not the box's text, because the
-	* box is sized for the money: at 1920x1080 the Reforged bar's glass is about 151 pixels and
-	* "$ 15,400" already takes 100 of them, so "+2,400/min" beside it never fitted. */
+/** A figure on a readout plate of its own at the money box's right end, row plates away from the box. */
 //-------------------------------------------------------------------------------------------------
 static Int hudReadoutFrame( void );
-static void drawIncomeReadout( void )
+static void drawMoneyPlate( DisplayString **words, const UnicodeString &text, Int row, Color color )
 {
-	if( s_incomeModeShown != INCOME_READOUT_PER_SECOND && s_incomeModeShown != INCOME_READOUT_PER_MINUTE )
-		return;
 	if( TheGameLogic == NULL || !TheGameLogic->isInGame() || TheGameLogic->isInShellGame() )
 		return;
 	static const NameKeyType moneyKey = NAMEKEY( "ControlBar.wnd:MoneyDisplay" );
@@ -9100,19 +9098,15 @@ static void drawIncomeReadout( void )
 	if( money == NULL )
 		return;
 
-	UnicodeString text;
-	text.format( TheGameText->fetch( s_incomeModeShown == INCOME_READOUT_PER_MINUTE ? "GUI:IncomeReadoutMinute" : "GUI:IncomeReadoutSecond" ),
-							 s_incomeShown );
-	text = groupThousands( text );
-	if( s_incomeText == NULL )
-		s_incomeText = TheDisplayStringManager->newDisplayString();
+	if( *words == NULL )
+		*words = TheDisplayStringManager->newDisplayString();
 	GameFont *font = TheFontLibrary->getFont( "Arial", max( REAL_TO_INT( 9.0f * TheDisplay->getHeight() / 1080.0f ), 7 ), TRUE );
-	if( s_incomeText->getFont() != font )
-		s_incomeText->setFont( font );
-	if( s_incomeText->getText().compare( text ) != 0 )
-		s_incomeText->setText( text );
+	if( (*words)->getFont() != font )
+		(*words)->setFont( font );
+	if( (*words)->getText().compare( text ) != 0 )
+		(*words)->setText( text );
 	Int textW = 0, textH = 0;
-	s_incomeText->getSize( &textW, &textH );
+	(*words)->getSize( &textW, &textH );
 
 	Int x, y, w, h;
 	money->winGetScreenPosition( &x, &y );
@@ -9125,10 +9119,42 @@ static void drawIncomeReadout( void )
 	IRegion2D cell;
 	cell.lo.x = x;
 	cell.hi.x = x + w;
-	cell.lo.y = above ? y - air - tall : y + h + air;
+	cell.lo.y = above ? y - air - tall * ( row + 1 ) : y + h + air + tall * row;
 	cell.hi.y = cell.lo.y + tall;
-	HudReadout_draw( s_incomeText, cell, above ? HUD_READOUT_BOTTOM_RIGHT : HUD_READOUT_TOP_RIGHT,
-									 GameMakeColor( 120, 230, 90, 255 ), hudCellStyle().plate );
+	HudReadout_draw( *words, cell, above ? HUD_READOUT_BOTTOM_RIGHT : HUD_READOUT_TOP_RIGHT, color, hudCellStyle().plate );
+}
+
+static Bool incomeReadoutOn( void )
+{
+	return s_incomeModeShown == INCOME_READOUT_PER_SECOND || s_incomeModeShown == INCOME_READOUT_PER_MINUTE;
+}
+
+/** NW: the research points, over the income's plate where that one is on.  Only where the game's data
+	* prices something in them (s_researchShown). */
+static void drawResearchReadout( void )
+{
+	if( s_researchShown < 0 )
+		return;
+	UnicodeString text;
+	text.format( TheGameText->fetch( "GUI:ResearchReadout" ), s_researchShown );
+	drawMoneyPlate( &s_researchText, groupThousands( text ), incomeReadoutOn() ? 1 : 0, GameMakeColor( 120, 200, 255, 255 ) );
+}
+
+//-------------------------------------------------------------------------------------------------
+/** The IncomeReadout option's figure, "+2,400/min", on a readout plate of the side's own at the money
+	* box's right end: over the box's top edge on a bar along the bottom of the screen, under its foot
+	* where the box stands at the top.  Its own plate and not the box's text, because the
+	* box is sized for the money: at 1920x1080 the Reforged bar's glass is about 151 pixels and
+	* "$ 15,400" already takes 100 of them, so "+2,400/min" beside it never fitted. */
+//-------------------------------------------------------------------------------------------------
+static void drawIncomeReadout( void )
+{
+	if( !incomeReadoutOn() )
+		return;
+	UnicodeString text;
+	text.format( TheGameText->fetch( s_incomeModeShown == INCOME_READOUT_PER_MINUTE ? "GUI:IncomeReadoutMinute" : "GUI:IncomeReadoutSecond" ),
+							 s_incomeShown );
+	drawMoneyPlate( &s_incomeText, groupThousands( text ), 0, GameMakeColor( 120, 230, 90, 255 ) );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -9246,6 +9272,14 @@ Bool CutsceneSkip_available( void )
 		&& TheDisplay != NULL && TheDisplay->isLetterBoxed() && !TheDisplay->isMoviePlaying();
 }
 
+Bool WaveCall_available( void )
+{
+	return TheGameLogic != NULL && TheGameLogic->isInGame() && TheGameLogic->getGameMode() == GAME_SINGLE_PLAYER
+		&& !TheGameLogic->isInReplayGame() && TheNetwork == NULL && !TheGameLogic->isGamePaused()
+		&& TheInGameUI != NULL && TheInGameUI->getInputEnabled() && !TheInGameUI->isQuitMenuVisible()
+		&& TheScriptEngine != NULL && TheScriptEngine->findNextWaveTimer() != 0;
+}
+
 void CutsceneSkip_start( void )
 {
 	if (s_cutsceneSkipping || !CutsceneSkip_available())
@@ -9310,6 +9344,7 @@ void InGameUI::postDraw( void )
 	m_hudCellDrawnPass = m_hudCellPass;
 	drawCutsceneSkipHint();
 	drawIncomeReadout();
+	drawResearchReadout();
 	drawRadarAlarmPointers();
 	drawProductionList();
 	drawClassicMessages();
@@ -11122,12 +11157,12 @@ FloatingTextData *InGameUI::addFloatingText(const UnicodeString& text,const Coor
 	* killer is only ever seen by his own side.  Money made is in its owner's colour, as retail's was,
 	* so a team game says whose truck that was, and money taken is red whoever lost it. */
 //-------------------------------------------------------------------------------------------------
-void InGameUI::addMoneyText( Int amount, const Coord3D *pos, const Player *owner )
+void InGameUI::addMoneyText( Int amount, const Coord3D *pos, const Player *owner, const char *gainLabel )
 {
 	if( LogicThread::defersEffects() )
 	{
 		const Coord3D at = *pos;
-		LogicThread::callAfterTick( [=]() { addMoneyText( amount, &at, owner ); } );
+		LogicThread::callAfterTick( [=]() { addMoneyText( amount, &at, owner, gainLabel ); } );
 		return;
 	}
 	const Player *local = ThePlayerList->getLocalPlayer();
@@ -11141,7 +11176,7 @@ void InGameUI::addMoneyText( Int amount, const Coord3D *pos, const Player *owner
 	const Color color = amount > 0 ? UIStyle::readable( clientPlayerColor( owner ) ) : LOSS_RED;
 
 	UnicodeString text;
-	text.format( TheGameText->fetch( amount > 0 ? "GUI:AddCash" : "GUI:LoseCash" ), amount > 0 ? amount : -amount );
+	text.format( TheGameText->fetch( amount > 0 ? gainLabel : "GUI:LoseCash" ), amount > 0 ? amount : -amount );
 	addFloatingText( text, pos, color );
 }
 

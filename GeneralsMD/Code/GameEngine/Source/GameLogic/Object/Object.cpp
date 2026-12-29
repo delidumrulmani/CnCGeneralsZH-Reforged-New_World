@@ -297,6 +297,7 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	}
 
 	m_weaponBonusCondition = 0;
+	m_launchDamageChange = 0;
 	m_curWeaponSetFlags.clear();
 
 	// sanity
@@ -1838,6 +1839,50 @@ void Object::friend_ownerChangedHandicap( const Player *oldOwner )
 	// A new object takes its factor at the end of its constructor; one going away has no use for one.
 	if( m_modulesReady && !isDestroyed() )
 		scaleMaxHealth( this, getHandicapHealthFactor() / handicapHealthFactor( this, oldOwner ) );
+	refreshUnitModifier();		// NW: and serves with his upgrades, not the old one's
+}
+
+//=============================================================================
+// NW: Object::findUnitModifier
+//=============================================================================
+void Object::findUnitModifier( UnitModifier *modifier ) const
+{
+	const Player *owner = getControllingPlayer();
+	if( owner == NULL || testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) || !TheUpgradeCenter->hasUnitModifiers() )
+	{
+		modifier->clear();
+		return;
+	}
+	const UpgradeMaskType ownerMask = owner->getCompletedUpgradeMask();
+	TheUpgradeCenter->findUnitModifier( getTemplate(), ownerMask, &m_objectUpgradesCompleted, modifier );
+}
+
+//=============================================================================
+// NW: Object::refreshUnitModifier
+//=============================================================================
+void Object::refreshUnitModifier()
+{
+	if( !m_modulesReady || isDestroyed() || isEffectivelyDead() )
+		return;
+	UnitModifier now;
+	findUnitModifier( &now );
+	if( now.isSameAs( m_unitModifier ) )
+		return;
+	const UnitModifier was = m_unitModifier;
+	m_unitModifier = now;
+
+	// out with the old change and in with the new in one step: 240 at +15% is 276 whichever tier came before
+	BodyModuleInterface *body = getBodyModule();
+	if( was.whole( UNITMOD_HEALTH ) != now.whole( UNITMOD_HEALTH ) && body != NULL && body->getMaxHealth() > 0.0f )
+		body->setMaxHealth( body->getMaxHealth() * (Real)now.whole( UNITMOD_HEALTH ) / (Real)was.whole( UNITMOD_HEALTH ), PRESERVE_RATIO );
+	if( was.m_change[ UNITMOD_SPEED ] != now.m_change[ UNITMOD_SPEED ] && getAIUpdateInterface() != NULL )
+		getAIUpdateInterface()->setSpeedChange( now.m_change[ UNITMOD_SPEED ] );
+	if( was.m_change[ UNITMOD_CLIP ] != now.m_change[ UNITMOD_CLIP ] )
+		m_weaponSet.setClipChange( now.m_change[ UNITMOD_CLIP ], TRUE );
+	if( was.m_change[ UNITMOD_RATE_OF_FIRE ] != now.m_change[ UNITMOD_RATE_OF_FIRE ] )
+		m_weaponSet.weaponSetOnWeaponBonusChange( this );
+	if( was.m_change[ UNITMOD_FLARES ] != now.m_change[ UNITMOD_FLARES ] && getCountermeasuresBehaviorInterface() != NULL )
+		getCountermeasuresBehaviorInterface()->reloadCountermeasures();
 }
 
 //=============================================================================
@@ -2901,6 +2946,8 @@ void Object::updateUpgradeModules()
 	
 	if( getControllingPlayer() == NULL )
 		return;  // This can only happen in game teardown.  No upgrades for you without a player.  Weird crashes are bad.
+
+	refreshUnitModifier();		// NW
 
 	UpgradeMaskType playerMask = getControllingPlayer()->getCompletedUpgradeMask();
 	UpgradeMaskType objectMask = getObjectCompletedUpgradeMask();
@@ -4197,7 +4244,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
 	if (exists && valInt >= 0) {
 		BodyModuleInterface* body = getBodyModule();
 		if (body)	{
-			body->setMaxHealth(valInt * getHandicapHealthFactor());
+			body->setMaxHealth(valInt * getHandicapHealthFactor() * m_unitModifier.factor( UNITMOD_HEALTH ));
 		}
 	}
 
@@ -5337,6 +5384,21 @@ void Object::loadPostProcess()
 	if( m_indicatorColor != 0 && m_drawable )
 		m_drawable->changedTeam();
 
+	// NW: the saved body and clips have the change in them already; what is not saved is the change itself
+	findUnitModifier( &m_unitModifier );
+	if( getAIUpdateInterface() != NULL )
+		getAIUpdateInterface()->setSpeedChange( m_unitModifier.m_change[ UNITMOD_SPEED ] );
+	m_weaponSet.setClipChange( m_unitModifier.m_change[ UNITMOD_CLIP ], FALSE );
+	if( isKindOf( KINDOF_PROJECTILE ) && TheUpgradeCenter->hasUnitModifiers() )
+	{
+		// the firer's own may not be worked out yet, so not read off its m_unitModifier
+		const Object *firer = TheGameLogic->findObjectByID( getProducerID() );
+		UnitModifier firers;
+		if( firer != NULL )
+			firer->findUnitModifier( &firers );
+		m_launchDamageChange = firers.m_change[ UNITMOD_DAMAGE ];
+	}
+
 }  // end loadPostProcess
 
 //-------------------------------------------------------------------------------------------------
@@ -5361,6 +5423,11 @@ Bool Object::affectedByUpgrade( const UpgradeTemplate *upgradeT ) const
 	UpgradeMaskType maskToCheck = playerMask;
 	maskToCheck.set( objectMask );
 	maskToCheck.set( upgradeT->getUpgradeMask() );
+
+	// NW: one that only changes this unit's figures has no module on it
+	if( upgradeT->hasUnitModifiers() && !playerMask.test( upgradeT->getMaskBit() ) && !objectMask.test( upgradeT->getMaskBit() ) &&
+			upgradeT->modifiesUnit( getTemplate() ) )
+		return TRUE;
 
 	// We need to add in all of the already owned upgrades to handle "AND" requiring upgrades.
 	// We combine all the masks in case someone has a Object AND Player combination
@@ -5401,6 +5468,10 @@ void Object::giveUpgrade( const UpgradeTemplate *upgradeT )
 		// grant a new upgrade
 		//
 		updateUpgradeModules();
+
+		// NW: the bar shows the button of the next tier in its place.  The bar's own flag, on the seat that owns it
+		if( isLocallyControlled() )
+			TheControlBar->markUIDirty();
 	}
 }  // end giveUpgrade
 
@@ -5411,6 +5482,7 @@ void Object::removeUpgrade( const UpgradeTemplate *upgradeT )
 {
 	m_objectUpgradesCompleted.clear( upgradeT->getUpgradeMask() );
 	notifyObjectUpgradesChanged();
+	refreshUnitModifier();		// NW
 	for (BehaviorModule** module = m_behaviors; *module; ++module)
 	{
 		UpgradeModuleInterface* upgrade = (*module)->getUpgrade();
@@ -7234,9 +7306,13 @@ Bool Object::canProduceUpgrade( const UpgradeTemplate *upgrade )
 	if( set == NULL )
 		return FALSE;	// a Supply Drop Zone, a GLA hole or a captured Oil Derrick has no command set
 
+	// NW: the tier before has to be bought, on this object when it is an object upgrade
+	if( upgrade && !TheUpgradeCenter->isUnlocked( getControllingPlayer(), this, upgrade ) )
+		return FALSE;
+
 	for( Int buttonIndex = 0; buttonIndex < MAX_COMMANDS_PER_SET; buttonIndex++ )
 	{
-		const CommandButton *button = set->getCommandButton(buttonIndex);
+		const CommandButton *button = set->getCommandButton( buttonIndex, this );		// NW: the tier it stands at
 		if( button  &&  button->getUpgradeTemplate()  &&  (button->getUpgradeTemplate() == upgrade) )		
 			return TRUE; // getUpgradeTemplate only returns something if it is actually an upgrade
 	}

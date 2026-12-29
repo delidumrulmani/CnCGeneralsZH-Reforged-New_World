@@ -95,6 +95,7 @@
 #include "GameLogic/ExperienceTracker.h"				// ... and whether one did anything before it died
 #include "GameLogic/Module/CollideModule.h"	// ... and the collide that takes a vehicle by touching it
 #include "GameLogic/Module/ContainModule.h"
+#include "GameLogic/Module/HackInternetAIUpdate.h"	// NW: what a scientist earns, asked of its template
 #include "GameLogic/Module/OpenContain.h"			// a seat's own shoot-out flag, asked before a rider exists
 #include "GameLogic/Module/TransportContain.h"	// ... and a template's hold, before one exists
 #include "GameLogic/Module/OverlordContain.h"	// ... and the turret an Avenger is born carrying
@@ -5782,6 +5783,21 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
 		TheScriptEngine->AppendDebugMessage( msg, false);
 		return;
 	}
+
+	// NW: a script names one tier, and what it gets is the next one to buy: the tier before while that is
+	// missing, the tier after once this one is owned.  Counted, so a chain that names itself ends too.
+	for( Int step = 0; step < 16; ++step )
+	{
+		const UpgradeTemplate *instead = curUpgrade->getRequiredUpgrade();
+		if( instead == NULL || instead->getUpgradeType() != UPGRADE_TYPE_PLAYER || m_player->hasUpgradeComplete( instead ) )
+		{
+			const CommandButton *next = m_player->hasUpgradeComplete( curUpgrade ) ? TheCommandStore->findNextLevelOf( curUpgrade ) : NULL;
+			instead = next != NULL ? next->getUpgradeTemplate() : NULL;
+		}
+		if( instead == NULL || instead->getUpgradeType() != UPGRADE_TYPE_PLAYER )
+			break;
+		curUpgrade = instead;
+	}
  	if (curUpgrade->getUpgradeType()==UPGRADE_TYPE_OBJECT) {
 		AsciiString msg = "Player build upgrade: Upgrade ";
 		msg.concat(upgrade);
@@ -5834,7 +5850,7 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
 			for( Int j = 0; j < MAX_COMMANDS_PER_SET; j++ )
 			{
 				//Get the command button.
-				const CommandButton *commandButton = commandSet->getCommandButton(j);
+				const CommandButton *commandButton = commandSet->getCommandButton( j, factory );		// NW: the tier it stands at
 				if (commandButton==NULL) continue;
 				if (commandButton->getName().isEmpty() )	continue;	
 				if (commandButton->getUpgradeTemplate() == NULL )	continue;	
@@ -14651,6 +14667,7 @@ void AIPlayer::doSpending( void )
 		trainFavoured();
 	const Int target = bankTarget();
 	const Bool overTarget = bank > target;
+	trainResearchers();		// NW
 	buyUpgradesForArmy( overTarget );
 	if( !overTarget )
 	{
@@ -14720,6 +14737,103 @@ static Bool showsUpgrade( const ThingTemplate *tmpl, const UpgradeTemplate *upgr
 	return FALSE;
 }
 
+/** NW: the scientists the computer keeps at each research center, half of what the building holds. */
+static const Int AI_RESEARCHERS_PER_CENTER = 5;
+
+/// NW: the research points a unit of this template earns an update, 0 for any other
+static Int researchAmountOf( const ThingTemplate *tmpl )
+{
+	const ModuleInfo &modules = tmpl->getBehaviorModuleInfo();
+	for( Int m = 0; m < modules.getCount(); ++m )
+		if( modules.getNthName( m ) == "HackInternetAIUpdate" )
+			return ( (const HackInternetAIUpdateModuleData *)modules.getNthData( m ) )->m_researchAmount;
+	return 0;
+}
+
+/// NW: a finished building that holds scientists and sells something for the points they earn
+static Bool isResearchCenter( const Object *obj )
+{
+	static const NameKeyType containKey = NAMEKEY( "InternetHackContain" );
+	if( !obj->isKindOf( KINDOF_STRUCTURE ) || obj->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) || obj->findUpdateModule( containKey ) == NULL )
+		return FALSE;
+	const CommandSet *commandSet = TheCommandStore->findCommandSet( obj->getCommandSetString() );
+	for( Int i = 0; commandSet && i < MAX_COMMANDS_PER_SET; ++i )
+	{
+		const CommandButton *button = commandSet->getCommandButton( i, obj );
+		if( button && button->getUpgradeTemplate() && button->getUpgradeTemplate()->getResearchCost() > 0 )
+			return TRUE;
+	}
+	return FALSE;
+}
+
+/** NW: scientists are the only source of research points, and no money unit to the rules above: they fight
+	* nothing and earn no cash.  The idle ones walk into a center with room, and one more is trained while
+	* the centers have fewer than their number, through the purchase queue like everything else. */
+void AIPlayer::trainResearchers( void )
+{
+	if( !TheUpgradeCenter->usesResearchPoints() )
+		return;
+
+	std::vector<Object *> owned;
+	m_player->iterateObjects( collectOwned, &owned );
+	std::vector<Object *> centers;
+	std::vector<Object *> idle;
+	Int staff = 0;
+	for( size_t o = 0; o < owned.size(); ++o )
+	{
+		Object *obj = owned[ o ];
+		if( obj->isEffectivelyDead() )
+			continue;
+		if( isResearchCenter( obj ) )
+			centers.push_back( obj );
+		else if( researchAmountOf( obj->getTemplate() ) > 0 )
+		{
+			++staff;
+			if( !obj->isContained() && obj->getAI() && obj->getAI()->isIdle() )
+				idle.push_back( obj );
+		}
+	}
+	if( centers.empty() )
+		return;
+
+	for( size_t s = 0; s < idle.size(); ++s )
+		for( size_t c = 0; c < centers.size(); ++c )
+			if( centers[ c ]->getContain() && centers[ c ]->getContain()->isValidContainerFor( idle[ s ], TRUE ) )
+			{
+				idle[ s ]->getAI()->aiEnter( centers[ c ], CMD_FROM_AI );
+				break;
+			}
+
+	if( staff >= AI_RESEARCHERS_PER_CENTER * (Int)centers.size() )
+		return;
+	std::vector<Object *> factories;
+	m_player->iterateObjects( collectFactories, &factories );
+	ProductionUpdateInterface *trainer = NULL;
+	const ThingTemplate *scientist = NULL;
+	for( size_t f = 0; f < factories.size(); ++f )
+	{
+		const CommandSet *commandSet = TheCommandStore->findCommandSet( factories[ f ]->getCommandSetString() );
+		ProductionUpdateInterface *pu = factories[ f ]->getProductionUpdateInterface();
+		for( Int i = 0; commandSet && i < MAX_COMMANDS_PER_SET; ++i )
+		{
+			const CommandButton *button = commandSet->getCommandButton( i );
+			if( button == NULL || button->getCommandType() != GUI_COMMAND_UNIT_BUILD || button->getThingTemplate() == NULL ||
+					researchAmountOf( button->getThingTemplate() ) == 0 )
+				continue;
+			if( pu->countUnitTypeInQueue( button->getThingTemplate() ) > 0 )
+				return;		// one on order at a time
+			if( m_player->canBuild( button->getThingTemplate() ) && ( trainer == NULL || pu->getProductionCount() < trainer->getProductionCount() ) )
+			{
+				trainer = pu;
+				scientist = button->getThingTemplate();
+			}
+		}
+	}
+	if( trainer && buyUnit( trainer, scientist, AIBUY_ECONOMY, MONEY_UNIT_BID ) )
+		DEBUG_LOG(("AI RESEARCH frame %d player %d trains '%s', %d at %d centers, %d points in hand\n", TheGameLogic->getFrame(),
+			m_player->getPlayerIndex(), scientist->getName().str(), staff, (Int)centers.size(), m_player->getResearchPoints()));
+}
+
 void AIPlayer::buyUpgradesForArmy( Bool overTarget )
 {
 	const AIDifficultyProfile *profile = getSkillProfile();
@@ -14744,11 +14858,12 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
 		const UnsignedInt queued = (*f)->getProductionUpdateInterface()->getProductionCount();
 		for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
 		{
-			const CommandButton *button = commandSet->getCommandButton( i );
+			const CommandButton *button = commandSet->getCommandButton( i, *f );		// NW: the tier it stands at
 			if( button == NULL || button->getCommandType() != GUI_COMMAND_PLAYER_UPGRADE || button->getUpgradeTemplate() == NULL )
 				continue;
 			const UpgradeTemplate *upgrade = button->getUpgradeTemplate();
-			if( m_player->hasUpgradeComplete( upgrade ) || m_player->hasUpgradeInProduction( upgrade ) )
+			if( m_player->hasUpgradeComplete( upgrade ) || m_player->hasUpgradeInProduction( upgrade ) ||
+					!TheUpgradeCenter->isUnlocked( m_player, *f, upgrade ) )		// NW
 				continue;
 			Bool sciences = TRUE;
 			for( size_t s = 0; s < button->getScienceVec().size(); ++s )
@@ -14769,6 +14884,27 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
 		}
 	}
 
+	// NW: what is priced in research points has a purse of its own that buys nothing else, so it stays out
+	// of the weighing against the army's money below: the cheapest one in reach goes on order each pass
+	Int research = -1;
+	for( size_t u = 0; u < upgrades.size(); ++u )
+	{
+		const Int price = upgrades[ u ]->getResearchCost();
+		if( price > 0 && price <= m_player->getResearchPoints() && ( research < 0 || price < upgrades[ research ]->getResearchCost() ) &&
+				where[ u ]->getProductionUpdateInterface()->canQueueUpgrade( upgrades[ u ] ) == CANMAKE_OK )
+			research = (Int)u;
+	}
+	if( research >= 0 && where[ research ]->getProductionUpdateInterface()->queueUpgrade( upgrades[ research ] ) )
+		DEBUG_LOG(("AI UPGRADE frame %d player %d queues '%s' at '%s' for %d research points, %d left\n",
+			now, m_player->getPlayerIndex(), upgrades[ research ]->getUpgradeName().str(), where[ research ]->getTemplate()->getName().str(),
+			upgrades[ research ]->getResearchCost(), m_player->getResearchPoints()));
+	for( size_t u = upgrades.size(); u-- > 0; )
+		if( upgrades[ u ]->getResearchCost() > 0 )
+		{
+			upgrades.erase( upgrades.begin() + u );
+			where.erase( where.begin() + u );
+		}
+
 	// A silo whose missile is silenced is only where China buys Uranium Shells, Nuclear Tanks and
 	// Neutron Shells, so it goes up when one of them is worth buying: while none stands or is asked
 	// for, its upgrades are weighed with the rest at the silo's price on top, with no building to
@@ -14785,10 +14921,14 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
 	for( Int i = 0; siloSet && i < MAX_COMMANDS_PER_SET; ++i )
 	{
 		const CommandButton *button = siloSet->getCommandButton( i );
+		if( button != NULL )		// NW: no silo stands yet, so by what the player owns
+			button = button->getLevelFor( m_player, NULL );
 		if( button == NULL || button->getCommandType() != GUI_COMMAND_PLAYER_UPGRADE || button->getUpgradeTemplate() == NULL )
 			continue;
 		const UpgradeTemplate *upgrade = button->getUpgradeTemplate();
 		if( m_player->hasUpgradeComplete( upgrade ) || m_player->hasUpgradeInProduction( upgrade ) ||
+				upgrade->getResearchCost() > 0 ||		// NW: no silo goes up for one the money does not buy
+				!TheUpgradeCenter->isUnlocked( m_player, NULL, upgrade ) ||		// NW
 				std::find( upgrades.begin(), upgrades.end(), upgrade ) != upgrades.end() ||
 				( TheGameLogic->isProRules() && ProRulesBanUpgrade( upgrade->getUpgradeName() ) ) )
 			continue;
@@ -14847,8 +14987,10 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
 		// ones it does not half, so its infantry, armour or air upgrades come first
 		const Real liking = tasted && fights ? unitTaste( taste, tmpl ) : 0.0f;
 		value *= liking > 0.0f ? PERSONA_UPGRADE_LIKED : liking < 0.0f ? PERSONA_UPGRADE_DISLIKED : 1.0f;
+		// NW: a salvage upgrade has no module on anything; it is worth what drives over the wrecks
+		const Bool salvages = obj->isKindOf( KINDOF_WEAPON_SALVAGER ) || obj->isKindOf( KINDOF_ARMOR_SALVAGER );
 		for( size_t u = 0; u < upgrades.size(); ++u )
-			if( obj->affectedByUpgrade( upgrades[ u ] ) || ( tasted && showsUpgrade( tmpl, upgrades[ u ] ) ) )
+			if( obj->affectedByUpgrade( upgrades[ u ] ) || ( salvages && upgrades[ u ]->getSalvageLevel() > 0 ) || ( tasted && showsUpgrade( tmpl, upgrades[ u ] ) ) )
 			{
 				covered[ u ] += value;
 				if( liking > 0.0f )

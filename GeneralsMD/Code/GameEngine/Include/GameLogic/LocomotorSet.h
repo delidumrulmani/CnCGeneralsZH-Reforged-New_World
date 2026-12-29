@@ -83,6 +83,7 @@ private:
 	LocomotorVector						m_locomotors;
 	LocomotorSurfaceTypeMask	m_validLocomotorSurfaces;
 	Bool											m_downhillOnly;
+	Int												m_speedChange;		///< NW: not saved, see setSpeedChange
 	
 	LocomotorSet(const LocomotorSet& that);
 	LocomotorSet& operator=(const LocomotorSet& that);
@@ -101,6 +102,9 @@ public:
 	void clear();
 
 	void addLocomotor(const LocomotorTemplate* lt);
+
+	/// NW: a change of the top speed in hundredths of a percent, for every locomotor in here now and later
+	void setSpeedChange( Int change );
 
 	Locomotor* findLocomotor(LocomotorSurfaceTypeMask t);
 

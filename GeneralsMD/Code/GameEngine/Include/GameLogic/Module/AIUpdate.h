@@ -456,6 +456,7 @@ public:
 	Bool isValidLocomotorPosition(const Coord3D* pos) const;
 	Bool isAircraftThatAdjustsDestination(void) const;  ///< True if is aircraft that doesn't stack destinations (missles for example do stack destinations.) 
 	Real getCurLocomotorSpeed() const;
+	void setSpeedChange( Int change );		///< NW: its upgrades' change of its top speed, in hundredths of a percent
 	Real getLocomotorDistanceToGoal();
 	const Locomotor *getCurLocomotor() const {return m_curLocomotor;}
 	Locomotor *getCurLocomotor() { return m_curLocomotor; }

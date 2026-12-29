@@ -211,6 +211,7 @@ private:
 	DamageTypeFlags						m_totalDamageTypeMask;			///< damagetype mask of all current weapons
 	Bool											m_hasPitchLimit;
 	Bool											m_hasDamageWeapon;
+	Int												m_clipChange;								///< NW: not saved, see setClipChange
 
 	Bool isAnyWithinTargetPitch(const Object* obj, const Object* victim) const;
 	void recountWeapons();
@@ -242,6 +243,7 @@ public:
 	const Weapon* findAmmoPipShowingWeapon() const;
 	const Weapon* findReturnToBaseToReloadWeapon() const;	///< for the always-on aircraft ammo display
 	void weaponSetOnWeaponBonusChange(const Object *source);
+	void setClipChange( Int change, Bool restock );		///< NW: Weapon::setClipChange for every weapon in here now and later
 	UnsignedInt getMostPercentReadyToFireAnyWeapon() const;
 	inline UnsignedInt getNthCommandSourceMask( WeaponSlotType n ) const { return m_curWeaponTemplateSet ? m_curWeaponTemplateSet->getNthCommandSourceMask( n ) : NULL; }
 	const WeaponTemplateSet* getCurWeaponTemplateSet() const { return m_curWeaponTemplateSet; }	///< one of the template's own sets, or NULL

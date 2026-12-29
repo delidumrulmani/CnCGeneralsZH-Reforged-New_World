@@ -526,7 +526,7 @@ void ControlBar::populateCommand( Object *obj )
 	const CommandButton *slot[ MAX_COMMANDS_PER_SET ];
 	for( i = 0; i < MAX_COMMANDS_PER_SET; i++ )
 	{
-		const CommandButton *button = commandSet->getCommandButton( i );
+		const CommandButton *button = commandSet->getCommandButton( i, obj );		// NW: the tier it stands at
 		slot[ i ] = ( m_commandWindows[ i ] && button && !BitTest( button->getOptions(), SCRIPT_ONLY ) ) ? button : NULL;
 	}
 
@@ -1686,7 +1686,8 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				return COMMAND_CANT_AFFORD;//COMMAND_RESTRICTED;
 
 			// if this is an upgrade create we must be able to build it.
-			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE )
+			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE ||
+					!TheUpgradeCenter->isUnlocked( player, obj, command->getUpgradeTemplate() ) )		// NW
 				return COMMAND_RESTRICTED;//COMMAND_CANT_AFFORD;
 
 			for( Int i = 0; i < command->getScienceVec().size(); i++ )
@@ -1722,7 +1723,8 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 					obj->affectedByUpgrade( command->getUpgradeTemplate() ) == FALSE )
 				return COMMAND_CANT_AFFORD;//COMMAND_RESTRICTED;
 
-			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE )
+			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE ||
+					!TheUpgradeCenter->isUnlocked( player, obj, command->getUpgradeTemplate() ) )		// NW
 				return COMMAND_RESTRICTED;//COMMAND_CANT_AFFORD;
 
 			for( Int i = 0; i < command->getScienceVec().size(); i++ )

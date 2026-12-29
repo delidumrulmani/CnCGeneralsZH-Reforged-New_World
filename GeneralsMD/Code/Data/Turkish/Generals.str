@@ -16015,6 +16015,26 @@ GUI:IncomeReadoutSecond
 "+%d/sn"
 END
 
+GUI:ResearchReadout
+"%d BP"
+END
+
+GUI:AddResearch
+"+%d BP"
+END
+
+GUI:NotEnoughResearchToUpgrade
+"Bu geliştirme için yeterli bilim puanınız yok"
+END
+
+TOOLTIP:NotEnoughResearch
+"Yetersiz bilim puanı"
+END
+
+TOOLTIP:ResearchCost
+"%d BP"
+END
+
 GUI:IncomeReadoutMinute
 "+%d/dk"
 END
@@ -21318,6 +21338,10 @@ END
 
 GUI:Apocalypse
 "KIYAMET"
+END
+
+GUI:NewWorld
+"NEW WORLD"
 END
 
 GUI:Mods

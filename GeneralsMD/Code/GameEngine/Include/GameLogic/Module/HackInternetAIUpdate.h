@@ -141,6 +141,7 @@ public:
 	UnsignedInt		m_eliteCashAmount;
 	UnsignedInt		m_heroicCashAmount;
 	UnsignedInt		m_xpPerCashUpdate;
+	Int						m_researchAmount;			///< NW: research points an update earns inside a building, in place of cash
 	Real					m_packUnpackVariationFactor;
 
 	HackInternetAIUpdateModuleData()
@@ -154,6 +155,7 @@ public:
 		m_eliteCashAmount = 0;
 		m_heroicCashAmount = 0;
 		m_xpPerCashUpdate = 0;
+		m_researchAmount = 0;
 		m_packUnpackVariationFactor = 0.0f;
 	}
 
@@ -161,6 +163,7 @@ public:
 	{
     AIUpdateModuleData::buildFieldParse(p);
 
+		static const INI::IntRange researchRange = { 0, 1000000 };
 		static const FieldParse dataFieldParse[] = 
 		{
 			{ "UnpackTime",					SPEED_FIELD( HackInternetAIUpdateModuleData, m_unpackTime ) },
@@ -173,6 +176,7 @@ public:
 			{ "EliteCashAmount",		INI::parseUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_eliteCashAmount ) },
 			{ "HeroicCashAmount",		INI::parseUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_heroicCashAmount ) },
 			{ "XpPerCashUpdate",		INI::parseUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_xpPerCashUpdate ) },
+			{ "ResearchAmount",			INI::parseIntInRange,		&researchRange, offsetof( HackInternetAIUpdateModuleData, m_researchAmount ) },		// NW
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);
@@ -211,6 +215,7 @@ public:
 	UnsignedInt getEliteCashAmount()		const { return getHackInternetAIUpdateModuleData()->m_eliteCashAmount; }
 	UnsignedInt getHeroicCashAmount()		const { return getHackInternetAIUpdateModuleData()->m_heroicCashAmount; }
 	UnsignedInt getXpPerCashUpdate()		const { return getHackInternetAIUpdateModuleData()->m_xpPerCashUpdate; }
+	Int getResearchAmount()							const { return getHackInternetAIUpdateModuleData()->m_researchAmount; }
 
 	void hackInternet();
 	virtual UpdateSleepTime update();

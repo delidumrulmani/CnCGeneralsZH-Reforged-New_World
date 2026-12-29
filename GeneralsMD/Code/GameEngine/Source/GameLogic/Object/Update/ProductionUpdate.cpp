@@ -304,6 +304,11 @@ Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
 					  getObject()->affectedByUpgrade( upgrade ) == FALSE) )
 		return FALSE;
 
+	// NW: nothing priced in research points goes on short, an object upgrade included
+	const Int researchCost = upgrade->getResearchCost();
+	if( player->getResearchPoints() < researchCost )
+		return FALSE;
+
 	// you cannot queue the production of an upgrade twice in this queue
 	if( isUpgradeInQueue( upgrade ) == TRUE )
 		return FALSE;
@@ -327,8 +332,14 @@ Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
 	}
 
 	// take the cost for the build away from the player
-	Money *money = player->getMoney();
-	const UnsignedInt costPaid = money->withdraw( upgrade->calcCostToBuild( player ) );
+	UnsignedInt costPaid;
+	if( researchCost > 0 )
+	{
+		player->addResearchPoints( -researchCost );
+		costPaid = researchCost;
+	}
+	else
+		costPaid = player->getMoney()->withdraw( upgrade->calcCostToBuild( player ) );
 
 	// allocate a new production entry
 	ProductionEntry *production = newInstance(ProductionEntry);
@@ -392,11 +403,13 @@ void ProductionUpdate::cancelUpgrade( const UpgradeTemplate *upgrade )
 	if( production == NULL )
 		return;
 
-	// refund money back to the player
+	// refund money back to the player, or the research points it was bought with (NW)
 	if( refundIt )
 	{
-		Money *money = player->getMoney();
-		money->deposit( production->m_costPaid );
+		if( upgrade->getResearchCost() > 0 )
+			player->addResearchPoints( (Int)production->m_costPaid );
+		else
+			player->getMoney()->deposit( production->m_costPaid );
 	}
 
 	// remove this production from the queue

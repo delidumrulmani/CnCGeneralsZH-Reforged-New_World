@@ -1338,6 +1338,11 @@ void W3DRadar::collectBlips( const RadarObject *listHead, Bool calcHero )
  				obj->getControllingPlayer() != viewer && viewer->isPlayerActive() )
  			skip = TRUE;
 
+		// a radar-absorbent aircraft shows on its owner's and his allies' radar, never on an enemy's (NW)
+		if( obj->testStatus( OBJECT_STATUS_RADAR_STEALTH ) && viewer != NULL && viewer->isPlayerActive() &&
+				viewer->getRelationship( obj->getTeam() ) == ENEMIES )
+			skip = TRUE;
+
     if ( skip )
       continue;
 

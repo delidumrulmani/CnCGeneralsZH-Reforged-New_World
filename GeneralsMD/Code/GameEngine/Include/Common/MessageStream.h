@@ -706,6 +706,8 @@ public:
 		MSG_RETIRED_AIRLIFT_ORDER,									///< an airlift power's load (fork, removed): nothing handles it, the slot is kept so the messages after it keep their numbers in replays
 		MSG_DIRECTSTRIKE_ORDER,													///< (Int DirectStrikeOrderKind, then its integers: template ID, slot x, slot y to place a unit on the sender's plot) a Direct Strike purchase, the buy panel's and the bot's (fork)
 
+		MSG_CALL_NEXT_WAVE,														///< Space in a NewWorld mission: the wave the on-screen timer counts to comes now (ScriptEngine::callNextWave)
+
 		MSG_BEGIN_DEBUG_NETWORK_MESSAGES = 1900,		///< network messages that exist only in debug/internal builds. all grouped separately.
 
 #if defined(_DEBUG) || defined(_INTERNAL) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)

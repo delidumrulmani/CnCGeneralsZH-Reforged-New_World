@@ -34,6 +34,7 @@
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/GUICallbacks.h"
 #include "GameClient/MessageBox.h"
+#include "GameClient/MissionsPage.h"
 #include "GameClient/Mouse.h"
 #include "GameClient/OnlineHead.h"
 #include "GameClient/OnlineHome.h"
@@ -181,6 +182,8 @@ static void addSoloTabs( void )
 	addTab( UIStyle::SOLO_TAB_HOME, "GUI:OnlineTabHome" );
 	addTab( UIStyle::SOLO_TAB_SKIRMISH, "GUI:Skirmish" );
 	addTab( UIStyle::SOLO_TAB_MISSIONS, "GUI:OnlineHubMissions" );
+	if (!newWorldCampaigns().empty())		// NW
+		addTab( UIStyle::SOLO_TAB_NEWWORLD, "GUI:NewWorld" );
 	addTab( UIStyle::SOLO_TAB_LAN, "GUI:SoloTabLan" );
 	addTab( UIStyle::SOLO_TAB_SAVED, "GUI:SoloTabSaved" );
 }

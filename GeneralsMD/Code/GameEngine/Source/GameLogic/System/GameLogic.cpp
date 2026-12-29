@@ -1880,6 +1880,11 @@ void GameLogic::startNewGame( Bool loadingSaveGame )
 	// before loading the map, load the map.ini file in the same directory.
 	loadMapINI( TheGlobalData->m_mapName );
 
+	// NW: what the upgrades' unit modifiers and tiers name, and the command buttons' next tiers, before the
+	// first object and before any computer player's worker reads them
+	TheUpgradeCenter->resolveLinks();
+	TheCommandStore->resolveNextLevels();
+
 	// load a map; a mod's own reads its objects, sides and scripts with the mod's names.  A save's copy
 	// of one is named by the map it was copied from, as loadMapINI does
 	const AsciiString modMapName = TheGameState->isInSaveDirectory( TheGlobalData->m_mapName )
@@ -5819,9 +5824,13 @@ static void neutralBuildingRepair( Object *obj )
 /** A unit that can still take something off a wreck besides the money in it. */
 static Bool wantsSalvageUpgrade( const Object *obj )
 {
-	if( obj->isKindOf( KINDOF_WEAPON_SALVAGER ) && !obj->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_TWO ) )
+	// NW: as far as SalvageCrateCollide will take it for this owner
+	const Int limit = TheUpgradeCenter->getSalvageLimit( obj->getControllingPlayer() );
+	if( obj->isKindOf( KINDOF_WEAPON_SALVAGER ) && !obj->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_TWO ) &&
+			limit >= ( obj->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_ONE ) ? 2 : 1 ) )
 		return TRUE;
-	if( obj->isKindOf( KINDOF_ARMOR_SALVAGER ) && !obj->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_TWO ) )
+	if( obj->isKindOf( KINDOF_ARMOR_SALVAGER ) && !obj->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_TWO ) &&
+			limit >= ( obj->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_ONE ) ? 2 : 1 ) )
 		return TRUE;
 
 	return FALSE;

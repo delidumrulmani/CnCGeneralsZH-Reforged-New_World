@@ -379,6 +379,12 @@ public:
 
 	const CommandButton* getNext() const { return m_next; }
 
+	// NW: a chain of tiers in one slot
+	const CommandButton* getNextLevel() const { return m_nextLevel; }		///< the button that takes this one's place once its upgrade is bought
+	const CommandButton* getLevelFor( const Player *player, const Object *obj ) const;	///< the button of the chain they stand at; `obj` may be NULL
+	const AsciiString& friend_getNextLevelName() const { return m_nextLevelName; }
+	void friend_setNextLevel( const CommandButton *next ) { m_nextLevel = next; }
+
 	void setName(const AsciiString& n) { m_name = n; }
 
 	void setButtonImage( const Image *image ) { m_buttonImage = image; }
@@ -423,6 +429,8 @@ private:
 	AsciiString										m_buttonImageName;
 	GameWindow*										m_window;											///< used during the run-time assignment of a button to a gadget button window
 	AudioEventRTS									m_unitSpecificSound;					///< Unit sound played whenever button is clicked.
+	AsciiString										m_nextLevelName;							///< NW: NextLevelButton
+	const CommandButton*					m_nextLevel;									///< NW: the button it names, CommandStore::resolveNextLevels
 
 	// bleah. shouldn't be mutable, but is. sue me. (srj)
 	mutable const Image*					m_buttonImage;								///< button image
@@ -622,6 +630,7 @@ public:
 
 	const AsciiString& getName() const { return m_name; }
 	const CommandButton* getCommandButton(Int i) const;
+	const CommandButton* getCommandButton( Int i, const Object *obj ) const;		///< NW: the tier `obj` stands at in slot i's chain
 
 	// only for the control bar.
 	CommandSet* friend_getNext() { return m_next; }

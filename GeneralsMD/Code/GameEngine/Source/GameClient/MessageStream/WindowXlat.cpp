@@ -457,6 +457,16 @@ GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage 
 				returnCode = WIN_INPUT_USED;
 			}
 
+			// Space while a NewWorld mission counts down to a wave sends that wave now; press and release are both taken
+			if(returnCode != WIN_INPUT_USED
+				&& (key == KEY_SPACE)
+				&& WaveCall_available() )
+			{
+				if( BitTest( state, KEY_STATE_UP ) )
+					TheMessageStream->appendMessage( GameMessage::MSG_CALL_NEXT_WAVE );
+				returnCode = WIN_INPUT_USED;
+			}
+
 			// With input disabled - a scripted camera scene - swallow every key but Escape.  This
 			// read the other way round: it ate Escape, the one key meant to get through, and let
 			// everything else past to move the camera out from under the scene.

@@ -340,6 +340,7 @@ namespace UIStyle
 		SOLO_TAB_HOME,					///< from here on the offline game's (SoloShell.h), which have a row of their own
 		SOLO_TAB_SKIRMISH,
 		SOLO_TAB_MISSIONS,
+		SOLO_TAB_NEWWORLD,			///< NW: the New World regions, only where the data has one
 		SOLO_TAB_LAN,
 		SOLO_TAB_SAVED,
 		ONLINE_TAB_COUNT

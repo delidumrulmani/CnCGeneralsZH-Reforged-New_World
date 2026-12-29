@@ -864,6 +864,11 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 				Player *player = ThePlayerList->getLocalPlayer();
 				Int purse = player->getMoney()->countMoney();
 				Int cost = upgradeT->calcCostToBuild( player );
+				if( upgradeT->getResearchCost() > 0 )		// NW: paid in research points
+				{
+					purse = player->getResearchPoints();
+					cost = upgradeT->getResearchCost();
+				}
 				Int sent = 0;
 
 				const DrawableList *selected = TheInGameUI->getAllSelectedDrawables();
