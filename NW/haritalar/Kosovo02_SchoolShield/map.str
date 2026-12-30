@@ -1,0 +1,108 @@
+MAP:NW_Kosovo02
+"Kosova 02 - Okul Kalkanı"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K02_Okul
+"Prekaz İlkokulu"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
+MAP:NW_K02_Hikaye1
+"Anlatıcı: Prekaz kasabası, sisli şafak vakti."
+END
+
+MAP:NW_K02_Hikaye2
+"Anlatıcı: Köyü bombalanan masum köylüler ve seksenden fazla çocuk, Prekaz İlkokulu'nun sığınağına toplanmıştır."
+END
+
+MAP:NW_K02_Hikaye3
+"Anlatıcı: Sırp zırhlı kolları okulu haritadan silmek için ilerlemektedir."
+END
+
+MAP:NW_K02_Hikaye4
+"Anlatıcı: NATO tahliye konvoyu gelene kadar okulun ayakta kalması şarttır."
+END
+
+MAP:NW_K02_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Elena'nın sesi karargâha kadar geldi. O okuldaki tek bir çocuğun kılına zarar gelmeyecek."
+END
+
+MAP:NW_K02_Brifing2
+"Albay Ahmet (telsiz): Bölgeye acilen savunma kuleleri kurun ve o zırhlıları okula yaklaştırmayın."
+END
+
+MAP:NW_K02_Mehmet1
+"Yüzbaşı Mehmet: Burası bir okul. Pencereler çuvallarla kapatılmış."
+END
+
+MAP:NW_K02_Elena1
+"Elena: Drita öğretmenim, çocukları bodrum kata alıyorum!"
+END
+
+MAP:NW_K02_Drita1
+"Öğretmen Drita: Bizi bırakmayın. Yirmi aile burada sığınıyor."
+END
+
+MAP:NW_K02_Mehmet2
+"Yüzbaşı Mehmet: Kimse bu kapıdan içeri girmeyecek. Söz veriyorum."
+END
+
+MAP:NW_K02_Ahmet1
+"Albay Ahmet (telsiz): Mehmet, Sırp milisleri o yöne ilerliyor. Yanlarında zırhlılar var, Çin yapımı."
+END
+
+MAP:NW_K02_Ahmet2
+"Albay Ahmet (telsiz): Üsten uzakta olacaksın, tek kepçen var, dikkat et!"
+END
+
+MAP:NW_K02_Drita2
+"Öğretmen Drita: Bu okul benim yirmi yıllık hayatım. Yıkılmasına izin verme."
+END
+
+MAP:NW_K02_Drita3
+"Öğretmen Drita: Okulda tüm köyün çocukları var, zarar görmesine izin verme, bizi bu canilerden koruyun!"
+END
+
+MAP:NW_K02_Selim1
+"Astsubay Selim: Hedefleri okul olacak yüzbaşım. Savunmayı yola dizelim."
+END
+
+MAP:NW_K02_Hedef
+"Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 15 dalgayı püskürt."
+END
+
+MAP:NW_K02_HedefOrta
+"Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 10 dalgayı püskürt."
+END
+
+MAP:NW_K02_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K02_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K02_Zafer1
+"Öğretmen Drita: Hepimiz sağız. Kurtardınız bizi. Minnettarız."
+END
+
+MAP:NW_K02_Zafer2
+"Yüzbaşı Mehmet: Henüz bitmedi. Komutanım, sıradaki ne?"
+END
+
+MAP:NW_K02_Zafer3
+"Albay Ahmet (telsiz): Güneyde bir depo var. İçinde bizi ayakta tutacak şeyler olabilir."
+END
+
+MAP:NW_K02_Yenilgi
+"Albay Ahmet (telsiz): Okul düştü Mehmet. Toparlan, bunu geri alacağız."
+END
+

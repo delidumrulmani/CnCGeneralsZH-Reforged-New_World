@@ -1,0 +1,49 @@
+// Unite/gla: Turkce -> Data\Turkish\Generals.str
+
+OBJECT:NWStinger
+"Technical Stinger"
+END
+
+CONTROLBAR:ConstructNWStinger
+"Technical Stin&ger"
+END
+
+CONTROLBAR:ToolTipConstructNWStinger
+"Technical üstünde iki Stinger atıcısı: gezici füze savunması. Stinger Mevziinden üçte bir zayıf, Technical kadar dayanıksız \n \n Saray gerektirir \n \n Güçlü: hava araçları \n Zayıf: tanklar, piyade"
+END
+
+UPGRADE:GLASalvage1
+"Hurdaları Kullan"
+END
+
+CONTROLBAR:UpgradeGLASalvage1
+"&Hurdaları Kullan"
+END
+
+CONTROLBAR:ToolTipUpgradeGLASalvage1
+"Kazanç: Hurda toplayan araçların silahı bir kademe güçlenir \n Bedel: bu araçların fiyatı yüzde 3 artar"
+END
+
+UPGRADE:GLASalvage2
+"Hurdalarda Verimi Arttır"
+END
+
+CONTROLBAR:UpgradeGLASalvage2
+"&Hurdalarda Verimi Arttır"
+END
+
+CONTROLBAR:ToolTipUpgradeGLASalvage2
+"Kazanç: Hurda toplayan araçların silahı ikinci kademeye çıkar \n Bedel: bu araçların fiyatı yüzde 6 artar"
+END
+
+UPGRADE:GLASalvage3
+"Hurdalarda Ustalaş"
+END
+
+CONTROLBAR:UpgradeGLASalvage3
+"&Hurdalarda Ustalaş"
+END
+
+CONTROLBAR:ToolTipUpgradeGLASalvage3
+"Kazanç: Silahı tam olan araç hurdadan kıdem de kazanır \n Bedel: bu araçların fiyatı yüzde 9 artar"
+END

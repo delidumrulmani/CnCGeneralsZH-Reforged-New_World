@@ -1,0 +1,41 @@
+// Unite/cin: Turkce -> Data\Turkish\Generals.str
+
+UPGRADE:NWCinEleGecir
+"Binayı Ele Geçir"
+END
+
+UPGRADE:NWIkinciSilah
+"2. Silah"
+END
+
+CONTROLBAR:UpgradeNWIkinciSilah
+"&2. Silah"
+END
+
+CONTROLBAR:ToolTipUpgradeNWIkinciSilah
+"Bu topa ikinci namluyu takar \n Kara ve hava hasarı yüzde 60'tan tam güce çıkar \n Zincirli Makineliler ile birlikte çalışır \n \n Her top için ayrı alınır"
+END
+
+UPGRADE:NWHoparlor
+"Hoparlör Kulesi"
+END
+
+CONTROLBAR:UpgradeNWHoparlor
+"&Hoparlör Kulesi"
+END
+
+CONTROLBAR:ToolTipUpgradeNWHoparlor
+"Bu binaya bir Hoparlör Kulesi ekler: yakındaki birlikleri iyileştirir, atış hızını artırır \n Enerji istemez; birden çok kulenin bonusu toplanmaz \n \n Bina yıkılırsa kule de gider"
+END
+
+CONTROLBAR:ToolTipChinaBuildGattlingCannon
+"Piyadeye ve uçağa karşı tek namlulu üs savunması \n 2. Silah yükseltmesi (500) ile tam güce çıkar \n \n Gereken Enerji: 3"
+END
+
+CONTROLBAR:ToolTipChinaBuildPropagandaCenter
+"Önemli Çin teknolojilerini geliştirir \n Bilinçaltı Mesajlar'dan sonra Hoparlör Kulesi gibi çalışır \n \n Gereken Enerji: 2"
+END
+
+CONTROLBAR:TooltipUpgradeChinaSubliminal
+"Hoparlör Kulesi bonuslarına yüzde 25 ek \n Propaganda Merkezleri de Hoparlör Kulesi gibi çalışmaya başlar"
+END

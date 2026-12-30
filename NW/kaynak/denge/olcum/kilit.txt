@@ -1,0 +1,16 @@
+# Fiyati degismeyecek nesneler (duzenli ifade, tam ad). Kaynak: istek.md'deki acik sayilar ve ona baglanan fiyatlar. Birlesmeden sonra gerekirse ekleyin.
+# Cin: tank -%15, asker -%20, Gatling Topu 600
+(Tank_|Infa_|Nuke_)?China(Tank|Infantry).*
+(Tank_|Infa_|Nuke_)?ChinaGattlingCannon
+(Tank_|Infa_|Nuke_)?ChinaVehicle(InfernoCannon|NukeLauncher|TroopCrawler)
+.*(H6|Xian).*
+# ABD: Raptor (B-1 = 3x, B-52 = 4x, Hornet = yarisi), bombacilar, Avenger ("fiyati ayni kalsin"), Paladin, SR-71/72, Medic ve Hercules, santral, Cruise Missiles, Sentinel, Ozel Kuvvetler
+AirF_AmericaJetRaptor|.*(Hornet|F18|NWB1|NWB52).*
+.*AmericaTankAvenger|.*AmericaTankPaladin|.*AmericaJetAurora|.*AmericaVehicleMedic|.*(Hercules|M88).*
+.*AmericaParticleCannonUplink|.*AmericaPowerPlant|.*(Sentinel|SpecialForces|OzelKuvvet|LRRC|Railgun).*
+SupW_AmericaVehicleSentryDrone|.*InfantryRanger|.*InfantryPathfinder
+# GLA / Turkiye: M60T = Scorpion fiyati, Technical Stinger = Quad - %10, Quad ve Scorpion bunlarin tabani
+TurkiyeTankMBT|.*GLATankScorpion|.*GLAVehicleQuadCannon|.*TechnicalStinger.*
+# birle5 eki: Technical Stinger'in gercek adi; "ayni ozelliklerde" denen Railgun Tank ve Railgun Savunma Kulesi; "ozellikleri ayni" Helix; yarisi istenen hoparlor kulesi; Hornet ve bombacilar Raptor'a bagli
+.*GLAVehicleStinger|Lazr_AmericaTankCrusader|Lazr_AmericaPatriotBattery
+.*ChinaVehicleHelix|.*ChinaSpeakerTower|AirF_NWB.*

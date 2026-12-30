@@ -1,0 +1,84 @@
+# Bayraktar TB2; Türkiye (NWTB2)
+ad = "NWTB2"
+glb = "tb2_t25.glb"
+kip = "ada"
+portre = "yerli"
+taban = -30
+enkaz_var = true
+sil = [[5, 6.5, -1, 1, 2, 5], [6.5, 9, -1, 1, 3, 5.5]]
+[yerlesim]
+donus = 180
+olcek = [28.744, 30.992, 28.744]
+kaydir = [-0.935, 0.000, 4.995]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.006
+[kemik]
+WEAPONA01 = [-0.90, 5.00, 3.79]
+WEAPONA02 = [-0.90, -5.00, 3.80]
+WEAPONA03 = [-0.90, 7.40, 3.84]
+WEAPONA04 = [-0.90, -7.40, 3.85]
+PROPELLER01 = [-5.60, 0.00, 4.75]
+ENGINE01 = [-5.00, 0.00, 4.90]
+WINGTIP01 = [0.04, 14.81, 4.66]
+WINGTIP02 = [0.11, -14.79, 4.66]
+SMOKE01 = [-3.50, 0.00, 5.68]
+SMOKE02 = [1.00, 0.80, 4.76]
+SMOKE03 = [-3.50, -0.60, 5.24]
+FLARE01 = [-4.00, 0.00, 3.60]
+FLARE02 = [-4.00, 0.90, 4.20]
+FLARE03 = [-4.00, -0.90, 4.20]
+[parca.govde]
+[parca.takimi]
+mesh = "LANDINGGEAR"
+eski = "LANDINGGEAR"
+eski_klasor = "yerli"
+kaydir = [0.0, 0.0, 0.0]
+[parca.f1]
+mesh = "WEAPONA01"
+kemik = "WEAPONA01"
+eski = "WEAPONA01"
+eski_klasor = "yerli"
+kaydir = [0.0, 0.0, -0.93]
+yogunluk = 0.6
+[parca.f2]
+mesh = "WEAPONA02"
+kemik = "WEAPONA02"
+eski = "WEAPONA02"
+eski_klasor = "yerli"
+kaydir = [0.0, 0.0, -0.92]
+yogunluk = 0.6
+[parca.f3]
+mesh = "WEAPONA03"
+kemik = "WEAPONA03"
+eski = "WEAPONA03"
+eski_klasor = "yerli"
+kaydir = [0.0, 0.0, -0.96]
+yogunluk = 0.6
+[parca.f4]
+mesh = "WEAPONA04"
+kemik = "WEAPONA04"
+eski = "WEAPONA04"
+eski_klasor = "yerli"
+kaydir = [0.0, 0.0, -0.95]
+yogunluk = 0.6
+[parca.pervane]
+mesh = "PROPELLER01"
+kemik = "PROPELLER01"
+eski = "PROPELLER01"
+eski_klasor = "yerli"
+kaydir = [0.15, 0.0, 0.0]
+uzakta = true
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-0.90, 0.70, 9.00, 9.90]
+[renk]
+rgb = [165, 171, 174]
+boya = "hepsi"
+karsitlik = 20.0
+[canlandirma]
+duz = true
+kare = 60
+[canlandirma.kemik]
+PROPELLER01 = ["X", 0, 2160]

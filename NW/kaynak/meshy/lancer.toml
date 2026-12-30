@@ -1,0 +1,74 @@
+# Lancer (AirF_NWB1)
+ad = "NWB1"
+glb = "lancer_t25.glb"
+kip = "ada"
+portre = "abd"
+taban = -30
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [56.0, 56.0, 56.0]
+kaydir = [0.0, 0.0, 7.6]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [2.0, 0.0, 3.5]
+ENGINE01 = [-14.6, 4.2, 3.3]
+ENGINE02 = [-14.6, 5.9, 3.3]
+ENGINE03 = [-14.6, -4.2, 3.3]
+ENGINE04 = [-14.6, -5.9, 3.3]
+BURNERFX01 = [-14.2, 4.2, 3.3]
+BURNERFX02 = [-14.2, 5.9, 3.3]
+BURNERFX03 = [-14.2, -4.2, 3.3]
+BURNERFX04 = [-14.2, -5.9, 3.3]
+WINGTIP01 = [-12.5, 20.6, 5.2]
+WINGTIP02 = [-12.5, -20.6, 5.2]
+SMOKE01 = [-6.0, 0.0, 7.5]
+SMOKE02 = [-10.0, 5.0, 4.6]
+SMOKE03 = [-10.0, -5.0, 4.6]
+FLARE01 = [-20.0, 1.0, 5.0]
+FLARE02 = [-20.0, -1.0, 5.0]
+COCKPIT01 = [18.5, 0.0, 7.0]
+[parca.govde]
+[parca.takimi]                         # GLB'de iniş takımı yok: eski modelden
+mesh = "LANDINGGEAR"
+eski = "LANDINGGEAR"
+eski_klasor = "abd"
+[parca.alev1]
+mesh = "BURNERFX01"
+kemik = "BURNERFX01"
+eski = "BURNERFX01"
+eski_klasor = "abd"
+kaydir = [1.0, 1.1, -0.1]
+[parca.alev2]
+mesh = "BURNERFX02"
+kemik = "BURNERFX02"
+eski = "BURNERFX02"
+eski_klasor = "abd"
+kaydir = [1.0, 1.2, -0.1]
+[parca.alev3]
+mesh = "BURNERFX03"
+kemik = "BURNERFX03"
+eski = "BURNERFX03"
+eski_klasor = "abd"
+kaydir = [1.0, -1.1, -0.1]
+[parca.alev4]
+mesh = "BURNERFX04"
+kemik = "BURNERFX04"
+eski = "BURNERFX04"
+eski_klasor = "abd"
+kaydir = [1.0, -1.2, -0.1]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-7.0, -4.9, 10.0, 12.4]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-23.6, -22.3, 10.4, 12.1]
+[renk]
+rgb = [63, 67, 75]                     # eski NWB1
+pay = 0.5
+boya = "hepsi"
+karsitlik = 18.0

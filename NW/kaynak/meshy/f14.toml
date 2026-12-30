@@ -1,0 +1,103 @@
+# Tomcat; ABD Lazer (NWF14)
+ad = "NWF14"
+glb = "f14_t25.glb"
+kip = "ada"
+portre = "abd1"
+taban = -30
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [42.977, 43.711, 42.977]
+kaydir = [0.808, 0.000, 6.680]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [-2.80, 5.90, 1.95]
+WEAPONA02 = [-2.80, -5.90, 1.95]
+WEAPONA03 = [-1.60, 0.95, 2.17]
+WEAPONA04 = [-1.60, -0.95, 2.17]
+WEAPONA05 = [-8.60, 0.00, 2.45]
+BURNERFX01 = [-19.30, 2.50, 4.60]
+BURNERFX02 = [-19.30, -2.50, 4.60]
+ENGINE01 = [-19.30, 2.50, 4.60]
+ENGINE02 = [-19.30, -2.50, 4.60]
+WINGTIP01 = [-7.07, 14.31, 4.47]
+WINGTIP02 = [-9.36, -14.29, 4.59]
+SMOKE01 = [-9.00, 0.00, 5.58]
+SMOKE02 = [-2.00, 1.60, 5.71]
+SMOKE03 = [-13.00, -3.00, 5.80]
+FLARE01 = [-17.00, 0.00, 5.20]
+FLARE02 = [-16.00, 1.40, 5.00]
+FLARE03 = [-16.00, -1.40, 5.00]
+COCKPIT01 = [9.00, 0.00, 7.06]
+[parca.govde]
+[parca.takimi]
+mesh = "LANDINGGEAR"
+eski = "LANDINGGEAR"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, 0.0]
+[parca.f1]
+mesh = "WEAPONA01"
+kemik = "WEAPONA01"
+eski = "WEAPONA01"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, -2.4]
+yogunluk = 0.6
+[parca.f2]
+mesh = "WEAPONA02"
+kemik = "WEAPONA02"
+eski = "WEAPONA02"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, -2.4]
+yogunluk = 0.6
+[parca.f3]
+mesh = "WEAPONA03"
+kemik = "WEAPONA03"
+eski = "WEAPONA03"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, -1.88]
+yogunluk = 0.6
+[parca.f4]
+mesh = "WEAPONA04"
+kemik = "WEAPONA04"
+eski = "WEAPONA04"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, -1.88]
+yogunluk = 0.6
+[parca.f5]
+mesh = "WEAPONA05"
+kemik = "WEAPONA05"
+eski = "WEAPONA05"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, -1.6]
+yogunluk = 0.6
+[parca.alev1]
+mesh = "BURNERFX01"
+kemik = "BURNERFX01"
+eski = "BURNERFX01"
+eski_klasor = "abd1"
+kaydir = [-2.1, -0.85, -0.1]
+[parca.alev2]
+mesh = "BURNERFX02"
+kemik = "BURNERFX02"
+eski = "BURNERFX02"
+eski_klasor = "abd1"
+kaydir = [-2.1, 0.85, -0.1]
+[parca.tank]
+mesh = "TANKUP01"
+eski = "TANKUP01"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, -0.12]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-7.25, -4.65, 6.00, 7.80]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-15.50, -13.30, 6.00, 7.50]
+[renk]
+rgb = [138, 146, 152]
+boya = "hepsi"
+karsitlik = 20.0

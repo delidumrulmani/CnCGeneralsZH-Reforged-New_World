@@ -1,0 +1,109 @@
+// v2-abd1: kaynak/abd1/metin.py uretti
+
+OBJECT:NWTomcat
+"Tomcat"
+END
+
+CONTROLBAR:ConstructNWTomcat
+"&Tomcat"
+END
+
+CONTROLBAR:ToolTipConstructNWTomcat
+"Interceptor with swept wings. Its four missiles have the longest range of all American fighters \n \n Strong vs: tanks, structures, aircraft \n Weak vs: missile infantry, anti-air defenses"
+END
+
+OBJECT:NWBlackWidow
+"BlackWidow"
+END
+
+CONTROLBAR:ConstructNWBlackWidow
+"&BlackWidow"
+END
+
+CONTROLBAR:ToolTipConstructNWBlackWidow
+"Heavy fighter that carries four missiles inside its body \n Becomes stealthy with the Radar-Absorbent Coating \n \n Strong vs: tanks, structures, aircraft \n Weak vs: missile infantry, anti-air defenses"
+END
+
+OBJECT:NWHornet
+"Hornet"
+END
+
+CONTROLBAR:ConstructNWHornet
+"&Hornet"
+END
+
+CONTROLBAR:ToolTipConstructNWHornet
+"Four missiles at half the price of the Raptor \n Its load and its health are 30 percent lower \n \n Strong vs: tanks, structures, aircraft \n Weak vs: missile infantry, anti-air defenses"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRadarCoatingRaptor
+"Raptors and the bombers called in by general powers become stealthy. Raptors show up while they fire \n Cost: these aircraft fly 9 percent slower and Raptors cost 9 percent more"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRadarCoatingWidow
+"BlackWidows and the bombers called in by general powers become stealthy. BlackWidows show up while they fire \n Cost: these aircraft fly 9 percent slower and BlackWidows cost 9 percent more"
+END
+
+UPGRADE:NWEngines1
+"New-Generation Engines 1"
+END
+
+CONTROLBAR:UpgradeNWEngines1
+"New-Generation &Engines 1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEngines1
+"Level 1 of 3. Fighters, the Blackbird and the Comanche fly 5 percent faster than at the start \n Cost: they cost 3 percent more than at the start"
+END
+
+UPGRADE:NWEngines2
+"New-Generation Engines 2"
+END
+
+CONTROLBAR:UpgradeNWEngines2
+"New-Generation &Engines 2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEngines2
+"Level 2 of 3. Fighters, the Blackbird and the Comanche fly 10 percent faster than at the start \n Cost: they cost 6 percent more than at the start"
+END
+
+UPGRADE:NWEngines3
+"New-Generation Engines 3"
+END
+
+CONTROLBAR:UpgradeNWEngines3
+"New-Generation &Engines 3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEngines3
+"Level 3 of 3. Fighters, the Blackbird and the Comanche fly 15 percent faster than at the start \n Cost: they cost 9 percent more than at the start"
+END
+
+OBJECT:B52
+"Bomber"
+END
+
+CONTROLBAR:ToolTipUSABuildMedic
+"Heals infantry around it and inside it. Cleans up toxins and radiation \n Does not repair vehicles; the Hercules does that \n \n Unarmed"
+END
+
+OBJECT:NWHercules
+"Hercules"
+END
+
+CONTROLBAR:ConstructNWHercules
+"&Hercules"
+END
+
+CONTROLBAR:ToolTipConstructNWHercules
+"Armored recovery vehicle. Stops, raises its crane and repairs every ground vehicle around it \n Cannot repair on the move; does not heal infantry. Carries three soldiers \n \n Unarmed"
+END
+
+CONTROLBAR:NWFieldRepair
+"&Field Repair"
+END
+
+CONTROLBAR:ToolTipNWFieldRepair
+"Stops here, sets up in 2 seconds and repairs ground vehicles around it until it is ordered to move \n Needs 2 seconds to pack up before it can drive"
+END

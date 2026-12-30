@@ -1,0 +1,3132 @@
+{
+ "Upgrade_AmericaCompositeArmor": {
+  "tur": "K",
+  "ad": "Kompozit Zırh",
+  "hedef": [
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleRailgun",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleStryker"
+  ],
+  "odeyen": [
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleRailgun",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleStryker"
+  ],
+  "eski": 2000.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [
+     [
+      "Health",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2000,
+    "arti": [
+     [
+      "Health",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Health",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaDroneArmor": {
+  "tur": "K",
+  "ad": "Dron Zırhı",
+  "hedef": [
+   "AirF_AmericaVehicleBattleDrone",
+   "AirF_AmericaVehicleHellfireDrone",
+   "AirF_AmericaVehicleScoutDrone",
+   "AirF_AmericaVehicleSentryDrone",
+   "AirF_AmericaVehicleSpyDrone",
+   "AmericaVehicleBattleDrone",
+   "AmericaVehicleGuardianDrone",
+   "AmericaVehicleHellfireDrone",
+   "AmericaVehicleRepairDrone",
+   "AmericaVehicleScoutDrone",
+   "AmericaVehicleSentryDrone",
+   "AmericaVehicleSpyDrone",
+   "Lazr_AmericaVehicleBattleDrone",
+   "Lazr_AmericaVehicleHellfireDrone",
+   "Lazr_AmericaVehicleScoutDrone",
+   "Lazr_AmericaVehicleSentryDrone",
+   "Lazr_AmericaVehicleSpyDrone",
+   "NWQuadDrone",
+   "SupW_AmericaVehicleBattleDrone",
+   "SupW_AmericaVehicleHellfireDrone",
+   "SupW_AmericaVehiclePointDefenseDrone",
+   "SupW_AmericaVehicleScoutDrone",
+   "SupW_AmericaVehicleSentinel",
+   "SupW_AmericaVehicleSentryDrone",
+   "SupW_AmericaVehicleSpyDrone"
+  ],
+  "odeyen": [
+   "AirF_AmericaVehicleBattleDrone",
+   "AirF_AmericaVehicleHellfireDrone",
+   "AirF_AmericaVehicleScoutDrone",
+   "AirF_AmericaVehicleSentryDrone",
+   "AmericaVehicleBattleDrone",
+   "AmericaVehicleGuardianDrone",
+   "AmericaVehicleHellfireDrone",
+   "AmericaVehicleRepairDrone",
+   "AmericaVehicleScoutDrone",
+   "AmericaVehicleSentryDrone",
+   "Lazr_AmericaVehicleBattleDrone",
+   "Lazr_AmericaVehicleHellfireDrone",
+   "Lazr_AmericaVehicleScoutDrone",
+   "Lazr_AmericaVehicleSentryDrone",
+   "NWQuadDrone",
+   "SupW_AmericaVehicleBattleDrone",
+   "SupW_AmericaVehicleHellfireDrone",
+   "SupW_AmericaVehiclePointDefenseDrone",
+   "SupW_AmericaVehicleScoutDrone",
+   "SupW_AmericaVehicleSentinel",
+   "SupW_AmericaVehicleSentryDrone"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [
+     [
+      "Health",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2000,
+    "arti": [
+     [
+      "Health",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Health",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaAircraftArmor": {
+  "tur": "K",
+  "ad": "MiG Zırhı",
+  "hedef": [
+   "ChinaJetMIG",
+   "Infa_ChinaJetMIG",
+   "Nuke_ChinaJetMIG",
+   "Tank_ChinaJetMIG"
+  ],
+  "odeyen": [
+   "ChinaJetMIG",
+   "Infa_ChinaJetMIG",
+   "Nuke_ChinaJetMIG",
+   "Tank_ChinaJetMIG"
+  ],
+  "eski": 1250.0,
+  "kademe": [
+   {
+    "bedel": 1875.0,
+    "arti": [
+     [
+      "Health",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2500.0,
+    "arti": [
+     [
+      "Health",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3750.0,
+    "arti": [
+     [
+      "Health",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAFortifiedStructure": {
+  "tur": "K",
+  "ad": "Güçlendirilmiş Yapı",
+  "hedef": [
+   "Chem_GLAArmsDealer",
+   "Chem_GLABarracks",
+   "Chem_GLABlackMarket",
+   "Chem_GLACommandCenter",
+   "Chem_GLAPalace",
+   "Chem_GLASupplyStash",
+   "Demo_GLAArmsDealer",
+   "Demo_GLABarracks",
+   "Demo_GLABlackMarket",
+   "Demo_GLACommandCenter",
+   "Demo_GLAPalace",
+   "Demo_GLASupplyStash",
+   "GLAArmsDealer",
+   "GLABarracks",
+   "GLABlackMarket",
+   "GLACommandCenter",
+   "GLAPalace",
+   "GLASupplyStash",
+   "Slth_GLAArmsDealer",
+   "Slth_GLABarracks",
+   "Slth_GLABlackMarket",
+   "Slth_GLACommandCenter",
+   "Slth_GLAPalace",
+   "Slth_GLASupplyStash"
+  ],
+  "odeyen": [
+   "Chem_GLAArmsDealer",
+   "Chem_GLABarracks",
+   "Chem_GLABlackMarket",
+   "Chem_GLACommandCenter",
+   "Chem_GLAPalace",
+   "Chem_GLASupplyStash",
+   "Demo_GLAArmsDealer",
+   "Demo_GLABarracks",
+   "Demo_GLABlackMarket",
+   "Demo_GLACommandCenter",
+   "Demo_GLAPalace",
+   "Demo_GLASupplyStash",
+   "GLAArmsDealer",
+   "GLABarracks",
+   "GLABlackMarket",
+   "GLACommandCenter",
+   "GLAPalace",
+   "GLASupplyStash",
+   "Slth_GLAArmsDealer",
+   "Slth_GLABarracks",
+   "Slth_GLABlackMarket",
+   "Slth_GLACommandCenter",
+   "Slth_GLAPalace",
+   "Slth_GLASupplyStash"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [
+     [
+      "Health",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2000,
+    "arti": [
+     [
+      "Health",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Health",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaChainGuns": {
+  "tur": "K",
+  "ad": "Zincirli Toplar",
+  "hedef": [
+   "ChinaGattlingCannon",
+   "ChinaHelixGattlingCannon",
+   "ChinaTankGattling",
+   "ChinaTankOverlordGattlingCannon",
+   "Infa_ChinaGattlingCannon",
+   "Infa_ChinaTankGattling",
+   "Nuke_ChinaGattlingCannon",
+   "Nuke_ChinaHelixGattlingCannon",
+   "Nuke_ChinaTankGattling",
+   "Nuke_ChinaTankOverlordGattlingCannon",
+   "Tank_ChinaGattlingCannon",
+   "Tank_ChinaHelixGattlingCannon",
+   "Tank_ChinaTankGattling",
+   "Tank_ChinaTankOverlordGattlingCannon"
+  ],
+  "odeyen": [
+   "ChinaGattlingCannon",
+   "ChinaTankGattling",
+   "Infa_ChinaGattlingCannon",
+   "Infa_ChinaTankGattling",
+   "Nuke_ChinaGattlingCannon",
+   "Nuke_ChinaTankGattling",
+   "Tank_ChinaGattlingCannon",
+   "Tank_ChinaTankGattling"
+  ],
+  "eski": 1875.0,
+  "kademe": [
+   {
+    "bedel": 1875.0,
+    "arti": [
+     [
+      "Damage",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2500.0,
+    "arti": [
+     [
+      "Damage",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3750.0,
+    "arti": [
+     [
+      "Damage",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAAPBullets": {
+  "tur": "K",
+  "ad": "Zırh Delici Mermiler",
+  "hedef": [
+   "Chem_GLAInfantryJarmenKell",
+   "Chem_GLAInfantryRebel",
+   "Chem_GLAVehicleQuadCannon",
+   "Chem_GLAVehicleTechnicalChassisOne",
+   "Chem_GLAVehicleTechnicalChassisThree",
+   "Chem_GLAVehicleTechnicalChassisTwo",
+   "Demo_GLAInfantryJarmenKell",
+   "Demo_GLAInfantryRebel",
+   "Demo_GLAVehicleQuadCannon",
+   "Demo_GLAVehicleTechnicalChassisOne",
+   "Demo_GLAVehicleTechnicalChassisThree",
+   "Demo_GLAVehicleTechnicalChassisTwo",
+   "GLAInfantryJarmenKell",
+   "GLAInfantryRebel",
+   "GLAVehicleQuadCannon",
+   "GLAVehicleTechnicalChassisOne",
+   "GLAVehicleTechnicalChassisThree",
+   "GLAVehicleTechnicalChassisTwo",
+   "Slth_GLAInfantryJarmenKell",
+   "Slth_GLAInfantryRebel",
+   "Slth_GLAVehicleQuadCannon",
+   "Slth_GLAVehicleTechnicalChassisOne",
+   "Slth_GLAVehicleTechnicalChassisThree",
+   "Slth_GLAVehicleTechnicalChassisTwo"
+  ],
+  "odeyen": [
+   "Chem_GLAInfantryJarmenKell",
+   "Chem_GLAInfantryRebel",
+   "Chem_GLAVehicleQuadCannon",
+   "Chem_GLAVehicleTechnical",
+   "Demo_GLAInfantryJarmenKell",
+   "Demo_GLAInfantryRebel",
+   "Demo_GLAVehicleQuadCannon",
+   "Demo_GLAVehicleTechnical",
+   "GLAInfantryJarmenKell",
+   "GLAInfantryRebel",
+   "GLAVehicleQuadCannon",
+   "GLAVehicleTechnical",
+   "Slth_GLAInfantryJarmenKell",
+   "Slth_GLAInfantryRebel",
+   "Slth_GLAVehicleQuadCannon",
+   "Slth_GLAVehicleTechnical"
+  ],
+  "eski": 2000.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [
+     [
+      "Damage",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2000,
+    "arti": [
+     [
+      "Damage",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Damage",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAAPRockets": {
+  "tur": "K",
+  "ad": "Zırh Delici Roketler",
+  "hedef": [
+   "Chem_GLAInfantryStingerSoldier",
+   "Chem_GLAInfantryTunnelDefender",
+   "Chem_GLATankScorpion",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleRocketBuggy",
+   "Chem_GLAVehicleScudLauncher",
+   "Chem_GLAVehicleStinger",
+   "Demo_GLAInfantryStingerSoldier",
+   "Demo_GLAInfantryTunnelDefender",
+   "Demo_GLATankScorpion",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleScudLauncher",
+   "Demo_GLAVehicleStinger",
+   "GLAInfantryStingerSoldier",
+   "GLAInfantryTunnelDefender",
+   "GLATankScorpion",
+   "GLAVehicleCombatBike",
+   "GLAVehicleCombatBikeRocket",
+   "GLAVehicleCombatBikeTerrorist",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncher",
+   "GLAVehicleScudLauncherHiDef",
+   "GLAVehicleStinger",
+   "Slth_GLAInfantryStingerSoldier",
+   "Slth_GLAInfantryTunnelDefender",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankScorpion",
+   "Slth_GLAVehicleCombatBike",
+   "Slth_GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleScudLauncher",
+   "Slth_GLAVehicleStinger"
+  ],
+  "odeyen": [
+   "Chem_GLAInfantryStingerSoldier",
+   "Chem_GLAInfantryTunnelDefender",
+   "Chem_GLAStingerSite",
+   "Chem_GLATankScorpion",
+   "Chem_GLATunnelNetwork",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleRocketBuggy",
+   "Chem_GLAVehicleScudLauncher",
+   "Chem_GLAVehicleStinger",
+   "Demo_GLAInfantryStingerSoldier",
+   "Demo_GLAInfantryTunnelDefender",
+   "Demo_GLAStingerSite",
+   "Demo_GLATankScorpion",
+   "Demo_GLATunnelNetwork",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleScudLauncher",
+   "Demo_GLAVehicleStinger",
+   "GLAInfantryStingerSoldier",
+   "GLAInfantryTunnelDefender",
+   "GLAStingerSite",
+   "GLAStingerSiteNoHole",
+   "GLATankScorpion",
+   "GLATunnelNetwork",
+   "GLAVehicleCombatBike",
+   "GLAVehicleCombatBikeRocket",
+   "GLAVehicleCombatBikeTerrorist",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncher",
+   "GLAVehicleScudLauncherHiDef",
+   "GLAVehicleStinger",
+   "Slth_GLAInfantryStingerSoldier",
+   "Slth_GLAInfantryTunnelDefender",
+   "Slth_GLAStingerSite",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankScorpion",
+   "Slth_GLATunnelNetwork",
+   "Slth_GLAVehicleCombatBike",
+   "Slth_GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleScudLauncher",
+   "Slth_GLAVehicleStinger"
+  ],
+  "eski": 2000.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [
+     [
+      "Damage",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2000,
+    "arti": [
+     [
+      "Damage",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Damage",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaLaserMissiles": {
+  "tur": "K",
+  "ad": "Lazer Güdümlü Füzeler",
+  "hedef": [
+   "AirF_AmericaJetHornet",
+   "AirF_AmericaJetRaptor",
+   "AirF_AmericaJetStealthFighter",
+   "AmericaJetAircraftCarrierRaptor",
+   "AmericaJetRaptor",
+   "AmericaJetStealthFighter",
+   "Lazr_AmericaJetRaptor",
+   "Lazr_AmericaJetStealthFighter",
+   "SupW_AmericaJetRaptor",
+   "SupW_AmericaJetStealthFighter",
+   "TurkiyeJetKizilelma",
+   "TurkiyeJetTB2"
+  ],
+  "odeyen": [
+   "AirF_AmericaJetHornet",
+   "AirF_AmericaJetRaptor",
+   "AirF_AmericaJetStealthFighter",
+   "AmericaJetRaptor",
+   "AmericaJetStealthFighter",
+   "Lazr_AmericaJetRaptor",
+   "Lazr_AmericaJetStealthFighter",
+   "SupW_AmericaJetRaptor",
+   "SupW_AmericaJetStealthFighter",
+   "TurkiyeJetKizilelma",
+   "TurkiyeJetTB2"
+  ],
+  "eski": 1500.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [
+     [
+      "Damage",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2000,
+    "arti": [
+     [
+      "Damage",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Damage",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAWorkerShoes": {
+  "tur": "K",
+  "ad": "İşçi Ayakkabısı",
+  "hedef": [
+   "Chem_GLAInfantryWorker",
+   "Demo_GLAInfantryWorker",
+   "GLAInfantryWorker",
+   "Slth_GLAInfantryWorker"
+  ],
+  "odeyen": [
+   "Chem_GLAInfantryWorker",
+   "Chem_GLASupplyStash",
+   "Demo_GLAInfantryWorker",
+   "Demo_GLASupplyStash",
+   "GLAInfantryWorker",
+   "GLASupplyStash",
+   "Slth_GLAInfantryWorker",
+   "Slth_GLASupplyStash"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [
+     [
+      "Speed",
+      5
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      3
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 2000,
+    "arti": [
+     [
+      "Speed",
+      10
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      6
+     ]
+    ],
+    "kisma": {}
+   },
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Speed",
+      15
+     ]
+    ],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLABuggyAmmo": {
+  "tur": "T",
+  "ad": "Cip Cephanesi",
+  "hedef": [
+   "Chem_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleRocketBuggy",
+   "GLAVehicleCombatBike",
+   "GLAVehicleCombatBikeRocket",
+   "GLAVehicleCombatBikeTerrorist",
+   "GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleCombatBike",
+   "Slth_GLAVehicleRocketBuggy"
+  ],
+  "odeyen": [
+   "Chem_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleRocketBuggy",
+   "GLAVehicleCombatBike",
+   "GLAVehicleCombatBikeRocket",
+   "GLAVehicleCombatBikeTerrorist",
+   "GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleCombatBike",
+   "Slth_GLAVehicleRocketBuggy"
+  ],
+  "eski": 1200.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [
+     [
+      "Clip",
+      30
+     ]
+    ],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaAdvancedTraining": {
+  "tur": "T",
+  "ad": "Gelişmiş Eğitim",
+  "hedef": [
+   "AirF_AmericaInfantryColonelBurton",
+   "AirF_AmericaInfantryMissileDefender",
+   "AirF_AmericaInfantryPathfinder",
+   "AirF_AmericaInfantryRanger",
+   "AirF_AmericaJetAurora",
+   "AirF_AmericaJetHornet",
+   "AirF_AmericaJetRaptor",
+   "AirF_AmericaJetStealthFighter",
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AirF_AmericaVehicleComanche",
+   "AirF_AmericaVehicleHercules",
+   "AirF_AmericaVehicleHumvee",
+   "AirF_AmericaVehicleMedic",
+   "AirF_AmericaVehicleTomahawk",
+   "AmericaInfantryBiohazardTech",
+   "AmericaInfantryColonelBurton",
+   "AmericaInfantryMissileDefender",
+   "AmericaInfantryPathfinder",
+   "AmericaInfantryRanger",
+   "AmericaInfantrySecretService",
+   "AmericaJetAircraftCarrierRaptor",
+   "AmericaJetAurora",
+   "AmericaJetRaptor",
+   "AmericaJetStealthFighter",
+   "AmericaTankAvenger",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "AmericaVehicleComanche",
+   "AmericaVehicleComancheCobra",
+   "AmericaVehicleHercules",
+   "AmericaVehicleHumvee",
+   "AmericaVehicleMedic",
+   "AmericaVehiclePOWTruck",
+   "AmericaVehicleTomahawk",
+   "Lazr_AmericaInfantryColonelBurton",
+   "Lazr_AmericaInfantryMissileDefender",
+   "Lazr_AmericaInfantryPathfinder",
+   "Lazr_AmericaInfantryRanger",
+   "Lazr_AmericaJetAurora",
+   "Lazr_AmericaJetRaptor",
+   "Lazr_AmericaJetStealthFighter",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleComanche",
+   "Lazr_AmericaVehicleHercules",
+   "Lazr_AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleMedic",
+   "Lazr_AmericaVehicleRailgun",
+   "Lazr_AmericaVehicleTomahawk",
+   "SupW_AmericaInfantryColonelBurton",
+   "SupW_AmericaInfantryMissileDefender",
+   "SupW_AmericaInfantryPathfinder",
+   "SupW_AmericaInfantryRanger",
+   "SupW_AmericaInfantrySpecialForces",
+   "SupW_AmericaJetAurora",
+   "SupW_AmericaJetRaptor",
+   "SupW_AmericaJetStealthFighter",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleComanche",
+   "SupW_AmericaVehicleHercules",
+   "SupW_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleMedic",
+   "SupW_AmericaVehicleStryker",
+   "SupW_AmericaVehicleTomahawk",
+   "TurkiyeInfantryRifleman"
+  ],
+  "odeyen": [
+   "AirF_AmericaInfantryColonelBurton",
+   "AirF_AmericaInfantryMissileDefender",
+   "AirF_AmericaInfantryPathfinder",
+   "AirF_AmericaInfantryRanger",
+   "AirF_AmericaJetAurora",
+   "AirF_AmericaJetHornet",
+   "AirF_AmericaJetRaptor",
+   "AirF_AmericaJetStealthFighter",
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AirF_AmericaVehicleComanche",
+   "AirF_AmericaVehicleHercules",
+   "AirF_AmericaVehicleHumvee",
+   "AirF_AmericaVehicleMedic",
+   "AirF_AmericaVehicleTomahawk",
+   "AmericaInfantryBiohazardTech",
+   "AmericaInfantryColonelBurton",
+   "AmericaInfantryMissileDefender",
+   "AmericaInfantryPathfinder",
+   "AmericaInfantryRanger",
+   "AmericaInfantrySecretService",
+   "AmericaJetAurora",
+   "AmericaJetRaptor",
+   "AmericaJetStealthFighter",
+   "AmericaTankAvenger",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "AmericaVehicleComanche",
+   "AmericaVehicleComancheCobra",
+   "AmericaVehicleHercules",
+   "AmericaVehicleHumvee",
+   "AmericaVehicleMedic",
+   "AmericaVehicleTomahawk",
+   "Lazr_AmericaInfantryColonelBurton",
+   "Lazr_AmericaInfantryMissileDefender",
+   "Lazr_AmericaInfantryPathfinder",
+   "Lazr_AmericaInfantryRanger",
+   "Lazr_AmericaJetAurora",
+   "Lazr_AmericaJetRaptor",
+   "Lazr_AmericaJetStealthFighter",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleComanche",
+   "Lazr_AmericaVehicleHercules",
+   "Lazr_AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleMedic",
+   "Lazr_AmericaVehicleRailgun",
+   "Lazr_AmericaVehicleTomahawk",
+   "SupW_AmericaInfantryColonelBurton",
+   "SupW_AmericaInfantryMissileDefender",
+   "SupW_AmericaInfantryPathfinder",
+   "SupW_AmericaInfantryRanger",
+   "SupW_AmericaInfantrySpecialForces",
+   "SupW_AmericaJetAurora",
+   "SupW_AmericaJetRaptor",
+   "SupW_AmericaJetStealthFighter",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleComanche",
+   "SupW_AmericaVehicleHercules",
+   "SupW_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleMedic",
+   "SupW_AmericaVehicleStryker",
+   "SupW_AmericaVehicleTomahawk",
+   "TurkiyeInfantryRifleman"
+  ],
+  "eski": 1500.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "BuildTime",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_InfantryCaptureBuilding": {
+  "tur": "T",
+  "ad": "Bina Ele Geçir",
+  "hedef": [
+   "AirF_AmericaInfantryRanger",
+   "AmericaInfantryRanger",
+   "Chem_GLAInfantryRebel",
+   "ChinaInfantryRedguard",
+   "Demo_GLAInfantryRebel",
+   "GLAInfantryRebel",
+   "Infa_ChinaInfantryMiniGunner",
+   "Infa_NWOzelKuvvet",
+   "Lazr_AmericaInfantryRanger",
+   "Nuke_ChinaInfantryRedguard",
+   "Slth_GLAInfantryRebel",
+   "SupW_AmericaInfantryRanger",
+   "SupW_AmericaInfantrySpecialForces",
+   "Tank_ChinaInfantryRedguard",
+   "TurkiyeInfantryRifleman"
+  ],
+  "odeyen": [
+   "AirF_AmericaInfantryRanger",
+   "AmericaInfantryRanger",
+   "Chem_GLAInfantryRebel",
+   "ChinaInfantryRedguard",
+   "Demo_GLAInfantryRebel",
+   "GLAInfantryRebel",
+   "Infa_ChinaInfantryMiniGunner",
+   "Infa_NWOzelKuvvet",
+   "Lazr_AmericaInfantryRanger",
+   "Nuke_ChinaInfantryRedguard",
+   "Slth_GLAInfantryRebel",
+   "SupW_AmericaInfantryRanger",
+   "SupW_AmericaInfantrySpecialForces",
+   "Tank_ChinaInfantryRedguard",
+   "TurkiyeInfantryRifleman"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 1500,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      3
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaBunkerBusters": {
+  "tur": "T",
+  "ad": "Sığınak Deliciler",
+  "hedef": [
+   "AirF_AmericaJetStealthFighter",
+   "AmericaJetStealthFighter",
+   "Lazr_AmericaJetStealthFighter",
+   "SupW_AmericaJetStealthFighter"
+  ],
+  "odeyen": [
+   "AirF_AmericaJetStealthFighter",
+   "AmericaJetStealthFighter",
+   "Lazr_AmericaJetStealthFighter",
+   "SupW_AmericaJetStealthFighter"
+  ],
+  "eski": 1500.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaChemicalSuits": {
+  "tur": "T",
+  "ad": "Kimyasal Koruyucular",
+  "hedef": [
+   "AirF_AmericaInfantryColonelBurton",
+   "AirF_AmericaInfantryMissileDefender",
+   "AirF_AmericaInfantryPathfinder",
+   "AirF_AmericaInfantryRanger",
+   "AmericaInfantryColonelBurton",
+   "AmericaInfantryMissileDefender",
+   "AmericaInfantryPathfinder",
+   "AmericaInfantryRanger",
+   "Lazr_AmericaInfantryColonelBurton",
+   "Lazr_AmericaInfantryMissileDefender",
+   "Lazr_AmericaInfantryPathfinder",
+   "Lazr_AmericaInfantryRanger",
+   "SupW_AmericaInfantryColonelBurton",
+   "SupW_AmericaInfantryMissileDefender",
+   "SupW_AmericaInfantryPathfinder",
+   "SupW_AmericaInfantryRanger",
+   "SupW_AmericaInfantrySpecialForces",
+   "TurkiyeInfantryRifleman"
+  ],
+  "odeyen": [
+   "AirF_AmericaInfantryColonelBurton",
+   "AirF_AmericaInfantryMissileDefender",
+   "AirF_AmericaInfantryPathfinder",
+   "AirF_AmericaInfantryRanger",
+   "AmericaInfantryColonelBurton",
+   "AmericaInfantryMissileDefender",
+   "AmericaInfantryPathfinder",
+   "AmericaInfantryRanger",
+   "Lazr_AmericaInfantryColonelBurton",
+   "Lazr_AmericaInfantryMissileDefender",
+   "Lazr_AmericaInfantryPathfinder",
+   "Lazr_AmericaInfantryRanger",
+   "SupW_AmericaInfantryColonelBurton",
+   "SupW_AmericaInfantryMissileDefender",
+   "SupW_AmericaInfantryPathfinder",
+   "SupW_AmericaInfantryRanger",
+   "SupW_AmericaInfantrySpecialForces",
+   "TurkiyeInfantryRifleman"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaCountermeasures": {
+  "tur": "T",
+  "ad": "Karşı Tedbirler",
+  "hedef": [
+   "AirF_AmericaJetA10Thunderbolt",
+   "AirF_AmericaJetAurora",
+   "AirF_AmericaJetB3",
+   "AirF_AmericaJetB52",
+   "AirF_AmericaJetCargoPlane",
+   "AirF_AmericaJetHornet",
+   "AirF_AmericaJetRaptor",
+   "AirF_AmericaJetSpectreGunship1",
+   "AirF_AmericaJetSpectreGunship2",
+   "AirF_AmericaJetSpectreGunship3",
+   "AirF_AmericaJetStealthFighter",
+   "AirF_AmericaVehicleComanche",
+   "AirF_NWB1",
+   "AirF_NWB52",
+   "AmericaJetA10Thunderbolt",
+   "AmericaJetAircraftCarrierRaptor",
+   "AmericaJetAurora",
+   "AmericaJetB3",
+   "AmericaJetB52",
+   "AmericaJetCargoPlane",
+   "AmericaJetCargoPlaneDropZone",
+   "AmericaJetRaptor",
+   "AmericaJetSpectreGunship",
+   "AmericaJetStealthFighter",
+   "AmericaVehicleComanche",
+   "AmericaVehicleComancheCobra",
+   "Lazr_AmericaJetA10Thunderbolt",
+   "Lazr_AmericaJetAurora",
+   "Lazr_AmericaJetB52",
+   "Lazr_AmericaJetCargoPlane",
+   "Lazr_AmericaJetRaptor",
+   "Lazr_AmericaJetSpectreGunship",
+   "Lazr_AmericaJetStealthFighter",
+   "Lazr_AmericaVehicleComanche",
+   "NWAkinciJet",
+   "SupW_AmericaJetA10Thunderbolt",
+   "SupW_AmericaJetAurora",
+   "SupW_AmericaJetB3",
+   "SupW_AmericaJetB52",
+   "SupW_AmericaJetCargoPlane",
+   "SupW_AmericaJetRaptor",
+   "SupW_AmericaJetSpectreGunship",
+   "SupW_AmericaJetStealthFighter",
+   "SupW_AmericaVehicleComanche"
+  ],
+  "odeyen": [
+   "AirF_AmericaJetAurora",
+   "AirF_AmericaJetHornet",
+   "AirF_AmericaJetRaptor",
+   "AirF_AmericaJetStealthFighter",
+   "AirF_AmericaVehicleComanche",
+   "AirF_NWB1",
+   "AirF_NWB52",
+   "AmericaJetAurora",
+   "AmericaJetRaptor",
+   "AmericaJetStealthFighter",
+   "AmericaVehicleComanche",
+   "AmericaVehicleComancheCobra",
+   "Lazr_AmericaJetAurora",
+   "Lazr_AmericaJetRaptor",
+   "Lazr_AmericaJetStealthFighter",
+   "Lazr_AmericaVehicleComanche",
+   "SupW_AmericaJetAurora",
+   "SupW_AmericaJetRaptor",
+   "SupW_AmericaJetStealthFighter",
+   "SupW_AmericaVehicleComanche"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaMOAB": {
+  "tur": "T",
+  "ad": "MOAB",
+  "hedef": [
+   "AirF_AmericaJetB3",
+   "AmericaJetB3",
+   "SupW_AmericaJetB3"
+  ],
+  "odeyen": [],
+  "eski": 4000.0,
+  "kademe": [
+   {
+    "bedel": 4000.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaRangerFlashBangGrenade": {
+  "tur": "T",
+  "ad": "Şok Bombaları",
+  "hedef": [
+   "AirF_AmericaInfantryRanger",
+   "AmericaInfantryRanger",
+   "Lazr_AmericaInfantryRanger",
+   "SupW_AmericaInfantryRanger"
+  ],
+  "odeyen": [
+   "AirF_AmericaInfantryRanger",
+   "AmericaInfantryRanger",
+   "Lazr_AmericaInfantryRanger",
+   "SupW_AmericaInfantryRanger"
+  ],
+  "eski": 800.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaSentryDroneGun": {
+  "tur": "T",
+  "ad": "Nöbetçi Dron Silahı",
+  "hedef": [
+   "AirF_AmericaVehicleSentryDrone",
+   "AmericaVehicleSentryDrone",
+   "Lazr_AmericaVehicleSentryDrone",
+   "SupW_AmericaVehicleSentinel",
+   "SupW_AmericaVehicleSentryDrone"
+  ],
+  "odeyen": [
+   "AirF_AmericaVehicleSentryDrone",
+   "AmericaVehicleSentryDrone",
+   "Lazr_AmericaVehicleSentryDrone",
+   "SupW_AmericaVehicleSentinel",
+   "SupW_AmericaVehicleSentryDrone"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaSupplyLines": {
+  "tur": "T",
+  "ad": "İkmal Hatları",
+  "hedef": [
+   "AFG_AmericaVehicleChinook",
+   "AirF_AmericaVehicleChinook",
+   "AmericaVehicleChinook",
+   "Lazr_AmericaVehicleChinook",
+   "SupW_AmericaVehicleChinook"
+  ],
+  "odeyen": [
+   "AFG_AmericaVehicleChinook",
+   "AirF_AmericaSupplyCenter",
+   "AirF_AmericaVehicleChinook",
+   "AmericaSupplyCenter",
+   "AmericaVehicleChinook",
+   "Lazr_AmericaSupplyCenter",
+   "Lazr_AmericaVehicleChinook",
+   "SupW_AmericaSupplyCenter",
+   "SupW_AmericaVehicleChinook"
+  ],
+  "eski": 800.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaTOWMissile": {
+  "tur": "T",
+  "ad": "TOW Füzesi",
+  "hedef": [
+   "AirF_AmericaVehicleHumvee",
+   "AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleHumvee"
+  ],
+  "odeyen": [
+   "AirF_AmericaVehicleHumvee",
+   "AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleHumvee"
+  ],
+  "eski": 800.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_NWCinEleGecir": {
+  "tur": "T",
+  "ad": "Bina Ele Geçir",
+  "hedef": [],
+  "odeyen": [],
+  "eski": 1250.0,
+  "kademe": [
+   {
+    "bedel": 1875.0,
+    "arti": [],
+    "eksi": [],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaBlackNapalm": {
+  "tur": "T",
+  "ad": "Siyah Napalm",
+  "hedef": [
+   "ChinaJetMIG",
+   "ChinaJetMIGNapalmStriker",
+   "ChinaTankDragon",
+   "ChinaVehicleHelix",
+   "ChinaVehicleInfernoCannon",
+   "Infa_ChinaJetMIG",
+   "Infa_ChinaTankDragon",
+   "Infa_ChinaVehicleHelix",
+   "Infa_ChinaVehicleInfernoCannon",
+   "NapalmBomb",
+   "Nuke_ChinaTankDragon",
+   "Nuke_ChinaVehicleHelix",
+   "Nuke_ChinaVehicleInfernoCannon",
+   "Tank_ChinaJetMIG",
+   "Tank_ChinaTankDragon",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "odeyen": [
+   "ChinaJetMIG",
+   "ChinaTankDragon",
+   "ChinaVehicleHelix",
+   "ChinaVehicleInfernoCannon",
+   "Infa_ChinaJetMIG",
+   "Infa_ChinaTankDragon",
+   "Infa_ChinaVehicleHelix",
+   "Infa_ChinaVehicleInfernoCannon",
+   "Nuke_ChinaTankDragon",
+   "Nuke_ChinaVehicleHelix",
+   "Nuke_ChinaVehicleInfernoCannon",
+   "Tank_ChinaJetMIG",
+   "Tank_ChinaTankDragon",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "eski": 2500.0,
+  "kademe": [
+   {
+    "bedel": 3750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {
+     "-17.4": [
+      "ChinaJetMIG",
+      "Infa_ChinaJetMIG",
+      "Tank_ChinaJetMIG"
+     ]
+    }
+   }
+  ]
+ },
+ "Upgrade_ChinaNeutronShells": {
+  "tur": "T",
+  "ad": "Nötron Mermileri",
+  "hedef": [
+   "ChinaVehicleNukeLauncher",
+   "Infa_ChinaVehicleNukeLauncher",
+   "Nuke_ChinaVehicleNukeLauncher"
+  ],
+  "odeyen": [
+   "ChinaVehicleNukeLauncher",
+   "Infa_ChinaVehicleNukeLauncher",
+   "Nuke_ChinaVehicleNukeLauncher"
+  ],
+  "eski": 3125.0,
+  "kademe": [
+   {
+    "bedel": 3750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "RateOfFire",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaSatelliteHackOne": {
+  "tur": "T",
+  "ad": "Uydu Hackleme I",
+  "hedef": [
+   "ChinaInternetCenter",
+   "Infa_ChinaInternetCenter",
+   "Nuke_ChinaInternetCenter",
+   "Tank_ChinaInternetCenter"
+  ],
+  "odeyen": [
+   "ChinaInternetCenter",
+   "Infa_ChinaInternetCenter",
+   "Nuke_ChinaInternetCenter",
+   "Tank_ChinaInternetCenter"
+  ],
+  "eski": 1250.0,
+  "kademe": [
+   {
+    "bedel": 3750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaSatelliteHackTwo": {
+  "tur": "T",
+  "ad": "Uydu Hackleme II",
+  "hedef": [
+   "ChinaInternetCenter",
+   "Infa_ChinaInternetCenter",
+   "Nuke_ChinaInternetCenter",
+   "Tank_ChinaInternetCenter"
+  ],
+  "odeyen": [
+   "ChinaInternetCenter",
+   "Infa_ChinaInternetCenter",
+   "Nuke_ChinaInternetCenter",
+   "Tank_ChinaInternetCenter"
+  ],
+  "eski": 3125.0,
+  "kademe": [
+   {
+    "bedel": 3750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaSubliminalMessaging": {
+  "tur": "T",
+  "ad": "Bilinçaltı Mesajlar",
+  "hedef": [
+   "ChinaPropagandaCenter",
+   "ChinaSpeakerTower",
+   "Infa_ChinaPropagandaCenter",
+   "Infa_ChinaSpeakerTower",
+   "Nuke_ChinaPropagandaCenter",
+   "Nuke_ChinaSpeakerTower",
+   "Tank_ChinaPropagandaCenter",
+   "Tank_ChinaSpeakerTower"
+  ],
+  "odeyen": [
+   "ChinaPropagandaCenter",
+   "ChinaSpeakerTower",
+   "Infa_ChinaPropagandaCenter",
+   "Infa_ChinaSpeakerTower",
+   "Nuke_ChinaPropagandaCenter",
+   "Nuke_ChinaSpeakerTower",
+   "Tank_ChinaPropagandaCenter",
+   "Tank_ChinaSpeakerTower"
+  ],
+  "eski": 625.0,
+  "kademe": [
+   {
+    "bedel": 3750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_Nationalism": {
+  "tur": "T",
+  "ad": "Milliyetçilik",
+  "hedef": [
+   "ChinaInfantryRedguard",
+   "ChinaInfantryTankHunter",
+   "ChinaTankBattleMaster",
+   "Infa_ChinaInfantryTankHunter",
+   "Nuke_ChinaInfantryRedguard",
+   "Nuke_ChinaInfantryTankHunter",
+   "Nuke_ChinaTankBattleMaster",
+   "Tank_ChinaInfantryRedguard",
+   "Tank_ChinaInfantryTankHunter",
+   "Tank_ChinaTankBattleMaster"
+  ],
+  "odeyen": [
+   "ChinaInfantryRedguard",
+   "ChinaInfantryTankHunter",
+   "ChinaTankBattleMaster",
+   "Infa_ChinaInfantryTankHunter",
+   "Nuke_ChinaInfantryRedguard",
+   "Nuke_ChinaInfantryTankHunter",
+   "Nuke_ChinaTankBattleMaster",
+   "Tank_ChinaInfantryRedguard",
+   "Tank_ChinaInfantryTankHunter",
+   "Tank_ChinaTankBattleMaster"
+  ],
+  "eski": 2500.0,
+  "kademe": [
+   {
+    "bedel": 3750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "BuildTime",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_Fanaticism": {
+  "tur": "T",
+  "ad": "Fanatizm",
+  "hedef": [
+   "Infa_ChinaInfantryMiniGunner",
+   "Infa_ChinaInfantryTankHunter"
+  ],
+  "odeyen": [
+   "Infa_ChinaInfantryMiniGunner",
+   "Infa_ChinaInfantryTankHunter"
+  ],
+  "eski": 2500.0,
+  "kademe": [
+   {
+    "bedel": 3750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "BuildTime",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAArmTheMob": {
+  "tur": "T",
+  "ad": "Kalabalığı Silahlandır",
+  "hedef": [
+   "Chem_GLAInfantryAngryMobMolotov02",
+   "Chem_GLAInfantryAngryMobPistol01",
+   "Chem_GLAInfantryAngryMobPistol03",
+   "Chem_GLAInfantryAngryMobPistol05",
+   "Chem_GLAInfantryAngryMobRock02",
+   "Chem_GLAInfantryAngryMobRock04",
+   "Demo_GLAInfantryAngryMobMolotov02",
+   "Demo_GLAInfantryAngryMobPistol01",
+   "Demo_GLAInfantryAngryMobPistol03",
+   "Demo_GLAInfantryAngryMobPistol05",
+   "Demo_GLAInfantryAngryMobRock02",
+   "Demo_GLAInfantryAngryMobRock04",
+   "GLAInfantryAngryMobMolotov02",
+   "GLAInfantryAngryMobPistol01",
+   "GLAInfantryAngryMobPistol03",
+   "GLAInfantryAngryMobPistol05",
+   "GLAInfantryAngryMobRock02",
+   "GLAInfantryAngryMobRock04",
+   "Slth_GLAInfantryAngryMobMolotov02",
+   "Slth_GLAInfantryAngryMobPistol01",
+   "Slth_GLAInfantryAngryMobPistol03",
+   "Slth_GLAInfantryAngryMobPistol05",
+   "Slth_GLAInfantryAngryMobRock02",
+   "Slth_GLAInfantryAngryMobRock04"
+  ],
+  "odeyen": [
+   "Chem_GLAInfantryAngryMobMolotov02",
+   "Chem_GLAInfantryAngryMobNexus",
+   "Chem_GLAInfantryAngryMobPistol01",
+   "Chem_GLAInfantryAngryMobPistol03",
+   "Chem_GLAInfantryAngryMobPistol05",
+   "Chem_GLAInfantryAngryMobRock02",
+   "Chem_GLAInfantryAngryMobRock04",
+   "Demo_GLAInfantryAngryMobMolotov02",
+   "Demo_GLAInfantryAngryMobNexus",
+   "Demo_GLAInfantryAngryMobPistol01",
+   "Demo_GLAInfantryAngryMobPistol03",
+   "Demo_GLAInfantryAngryMobPistol05",
+   "Demo_GLAInfantryAngryMobRock02",
+   "Demo_GLAInfantryAngryMobRock04",
+   "GLAInfantryAngryMobMolotov02",
+   "GLAInfantryAngryMobNexus",
+   "GLAInfantryAngryMobPistol01",
+   "GLAInfantryAngryMobPistol03",
+   "GLAInfantryAngryMobPistol05",
+   "GLAInfantryAngryMobRock02",
+   "GLAInfantryAngryMobRock04",
+   "Slth_GLAInfantryAngryMobMolotov02",
+   "Slth_GLAInfantryAngryMobNexus",
+   "Slth_GLAInfantryAngryMobPistol01",
+   "Slth_GLAInfantryAngryMobPistol03",
+   "Slth_GLAInfantryAngryMobPistol05",
+   "Slth_GLAInfantryAngryMobRock02",
+   "Slth_GLAInfantryAngryMobRock04"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {
+     "-72.6": [
+      "GLAInfantryAngryMobPistol01",
+      "GLAInfantryAngryMobPistol03",
+      "GLAInfantryAngryMobPistol05"
+     ],
+     "-33.3": [
+      "GLAInfantryAngryMobRock02",
+      "GLAInfantryAngryMobRock04"
+     ]
+    }
+   }
+  ]
+ },
+ "Upgrade_GLAJunkRepair": {
+  "tur": "T",
+  "ad": "Hurda Onarımı",
+  "hedef": [
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Chem_GLAVehicleBattleBus",
+   "Chem_GLAVehicleBombTruck",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleQuadCannon",
+   "Chem_GLAVehicleRadarVan",
+   "Chem_GLAVehicleRocketBuggy",
+   "Chem_GLAVehicleScudLauncher",
+   "Chem_GLAVehicleStinger",
+   "Chem_GLAVehicleTechnicalChassisOne",
+   "Chem_GLAVehicleTechnicalChassisThree",
+   "Chem_GLAVehicleTechnicalChassisTwo",
+   "Chem_GLAVehicleToxinTruck",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLAVehicleBattleBus",
+   "Demo_GLAVehicleBombTruck",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleQuadCannon",
+   "Demo_GLAVehicleRadarVan",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleScudLauncher",
+   "Demo_GLAVehicleStinger",
+   "Demo_GLAVehicleTechnicalChassisOne",
+   "Demo_GLAVehicleTechnicalChassisThree",
+   "Demo_GLAVehicleTechnicalChassisTwo",
+   "Demo_GLAVehicleToxinTruck",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "GLAVehicleBattleBus",
+   "GLAVehicleBattleBusHighDef",
+   "GLAVehicleBombTruck",
+   "GLAVehicleCombatBike",
+   "GLAVehicleCombatBikeRocket",
+   "GLAVehicleCombatBikeTerrorist",
+   "GLAVehicleQuadCannon",
+   "GLAVehicleRadarVan",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncher",
+   "GLAVehicleScudLauncherHiDef",
+   "GLAVehicleStinger",
+   "GLAVehicleTechnicalChassisOne",
+   "GLAVehicleTechnicalChassisThree",
+   "GLAVehicleTechnicalChassisTwo",
+   "GLAVehicleToxinTruck",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion",
+   "Slth_GLAVehicleBattleBus",
+   "Slth_GLAVehicleBombTruck",
+   "Slth_GLAVehicleCombatBike",
+   "Slth_GLAVehicleQuadCannon",
+   "Slth_GLAVehicleRadarVan",
+   "Slth_GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleScudLauncher",
+   "Slth_GLAVehicleStinger",
+   "Slth_GLAVehicleTechnicalChassisOne",
+   "Slth_GLAVehicleTechnicalChassisThree",
+   "Slth_GLAVehicleTechnicalChassisTwo",
+   "Slth_GLAVehicleToxinTruck"
+  ],
+  "odeyen": [
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Chem_GLAVehicleBattleBus",
+   "Chem_GLAVehicleBombTruck",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleQuadCannon",
+   "Chem_GLAVehicleRadarVan",
+   "Chem_GLAVehicleRocketBuggy",
+   "Chem_GLAVehicleScudLauncher",
+   "Chem_GLAVehicleStinger",
+   "Chem_GLAVehicleTechnical",
+   "Chem_GLAVehicleToxinTruck",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLAVehicleBattleBus",
+   "Demo_GLAVehicleBombTruck",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleQuadCannon",
+   "Demo_GLAVehicleRadarVan",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleScudLauncher",
+   "Demo_GLAVehicleStinger",
+   "Demo_GLAVehicleTechnical",
+   "Demo_GLAVehicleToxinTruck",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "GLAVehicleBattleBus",
+   "GLAVehicleBattleBusHighDef",
+   "GLAVehicleBombTruck",
+   "GLAVehicleCombatBike",
+   "GLAVehicleCombatBikeRocket",
+   "GLAVehicleCombatBikeTerrorist",
+   "GLAVehicleQuadCannon",
+   "GLAVehicleRadarVan",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncher",
+   "GLAVehicleScudLauncherHiDef",
+   "GLAVehicleStinger",
+   "GLAVehicleTechnical",
+   "GLAVehicleToxinTruck",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion",
+   "Slth_GLAVehicleBattleBus",
+   "Slth_GLAVehicleBombTruck",
+   "Slth_GLAVehicleCombatBike",
+   "Slth_GLAVehicleQuadCannon",
+   "Slth_GLAVehicleRadarVan",
+   "Slth_GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleScudLauncher",
+   "Slth_GLAVehicleStinger",
+   "Slth_GLAVehicleTechnical",
+   "Slth_GLAVehicleToxinTruck"
+  ],
+  "eski": 2000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLARadarVanScan": {
+  "tur": "T",
+  "ad": "Radar Taraması",
+  "hedef": [
+   "Chem_GLAVehicleRadarVan",
+   "Demo_GLAVehicleRadarVan",
+   "GLAVehicleRadarVan",
+   "Slth_GLAVehicleRadarVan"
+  ],
+  "odeyen": [
+   "Chem_GLAVehicleRadarVan",
+   "Demo_GLAVehicleRadarVan",
+   "GLAVehicleRadarVan",
+   "Slth_GLAVehicleRadarVan"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAScorpionRocket": {
+  "tur": "T",
+  "ad": "Scorpion Roketi",
+  "hedef": [
+   "Chem_GLATankScorpion",
+   "Demo_GLATankScorpion",
+   "GLATankScorpion",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankScorpion"
+  ],
+  "odeyen": [
+   "Chem_GLATankScorpion",
+   "Demo_GLATankScorpion",
+   "GLATankScorpion",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankScorpion"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {
+     "-26.1": [
+      "Chem_GLATankScorpion",
+      "Demo_GLATankScorpion",
+      "GLATankScorpion",
+      "Slth_GLATankBMP1",
+      "Slth_GLATankScorpion"
+     ]
+    }
+   }
+  ]
+ },
+ "Upgrade_GLAAnthraxBeta": {
+  "tur": "T",
+  "ad": "Şarbon Beta",
+  "hedef": [
+   "Chem_GLAInfantryTerrorist",
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleRocketBuggy",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleToxinTruck",
+   "GLAScudStorm",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "GLAVehicleBombTruck",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncher",
+   "GLAVehicleToxinTruck",
+   "Slth_GLAScudStorm",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion",
+   "Slth_GLAVehicleBombTruck",
+   "Slth_GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleScudLauncher",
+   "Slth_GLAVehicleToxinTruck"
+  ],
+  "odeyen": [
+   "Chem_GLAInfantryTerrorist",
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleRocketBuggy",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleToxinTruck",
+   "GLAScudStorm",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "GLAVehicleBombTruck",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncher",
+   "GLAVehicleToxinTruck",
+   "Slth_GLAScudStorm",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion",
+   "Slth_GLAVehicleBombTruck",
+   "Slth_GLAVehicleRocketBuggy",
+   "Slth_GLAVehicleScudLauncher",
+   "Slth_GLAVehicleToxinTruck"
+  ],
+  "eski": 2500.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Chem_Upgrade_GLAAnthraxGamma": {
+  "tur": "T",
+  "ad": "Şarbon Gama",
+  "hedef": [
+   "Chem_GLADemoTrap",
+   "Chem_GLAInfantryRebel",
+   "Chem_GLAInfantryStingerSoldier",
+   "Chem_GLAInfantryTerrorist",
+   "Chem_GLAInfantryTunnelDefender",
+   "Chem_GLAScudStorm",
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Chem_GLATunnelNetwork",
+   "Chem_GLAVehicleBombTruck",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleRocketBuggy",
+   "Chem_GLAVehicleScudLauncher",
+   "Chem_GLAVehicleStinger",
+   "Chem_GLAVehicleToxinTruck",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLAVehicleRocketBuggy",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncherHiDef",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion",
+   "Slth_GLAVehicleRocketBuggy"
+  ],
+  "odeyen": [
+   "Chem_GLADemoTrap",
+   "Chem_GLAInfantryRebel",
+   "Chem_GLAInfantryStingerSoldier",
+   "Chem_GLAInfantryTerrorist",
+   "Chem_GLAInfantryTunnelDefender",
+   "Chem_GLAScudStorm",
+   "Chem_GLAStingerSite",
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Chem_GLATunnelNetwork",
+   "Chem_GLAVehicleBombTruck",
+   "Chem_GLAVehicleCombatBike",
+   "Chem_GLAVehicleRocketBuggy",
+   "Chem_GLAVehicleScudLauncher",
+   "Chem_GLAVehicleStinger",
+   "Chem_GLAVehicleToxinTruck",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLAVehicleRocketBuggy",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "GLAVehicleRocketBuggy",
+   "GLAVehicleScudLauncherHiDef",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion",
+   "Slth_GLAVehicleRocketBuggy"
+  ],
+  "eski": 1500.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {
+     "-20.7": [
+      "Chem_GLAVehicleToxinTruck"
+     ],
+     "-32.7": [
+      "Chem_GLAInfantryStingerSoldier",
+      "Chem_GLAVehicleStinger"
+     ]
+    }
+   }
+  ]
+ },
+ "Upgrade_GLACamouflage": {
+  "tur": "T",
+  "ad": "Kamuflaj",
+  "hedef": [
+   "Chem_GLAInfantryRebel",
+   "Demo_GLAInfantryRebel",
+   "GLAInfantryRebel"
+  ],
+  "odeyen": [
+   "Chem_GLAInfantryRebel",
+   "Demo_GLAInfantryRebel",
+   "GLAInfantryRebel"
+  ],
+  "eski": 2000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAInfantryRebelBoobyTrapAttack": {
+  "tur": "T",
+  "ad": "Bubi Tuzağı",
+  "hedef": [
+   "Demo_GLAInfantryRebel",
+   "GLAInfantryRebel",
+   "Slth_GLAInfantryRebel"
+  ],
+  "odeyen": [
+   "Demo_GLAInfantryRebel",
+   "GLAInfantryRebel",
+   "Slth_GLAInfantryRebel"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "Cost",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLAToxinShells": {
+  "tur": "T",
+  "ad": "Zehirli Mermiler",
+  "hedef": [
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion"
+  ],
+  "odeyen": [
+   "Chem_GLATankMarauder",
+   "Chem_GLATankScorpion",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "GLATankMarauder",
+   "GLATankScorpion",
+   "Slth_GLATankBMP1",
+   "Slth_GLATankMarauder",
+   "Slth_GLATankScorpion"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "RateOfFire",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Demo_Upgrade_SuicideBomb": {
+  "tur": "T",
+  "ad": "İntihar Yıkımı",
+  "hedef": [
+   "Demo_GLAInfantryHijacker",
+   "Demo_GLAInfantryJarmenKell",
+   "Demo_GLAInfantryRebel",
+   "Demo_GLAInfantryStingerSoldier",
+   "Demo_GLAInfantryTunnelDefender",
+   "Demo_GLAInfantryWorker",
+   "Demo_GLAStingerSite",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLATunnelNetwork",
+   "Demo_GLAVehicleBattleBus",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleQuadCannon",
+   "Demo_GLAVehicleRadarVan",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleScudLauncher",
+   "Demo_GLAVehicleStinger",
+   "Demo_GLAVehicleTechnicalChassisOne",
+   "Demo_GLAVehicleTechnicalChassisThree",
+   "Demo_GLAVehicleTechnicalChassisTwo",
+   "Demo_GLAVehicleToxinTruck"
+  ],
+  "odeyen": [
+   "Demo_GLAInfantryHijacker",
+   "Demo_GLAInfantryJarmenKell",
+   "Demo_GLAInfantryRebel",
+   "Demo_GLAInfantryStingerSoldier",
+   "Demo_GLAInfantryTunnelDefender",
+   "Demo_GLAInfantryWorker",
+   "Demo_GLAStingerSite",
+   "Demo_GLASupplyStash",
+   "Demo_GLATankMarauder",
+   "Demo_GLATankScorpion",
+   "Demo_GLATunnelNetwork",
+   "Demo_GLAVehicleBattleBus",
+   "Demo_GLAVehicleCombatBike",
+   "Demo_GLAVehicleQuadCannon",
+   "Demo_GLAVehicleRadarVan",
+   "Demo_GLAVehicleRocketBuggy",
+   "Demo_GLAVehicleScudLauncher",
+   "Demo_GLAVehicleStinger",
+   "Demo_GLAVehicleTechnical",
+   "Demo_GLAVehicleToxinTruck"
+  ],
+  "eski": 2000.0,
+  "kademe": [
+   {
+    "bedel": 3000,
+    "arti": [],
+    "eksi": [
+     [
+      "BuildTime",
+      9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaScoutDrone": {
+  "tur": "N",
+  "ad": "Gözcü Dron",
+  "hedef": [
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AirF_AmericaVehicleHercules",
+   "AirF_AmericaVehicleHumvee",
+   "AirF_AmericaVehicleMedic",
+   "AirF_AmericaVehicleTomahawk",
+   "AmericaTankAvenger",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "AmericaVehicleHercules",
+   "AmericaVehicleHumvee",
+   "AmericaVehicleMedic",
+   "AmericaVehicleTomahawk",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleHercules",
+   "Lazr_AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleMedic",
+   "Lazr_AmericaVehicleRailgun",
+   "Lazr_AmericaVehicleTomahawk",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleHercules",
+   "SupW_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleMedic",
+   "SupW_AmericaVehicleStryker",
+   "SupW_AmericaVehicleTomahawk"
+  ],
+  "odeyen": [
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AirF_AmericaVehicleHercules",
+   "AirF_AmericaVehicleHumvee",
+   "AirF_AmericaVehicleMedic",
+   "AirF_AmericaVehicleTomahawk",
+   "AmericaTankAvenger",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "AmericaVehicleHercules",
+   "AmericaVehicleHumvee",
+   "AmericaVehicleMedic",
+   "AmericaVehicleTomahawk",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleHercules",
+   "Lazr_AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleMedic",
+   "Lazr_AmericaVehicleRailgun",
+   "Lazr_AmericaVehicleTomahawk",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleHercules",
+   "SupW_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleMedic",
+   "SupW_AmericaVehicleStryker",
+   "SupW_AmericaVehicleTomahawk"
+  ],
+  "eski": 100.0,
+  "kademe": [
+   {
+    "bedel": 100.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaHellfireDrone": {
+  "tur": "N",
+  "ad": "Hellfire Dron",
+  "hedef": [
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AirF_AmericaVehicleHercules",
+   "AirF_AmericaVehicleHumvee",
+   "AirF_AmericaVehicleMedic",
+   "AirF_AmericaVehicleTomahawk",
+   "AmericaTankAvenger",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "AmericaVehicleHercules",
+   "AmericaVehicleHumvee",
+   "AmericaVehicleMedic",
+   "AmericaVehicleTomahawk",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleHercules",
+   "Lazr_AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleMedic",
+   "Lazr_AmericaVehicleRailgun",
+   "Lazr_AmericaVehicleTomahawk",
+   "SupW_AmericaPatriotBattery",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleHercules",
+   "SupW_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleMedic",
+   "SupW_AmericaVehicleStryker",
+   "SupW_AmericaVehicleTomahawk"
+  ],
+  "odeyen": [
+   "AirF_AmericaTankAvenger",
+   "AirF_AmericaTankMicrowave",
+   "AirF_AmericaTankSheridan",
+   "AirF_AmericaVehicleHercules",
+   "AirF_AmericaVehicleHumvee",
+   "AirF_AmericaVehicleMedic",
+   "AirF_AmericaVehicleTomahawk",
+   "AmericaTankAvenger",
+   "AmericaTankCrusader",
+   "AmericaTankMicrowave",
+   "AmericaTankPaladin",
+   "AmericaVehicleHercules",
+   "AmericaVehicleHumvee",
+   "AmericaVehicleMedic",
+   "AmericaVehicleTomahawk",
+   "Lazr_AmericaTankAvenger",
+   "Lazr_AmericaTankCrusader",
+   "Lazr_AmericaTankMicrowave",
+   "Lazr_AmericaTankPaladin",
+   "Lazr_AmericaVehicleHercules",
+   "Lazr_AmericaVehicleHumvee",
+   "Lazr_AmericaVehicleMedic",
+   "Lazr_AmericaVehicleRailgun",
+   "Lazr_AmericaVehicleTomahawk",
+   "SupW_AmericaPatriotBattery",
+   "SupW_AmericaTankAvenger",
+   "SupW_AmericaTankCrusader",
+   "SupW_AmericaTankMicrowave",
+   "SupW_AmericaTankPaladin",
+   "SupW_AmericaVehicleHercules",
+   "SupW_AmericaVehicleHumvee",
+   "SupW_AmericaVehicleMedic",
+   "SupW_AmericaVehicleStryker",
+   "SupW_AmericaVehicleTomahawk"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaOverlordGattlingCannon": {
+  "tur": "N",
+  "ad": "Gatling Kulesi",
+  "hedef": [
+   "ChinaTankOverlord",
+   "Nuke_ChinaTankOverlord",
+   "Tank_ChinaTankEmperor"
+  ],
+  "odeyen": [
+   "ChinaTankOverlord",
+   "Nuke_ChinaTankOverlord",
+   "Tank_ChinaTankEmperor"
+  ],
+  "eski": 1500.0,
+  "kademe": [
+   {
+    "bedel": 1500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaOverlordBattleBunker": {
+  "tur": "N",
+  "ad": "Muharebe Sığınağı",
+  "hedef": [
+   "ChinaTankOverlord",
+   "Nuke_ChinaTankOverlord"
+  ],
+  "odeyen": [
+   "ChinaTankOverlord",
+   "Nuke_ChinaTankOverlord"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaOverlordPropagandaTower": {
+  "tur": "N",
+  "ad": "Propaganda Kulesi",
+  "hedef": [
+   "ChinaTankOverlord",
+   "Nuke_ChinaTankOverlord"
+  ],
+  "odeyen": [
+   "ChinaTankOverlord",
+   "Nuke_ChinaTankOverlord"
+  ],
+  "eski": 625.0,
+  "kademe": [
+   {
+    "bedel": 625.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaHelixGattlingCannon": {
+  "tur": "N",
+  "ad": "Gatling Kulesi",
+  "hedef": [
+   "ChinaVehicleHelix",
+   "Nuke_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "odeyen": [
+   "ChinaVehicleHelix",
+   "Nuke_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "eski": 1500.0,
+  "kademe": [
+   {
+    "bedel": 1500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaHelixBattleBunker": {
+  "tur": "N",
+  "ad": "Muharebe Sığınağı",
+  "hedef": [
+   "ChinaVehicleHelix",
+   "Nuke_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "odeyen": [
+   "ChinaVehicleHelix",
+   "Nuke_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_Infa_ChinaHelixBattleBunker": {
+  "tur": "N",
+  "ad": "Muharebe Sığınağı",
+  "hedef": [
+   "Infa_ChinaVehicleHelix"
+  ],
+  "odeyen": [
+   "Infa_ChinaVehicleHelix"
+  ],
+  "eski": 625.0,
+  "kademe": [
+   {
+    "bedel": 625.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaHelixPropagandaTower": {
+  "tur": "N",
+  "ad": "Propaganda Kulesi",
+  "hedef": [
+   "ChinaVehicleHelix",
+   "Nuke_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "odeyen": [
+   "ChinaVehicleHelix",
+   "Nuke_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "eski": 625.0,
+  "kademe": [
+   {
+    "bedel": 625.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_HelixNapalmBomb": {
+  "tur": "N",
+  "ad": "Napalm Bombası",
+  "hedef": [
+   "ChinaVehicleHelix",
+   "Infa_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "odeyen": [
+   "ChinaVehicleHelix",
+   "Infa_ChinaVehicleHelix",
+   "Tank_ChinaVehicleHelix"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 1000.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Nuke_Upgrade_HelixNukeBomb": {
+  "tur": "N",
+  "ad": "Nükleer Bomba",
+  "hedef": [
+   "Nuke_ChinaVehicleHelix"
+  ],
+  "odeyen": [
+   "Nuke_ChinaVehicleHelix"
+  ],
+  "eski": 1000.0,
+  "kademe": [
+   {
+    "bedel": 1000.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLABombTruckBioBomb": {
+  "tur": "N",
+  "ad": "Biyolojik Bomba",
+  "hedef": [
+   "Chem_GLAVehicleBombTruck",
+   "GLAVehicleBombTruck",
+   "Slth_GLAVehicleBombTruck"
+  ],
+  "odeyen": [
+   "Chem_GLAVehicleBombTruck",
+   "GLAVehicleBombTruck",
+   "Slth_GLAVehicleBombTruck"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLABombTruckHighExplosiveBomb": {
+  "tur": "N",
+  "ad": "Güçlü Patlayıcı",
+  "hedef": [
+   "Demo_GLAVehicleBombTruck",
+   "GLAVehicleBombTruck",
+   "Slth_GLAVehicleBombTruck"
+  ],
+  "odeyen": [
+   "Demo_GLAVehicleBombTruck",
+   "GLAVehicleBombTruck",
+   "Slth_GLAVehicleBombTruck"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Speed",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaMines": {
+  "tur": "N",
+  "ad": "Mayınlar",
+  "hedef": [
+   "ChinaAirfield",
+   "ChinaBarracks",
+   "ChinaBunker",
+   "ChinaCommandCenter",
+   "ChinaGattlingCannon",
+   "ChinaInternetCenter",
+   "ChinaNuclearMissileLauncher",
+   "ChinaPowerPlant",
+   "ChinaPropagandaCenter",
+   "ChinaSpeakerTower",
+   "ChinaSupplyCenter",
+   "ChinaWarFactory",
+   "Infa_ChinaAirfield",
+   "Infa_ChinaBarracks",
+   "Infa_ChinaBunker",
+   "Infa_ChinaCommandCenter",
+   "Infa_ChinaGattlingCannon",
+   "Infa_ChinaInternetCenter",
+   "Infa_ChinaNuclearMissileLauncher",
+   "Infa_ChinaPowerPlant",
+   "Infa_ChinaPropagandaCenter",
+   "Infa_ChinaSpeakerTower",
+   "Infa_ChinaSupplyCenter",
+   "Infa_ChinaWarFactory",
+   "Infa_NWGenisUs",
+   "NWGenisUs",
+   "NWNukeGelismisReaktor",
+   "Nuke_ChinaAirfield",
+   "Nuke_ChinaBarracks",
+   "Nuke_ChinaBunker",
+   "Nuke_ChinaCommandCenter",
+   "Nuke_ChinaGattlingCannon",
+   "Nuke_ChinaInternetCenter",
+   "Nuke_ChinaNuclearMissileLauncher",
+   "Nuke_ChinaPowerPlant",
+   "Nuke_ChinaPropagandaCenter",
+   "Nuke_ChinaSpeakerTower",
+   "Nuke_ChinaSupplyCenter",
+   "Nuke_ChinaWarFactory",
+   "Nuke_NWGenisUs",
+   "Tank_ChinaAirfield",
+   "Tank_ChinaBarracks",
+   "Tank_ChinaBunker",
+   "Tank_ChinaCommandCenter",
+   "Tank_ChinaGattlingCannon",
+   "Tank_ChinaInternetCenter",
+   "Tank_ChinaNuclearMissileLauncher",
+   "Tank_ChinaPowerPlant",
+   "Tank_ChinaPropagandaCenter",
+   "Tank_ChinaSpeakerTower",
+   "Tank_ChinaSupplyCenter",
+   "Tank_ChinaWarFactory",
+   "Tank_NWGenisUs"
+  ],
+  "odeyen": [
+   "ChinaAirfield",
+   "ChinaBarracks",
+   "ChinaBunker",
+   "ChinaCommandCenter",
+   "ChinaGattlingCannon",
+   "ChinaInternetCenter",
+   "ChinaNuclearMissileLauncher",
+   "ChinaPowerPlant",
+   "ChinaPropagandaCenter",
+   "ChinaSpeakerTower",
+   "ChinaSupplyCenter",
+   "ChinaWarFactory",
+   "Infa_ChinaAirfield",
+   "Infa_ChinaBarracks",
+   "Infa_ChinaBunker",
+   "Infa_ChinaCommandCenter",
+   "Infa_ChinaGattlingCannon",
+   "Infa_ChinaInternetCenter",
+   "Infa_ChinaNuclearMissileLauncher",
+   "Infa_ChinaPowerPlant",
+   "Infa_ChinaPropagandaCenter",
+   "Infa_ChinaSpeakerTower",
+   "Infa_ChinaSupplyCenter",
+   "Infa_ChinaWarFactory",
+   "Infa_NWGenisUs",
+   "NWGenisUs",
+   "NWNukeGelismisReaktor",
+   "Nuke_ChinaAirfield",
+   "Nuke_ChinaBarracks",
+   "Nuke_ChinaBunker",
+   "Nuke_ChinaCommandCenter",
+   "Nuke_ChinaGattlingCannon",
+   "Nuke_ChinaInternetCenter",
+   "Nuke_ChinaNuclearMissileLauncher",
+   "Nuke_ChinaPowerPlant",
+   "Nuke_ChinaPropagandaCenter",
+   "Nuke_ChinaSpeakerTower",
+   "Nuke_ChinaSupplyCenter",
+   "Nuke_ChinaWarFactory",
+   "Nuke_NWGenisUs",
+   "Tank_ChinaAirfield",
+   "Tank_ChinaBarracks",
+   "Tank_ChinaBunker",
+   "Tank_ChinaCommandCenter",
+   "Tank_ChinaGattlingCannon",
+   "Tank_ChinaInternetCenter",
+   "Tank_ChinaNuclearMissileLauncher",
+   "Tank_ChinaPowerPlant",
+   "Tank_ChinaPropagandaCenter",
+   "Tank_ChinaSpeakerTower",
+   "Tank_ChinaSupplyCenter",
+   "Tank_ChinaWarFactory",
+   "Tank_NWGenisUs"
+  ],
+  "eski": 750.0,
+  "kademe": [
+   {
+    "bedel": 750.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaEMPMines": {
+  "tur": "N",
+  "ad": "EMP Mayınları",
+  "hedef": [
+   "ChinaAirfield",
+   "ChinaBarracks",
+   "ChinaBunker",
+   "ChinaCommandCenter",
+   "ChinaGattlingCannon",
+   "ChinaInternetCenter",
+   "ChinaNuclearMissileLauncher",
+   "ChinaPowerPlant",
+   "ChinaPropagandaCenter",
+   "ChinaSpeakerTower",
+   "ChinaSupplyCenter",
+   "ChinaWarFactory",
+   "Infa_ChinaAirfield",
+   "Infa_ChinaBarracks",
+   "Infa_ChinaBunker",
+   "Infa_ChinaCommandCenter",
+   "Infa_ChinaGattlingCannon",
+   "Infa_ChinaInternetCenter",
+   "Infa_ChinaNuclearMissileLauncher",
+   "Infa_ChinaPowerPlant",
+   "Infa_ChinaPropagandaCenter",
+   "Infa_ChinaSpeakerTower",
+   "Infa_ChinaSupplyCenter",
+   "Infa_ChinaWarFactory",
+   "Infa_NWGenisUs",
+   "NWGenisUs",
+   "NWNukeGelismisReaktor",
+   "Nuke_ChinaAirfield",
+   "Nuke_ChinaBarracks",
+   "Nuke_ChinaBunker",
+   "Nuke_ChinaCommandCenter",
+   "Nuke_ChinaGattlingCannon",
+   "Nuke_ChinaInternetCenter",
+   "Nuke_ChinaNuclearMissileLauncher",
+   "Nuke_ChinaPowerPlant",
+   "Nuke_ChinaPropagandaCenter",
+   "Nuke_ChinaSpeakerTower",
+   "Nuke_ChinaSupplyCenter",
+   "Nuke_ChinaWarFactory",
+   "Nuke_NWGenisUs",
+   "Tank_ChinaAirfield",
+   "Tank_ChinaBarracks",
+   "Tank_ChinaBunker",
+   "Tank_ChinaCommandCenter",
+   "Tank_ChinaGattlingCannon",
+   "Tank_ChinaInternetCenter",
+   "Tank_ChinaNuclearMissileLauncher",
+   "Tank_ChinaPowerPlant",
+   "Tank_ChinaPropagandaCenter",
+   "Tank_ChinaSpeakerTower",
+   "Tank_ChinaSupplyCenter",
+   "Tank_ChinaWarFactory",
+   "Tank_NWGenisUs"
+  ],
+  "odeyen": [
+   "ChinaAirfield",
+   "ChinaBarracks",
+   "ChinaBunker",
+   "ChinaCommandCenter",
+   "ChinaGattlingCannon",
+   "ChinaInternetCenter",
+   "ChinaNuclearMissileLauncher",
+   "ChinaPowerPlant",
+   "ChinaPropagandaCenter",
+   "ChinaSpeakerTower",
+   "ChinaSupplyCenter",
+   "ChinaWarFactory",
+   "Infa_ChinaAirfield",
+   "Infa_ChinaBarracks",
+   "Infa_ChinaBunker",
+   "Infa_ChinaCommandCenter",
+   "Infa_ChinaGattlingCannon",
+   "Infa_ChinaInternetCenter",
+   "Infa_ChinaNuclearMissileLauncher",
+   "Infa_ChinaPowerPlant",
+   "Infa_ChinaPropagandaCenter",
+   "Infa_ChinaSpeakerTower",
+   "Infa_ChinaSupplyCenter",
+   "Infa_ChinaWarFactory",
+   "Infa_NWGenisUs",
+   "NWGenisUs",
+   "NWNukeGelismisReaktor",
+   "Nuke_ChinaAirfield",
+   "Nuke_ChinaBarracks",
+   "Nuke_ChinaBunker",
+   "Nuke_ChinaCommandCenter",
+   "Nuke_ChinaGattlingCannon",
+   "Nuke_ChinaInternetCenter",
+   "Nuke_ChinaNuclearMissileLauncher",
+   "Nuke_ChinaPowerPlant",
+   "Nuke_ChinaPropagandaCenter",
+   "Nuke_ChinaSpeakerTower",
+   "Nuke_ChinaSupplyCenter",
+   "Nuke_ChinaWarFactory",
+   "Nuke_NWGenisUs",
+   "Tank_ChinaAirfield",
+   "Tank_ChinaBarracks",
+   "Tank_ChinaBunker",
+   "Tank_ChinaCommandCenter",
+   "Tank_ChinaGattlingCannon",
+   "Tank_ChinaInternetCenter",
+   "Tank_ChinaNuclearMissileLauncher",
+   "Tank_ChinaPowerPlant",
+   "Tank_ChinaPropagandaCenter",
+   "Tank_ChinaSpeakerTower",
+   "Tank_ChinaSupplyCenter",
+   "Tank_ChinaWarFactory",
+   "Tank_NWGenisUs"
+  ],
+  "eski": 625.0,
+  "kademe": [
+   {
+    "bedel": 625.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_ChinaRadar": {
+  "tur": "N",
+  "ad": "Radar",
+  "hedef": [
+   "ChinaCommandCenter",
+   "Infa_ChinaCommandCenter",
+   "Nuke_ChinaCommandCenter",
+   "Tank_ChinaCommandCenter"
+  ],
+  "odeyen": [
+   "ChinaCommandCenter",
+   "Infa_ChinaCommandCenter",
+   "Nuke_ChinaCommandCenter",
+   "Tank_ChinaCommandCenter"
+  ],
+  "eski": 625.0,
+  "kademe": [
+   {
+    "bedel": 625.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_GLACamoNetting": {
+  "tur": "N",
+  "ad": "Kamuflaj Ağı",
+  "hedef": [
+   "GLAInfantryStingerSoldier",
+   "GLAStingerSite",
+   "GLATunnelNetwork",
+   "Slth_FakeGLAArmsDealer",
+   "Slth_FakeGLABarracks",
+   "Slth_FakeGLABlackMarket",
+   "Slth_FakeGLACommandCenter",
+   "Slth_FakeGLASupplyStash",
+   "Slth_GLAArmsDealer",
+   "Slth_GLABarracks",
+   "Slth_GLABlackMarket",
+   "Slth_GLACommandCenter",
+   "Slth_GLAPalace",
+   "Slth_GLAScudStorm",
+   "Slth_GLASupplyStash"
+  ],
+  "odeyen": [
+   "GLAInfantryStingerSoldier",
+   "GLAStingerSite",
+   "GLAStingerSiteNoHole",
+   "GLATunnelNetwork",
+   "Slth_FakeGLAArmsDealer",
+   "Slth_FakeGLABarracks",
+   "Slth_FakeGLABlackMarket",
+   "Slth_FakeGLACommandCenter",
+   "Slth_FakeGLASupplyStash",
+   "Slth_GLAArmsDealer",
+   "Slth_GLABarracks",
+   "Slth_GLABlackMarket",
+   "Slth_GLACommandCenter",
+   "Slth_GLAPalace",
+   "Slth_GLAScudStorm",
+   "Slth_GLASupplyStash"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ },
+ "Upgrade_AmericaAdvancedControlRods": {
+  "tur": "N",
+  "ad": "Gelişmiş Kontrol Çubukları",
+  "hedef": [
+   "TurkiyePowerPlant"
+  ],
+  "odeyen": [
+   "TurkiyePowerPlant"
+  ],
+  "eski": 500.0,
+  "kademe": [
+   {
+    "bedel": 500.0,
+    "arti": [],
+    "eksi": [
+     [
+      "Health",
+      -9
+     ]
+    ],
+    "kisma": {}
+   }
+  ]
+ }
+}

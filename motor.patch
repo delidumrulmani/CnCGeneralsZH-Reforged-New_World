@@ -1,0 +1,3349 @@
+diff --git a/GeneralsMD/Code/BuildFingerprint.manifest b/GeneralsMD/Code/BuildFingerprint.manifest
+index 369df11f7cbf628ab10566ac92c09261ad1a5883..b09ea25031da09e34debb0a60e50d34f712826e6 100644
+--- a/GeneralsMD/Code/BuildFingerprint.manifest
++++ b/GeneralsMD/Code/BuildFingerprint.manifest
+@@ -1372,6 +1372,7 @@ Data/Window/Menus/RCNonBuddiesMenu.wnd
+ Data/Window/Menus/SaveLoad.wnd
+ Data/Window/Menus/SkirmishGameOptionsMenu.wnd
+ Data/Window/Menus/SoloMissions.wnd
++Data/Window/Menus/SoloNewWorld.wnd
+ Data/Window/Menus/Victorious.wnd
+ Data/Window/Menus/WOLBuddyOverlay.wnd
+ Data/Window/Menus/WOLCustomLobby.wnd
+@@ -4438,6 +4439,7 @@ Tests/test_minimap_input.inc
+ Tests/test_model_preview.cpp
+ Tests/test_modern_water_config.cpp
+ Tests/test_msvc_float_casts.cpp
++Tests/test_new_world.inc
+ Tests/test_observer_camera.inc
+ Tests/test_observerhud.cpp
+ Tests/test_online.cpp
+diff --git a/GeneralsMD/Code/Data/Patch.str b/GeneralsMD/Code/Data/Patch.str
+index 8cdb0e16badeaee42db4d25f0bad31e8eac4e328..d8e8f8a3bd5eef040166b63f3ffc52cf9c4468f1 100644
+--- a/GeneralsMD/Code/Data/Patch.str
++++ b/GeneralsMD/Code/Data/Patch.str
+@@ -1250,6 +1250,26 @@ GUI:IncomeReadoutSecond
+ "+%d/s"
+ END
+ 
++GUI:ResearchReadout
++"%d RP"
++END
++
++GUI:AddResearch
++"+%d RP"
++END
++
++GUI:NotEnoughResearchToUpgrade
++"Not enough research points for this upgrade"
++END
++
++TOOLTIP:NotEnoughResearch
++"Not enough research points"
++END
++
++TOOLTIP:ResearchCost
++"%d RP"
++END
++
+ GUI:IncomeReadoutMinute
+ "+%d/min"
+ END
+@@ -7121,6 +7141,10 @@ GUI:ApocalypseVersion
+ "v1.0"
+ END
+ 
++GUI:NewWorld
++"NEW WORLD"
++END
++
+ GUI:Mods
+ "MODS"
+ END
+diff --git a/GeneralsMD/Code/Data/Turkish/Generals.str b/GeneralsMD/Code/Data/Turkish/Generals.str
+index 2611ad1f3c7c2d14e2f70d1899c792dcd6f14577..fd59e9a5452ff08b6ebf43273fce8cc1b8820105 100644
+--- a/GeneralsMD/Code/Data/Turkish/Generals.str
++++ b/GeneralsMD/Code/Data/Turkish/Generals.str
+@@ -16015,6 +16015,26 @@ GUI:IncomeReadoutSecond
+ "+%d/sn"
+ END
+ 
++GUI:ResearchReadout
++"%d BP"
++END
++
++GUI:AddResearch
++"+%d BP"
++END
++
++GUI:NotEnoughResearchToUpgrade
++"Bu geliştirme için yeterli bilim puanınız yok"
++END
++
++TOOLTIP:NotEnoughResearch
++"Yetersiz bilim puanı"
++END
++
++TOOLTIP:ResearchCost
++"%d BP"
++END
++
+ GUI:IncomeReadoutMinute
+ "+%d/dk"
+ END
+@@ -21320,6 +21340,10 @@ GUI:Apocalypse
+ "KIYAMET"
+ END
+ 
++GUI:NewWorld
++"NEW WORLD"
++END
++
+ GUI:Mods
+ "MODLAR"
+ END
+diff --git a/GeneralsMD/Code/Data/Window/Menus/SoloNewWorld.wnd b/GeneralsMD/Code/Data/Window/Menus/SoloNewWorld.wnd
+new file mode 100644
+index 0000000000000000000000000000000000000000..cf4a88c98a62b40e7b608946ffe4473860771b4b
+--- /dev/null
++++ b/GeneralsMD/Code/Data/Window/Menus/SoloNewWorld.wnd
+@@ -0,0 +1,17 @@
++FILE_VERSION = 2;
++STARTLAYOUTBLOCK
++  LAYOUTINIT = SoloNewWorldInit;
++  LAYOUTUPDATE = SoloMissionsUpdate;
++  LAYOUTSHUTDOWN = SoloMissionsShutdown;
++ENDLAYOUTBLOCK
++WINDOW
++  WINDOWTYPE = USER;
++  SCREENRECT = UPPERLEFT: 0 0, BOTTOMRIGHT: 1920 1080, CREATIONRESOLUTION: 1920 1080;
++  NAME = "SoloNewWorld.wnd:SoloNewWorldParent";
++  STATUS = ENABLED+NOFOCUS;
++  STYLE = USER;
++  SYSTEMCALLBACK = "SoloPageSystem";
++  INPUTCALLBACK = "SoloPageInput";
++  TOOLTIPCALLBACK = "[None]";
++  DRAWCALLBACK = "W3DNoDraw";
++END
+diff --git a/GeneralsMD/Code/GameEngine/Include/Common/CommandStore.h b/GeneralsMD/Code/GameEngine/Include/Common/CommandStore.h
+index 620ff93a6a85dc8c03758cb24e06ff5d1de2abe7..ec9e7a5e840de80f49120078d763e602026fb919 100644
+--- a/GeneralsMD/Code/GameEngine/Include/Common/CommandStore.h
++++ b/GeneralsMD/Code/GameEngine/Include/Common/CommandStore.h
+@@ -60,6 +60,9 @@ public:
+ 	CommandButton *findNonConstCommandButton( const AsciiString& name );
+ 	CommandSet *findNonConstCommandSet( const AsciiString& name );
+ 
++	void resolveNextLevels( void );		///< NW: NextLevelButton names to buttons, once a match and after its map.ini
++	const CommandButton *findNextLevelOf( const UpgradeTemplate *upgrade );		///< NW: the button after the one that sells `upgrade`, or NULL
++
+ 	const CommandButton *getCommandButtons( void ) { return m_commandButtons; }
+ 	CommandButton *friend_getCommandButtons( void ) { return m_commandButtons; }	///< for ControlBar::postProcessCommands' image cache
+ 	CommandSet *friend_getCommandSets( void ) { return m_commandSets; }				///< for ControlBar::initWindows' count of slots
+diff --git a/GeneralsMD/Code/GameEngine/Include/Common/MessageStream.h b/GeneralsMD/Code/GameEngine/Include/Common/MessageStream.h
+index 125832852e7f68555474c784f4ecd922556c12d9..be81fd859ae68374419d72ae178d21a766d7b759 100644
+--- a/GeneralsMD/Code/GameEngine/Include/Common/MessageStream.h
++++ b/GeneralsMD/Code/GameEngine/Include/Common/MessageStream.h
+@@ -706,6 +706,8 @@ public:
+ 		MSG_RETIRED_AIRLIFT_ORDER,									///< an airlift power's load (fork, removed): nothing handles it, the slot is kept so the messages after it keep their numbers in replays
+ 		MSG_DIRECTSTRIKE_ORDER,													///< (Int DirectStrikeOrderKind, then its integers: template ID, slot x, slot y to place a unit on the sender's plot) a Direct Strike purchase, the buy panel's and the bot's (fork)
+ 
++		MSG_CALL_NEXT_WAVE,														///< Space in a NewWorld mission: the wave the on-screen timer counts to comes now (ScriptEngine::callNextWave)
++
+ 		MSG_BEGIN_DEBUG_NETWORK_MESSAGES = 1900,		///< network messages that exist only in debug/internal builds. all grouped separately.
+ 
+ #if defined(_DEBUG) || defined(_INTERNAL) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
+diff --git a/GeneralsMD/Code/GameEngine/Include/Common/ObjectStatusTypes.h b/GeneralsMD/Code/GameEngine/Include/Common/ObjectStatusTypes.h
+index 1d76639a1db52ebfe622b1cb188c39671103675c..16b2287b54fc94d68d142a1e9ceff00c10fc1502 100644
+--- a/GeneralsMD/Code/GameEngine/Include/Common/ObjectStatusTypes.h
++++ b/GeneralsMD/Code/GameEngine/Include/Common/ObjectStatusTypes.h
+@@ -91,6 +91,7 @@ enum ObjectStatusTypes
+ 	OBJECT_STATUS_DISGUISED,						///< Object is disguised (a type of stealth)
+ 	OBJECT_STATUS_DEPLOYED,							///< Object is deployed.
+ 	OBJECT_STATUS_UNATTACKABLE,					///< no weapon may pick it, forced or not, though it stays selectable (a Direct Strike build plot's unit, DirectStrikeDirector) (fork)
++	OBJECT_STATUS_RADAR_STEALTH,				///< an enemy's radar draws no blip for it; the view, weapons and allies see it as ever (NW)
+ 	// add more status types here and don't forget to add to the string table ObjectStatusMaskType::s_bitNameList[]
+ 
+ 	OBJECT_STATUS_COUNT
+diff --git a/GeneralsMD/Code/GameEngine/Include/Common/Player.h b/GeneralsMD/Code/GameEngine/Include/Common/Player.h
+index fbe1c9cb7ad553c5db5fef805916c34ff2a105f1..365a296c88c4daa30f0ae36e4c38d1a5624a970f 100644
+--- a/GeneralsMD/Code/GameEngine/Include/Common/Player.h
++++ b/GeneralsMD/Code/GameEngine/Include/Common/Player.h
+@@ -1017,6 +1017,9 @@ private:
+ public:
+ 	Int getSkillPoints() const						{ return m_skillPoints; }
+ 	Int getSciencePurchasePoints() const	{ return m_sciencePurchasePoints; }
++	Int getResearchPoints() const					{ return m_researchPoints; }		///< NW: what upgrades with a ResearchCost are paid in
++	void addResearchPoints( Int delta );		///< NW: whole points, held between 0 and MAX_RESEARCH_POINTS
++	enum { MAX_RESEARCH_POINTS = 100000000 };
+ 	Int getRankLevel() const							{ return m_rankLevel; }
+ 	const ScienceVec &getSciences() const	{ return m_sciences; }
+ 	Int getSkillPointsLevelUp() const			{ return m_levelUp;	}
+@@ -1140,6 +1143,7 @@ private:
+ 	Int										m_rankLevel;			///< (SAVE) our RankLevel, 1...n
+ 	Int										m_skillPoints;		///< (SAVE) our cumulative SkillPoint total
+ 	Int										m_sciencePurchasePoints;		///< (SAVE) our unspent SciencePurchasePoint total
++	Int										m_researchPoints;						///< (SAVE) NW: research points in hand, apart from the money
+ 	Int										m_levelUp, m_levelDown;			///< (NO-SAVE) skill points to go up/down a level (runtime only)
+ 	UnicodeString					m_generalName;		///< (SAVE) This is the name of the general the player is allowed to change.
+ 	
+diff --git a/GeneralsMD/Code/GameEngine/Include/Common/Upgrade.h b/GeneralsMD/Code/GameEngine/Include/Common/Upgrade.h
+index 319a61f528099ed3fc13274d3dedc5d50923ad16..1bcd1a08e000173133ceeaf165dc1796ed40c38d 100644
+--- a/GeneralsMD/Code/GameEngine/Include/Common/Upgrade.h
++++ b/GeneralsMD/Code/GameEngine/Include/Common/Upgrade.h
+@@ -41,7 +41,9 @@
+ 
+ // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
+ class Player;
++class Object;
+ class UpgradeTemplate;
++class ThingTemplate;
+ enum NameKeyType : Int;
+ class Image;
+ enum AcademyClassificationType : Int;
+@@ -109,6 +111,76 @@ inline void FLIP_UPGRADE_MASK( UpgradeMaskType& m )
+ }
+ 
+ 
++//-------------------------------------------------------------------------------------------------
++/** NW: what the upgrades an owner and an object have make of a unit, the sum of their UnitModifier lines.
++	* Hundredths of a percent and whole numbers, so every machine adds them up alike in any order.  Nothing
++	* here is saved: it is always worked out again from the upgrade masks. */
++//-------------------------------------------------------------------------------------------------
++enum UnitModifierField : Int
++{
++	UNITMOD_COST = 0,
++	UNITMOD_BUILD_TIME,
++	UNITMOD_SPEED,
++	UNITMOD_HEALTH,
++	UNITMOD_DAMAGE,
++	UNITMOD_RATE_OF_FIRE,
++	UNITMOD_RANGE,
++	UNITMOD_CLIP,
++	UNITMOD_FLARES,
++
++	UNITMOD_COUNT
++};
++
++enum { UNITMOD_WHOLE = 10000 };		///< 100% in the unit the fields are kept in
++
++struct UnitModifier
++{
++	Int m_change[ UNITMOD_COUNT ];
++
++	UnitModifier() { clear(); }
++	void clear() { for( Int i = 0; i < UNITMOD_COUNT; ++i ) m_change[ i ] = 0; }
++	Bool any() const
++	{
++		for( Int i = 0; i < UNITMOD_COUNT; ++i )
++			if( m_change[ i ] != 0 )
++				return TRUE;
++		return FALSE;
++	}
++	Bool isSameAs( const UnitModifier &that ) const
++	{
++		for( Int i = 0; i < UNITMOD_COUNT; ++i )
++			if( m_change[ i ] != that.m_change[ i ] )
++				return FALSE;
++		return TRUE;
++	}
++	Int whole( UnitModifierField field ) const { return UNITMOD_WHOLE + m_change[ field ]; }		///< 10900 for +9%
++	Real factor( UnitModifierField field ) const { return (Real)whole( field ) / (Real)UNITMOD_WHOLE; }
++};
++
++/// NW: a count, a cost or a time with a change on it, rounded up; 0 stays 0
++inline Int UnitModifier_applyUp( Int value, Int change )
++{
++	if( value <= 0 || change == 0 )
++		return value;
++	return (Int)( ( (Int64)value * ( UNITMOD_WHOLE + change ) + ( UNITMOD_WHOLE - 1 ) ) / UNITMOD_WHOLE );
++}
++
++/// NW: a unit's price with a change on it, up to the next 5; a price nothing changes is left as it was
++inline Int UnitModifier_applyToCost( Int cost, Int change )
++{
++	if( cost <= 0 || change == 0 )
++		return cost;
++	return ( UnitModifier_applyUp( cost, change ) + 4 ) / 5 * 5;
++}
++
++/// NW: one UnitModifier line of an Upgrade block
++struct UnitModifierLine
++{
++	std::vector< AsciiString > m_targets;					///< as written, a trailing * is a prefix; empty: the object the upgrade is on
++	std::vector< UnsignedShort > m_targetIDs;			///< the templates they name, sorted (UpgradeCenter::resolveLinks)
++	UnitModifier m_modifier;
++};
++
+ //-------------------------------------------------------------------------------------------------
+ /** A single upgrade *INSTANCE* */
+ //-------------------------------------------------------------------------------------------------
+@@ -175,7 +247,19 @@ public:
+ 	// virtual destructor defined by memory pool object
+ 
+ 	Int calcTimeToBuild( Player *player ) const;			///< time in logic frames it will take this player to "build" this UpgradeTemplate
+-	Int calcCostToBuild( Player *player ) const;			///< calc the cost to build this upgrade
++	Int calcCostToBuild( Player *player ) const;			///< calc the cost to build this upgrade, in money: 0 for one paid in research points
++	Int getResearchCost( void ) const { return m_researchCost; }		///< NW: its price in research points, 0 when it is bought with money
++
++	// NW: unit modifiers, tiers and salvage
++	static void parseUnitModifier( INI *ini, void *instance, void *store, const void *userData );
++	Bool hasUnitModifiers( void ) const { return !m_unitModifiers.empty(); }
++	Bool modifiesUnit( const ThingTemplate *thing ) const;				///< one of its UnitModifier lines names this template
++	void addUnitModifiers( const ThingTemplate *thing, UnitModifier *total ) const;
++	Int getModifierGroupID( void ) const { return m_modifierGroupID; }		///< -1 for none
++	Int getModifierLevel( void ) const { return m_modifierLevel; }
++	Int getSalvageLevel( void ) const { return m_salvageLevel; }
++	const UpgradeTemplate *getRequiredUpgrade( void ) const { return m_requiredUpgrade; }
++	Int getMaskBit( void ) const { return (Int)m_nameKey - 1; }		///< see setUpgradeNameKey
+ 
+ 	// field access
+ 	void setUpgradeName( const AsciiString& name ) { m_name = name; }
+@@ -210,6 +294,10 @@ public:
+ 	const UpgradeTemplate *friend_getPrev( void ) const { return m_prev; }
+ 	void friend_setUpgradeMask( UpgradeMaskType mask ) { m_upgradeMask = mask; }
+ 	void friend_makeVeterancyUpgrade(VeterancyLevel v);
++	void friend_beginBlock( void ) { m_unitModifiersFromEarlierBlock = TRUE; }
++	void friend_resolveLinks( void );
++	void friend_setModifierGroupID( Int id ) { m_modifierGroupID = id; }
++	const AsciiString& friend_getModifierGroup( void ) const { return m_modifierGroup; }
+ 
+ protected:
+ 
+@@ -219,6 +307,7 @@ protected:
+ 	AsciiString m_displayNameLabel;			///< String manager label for UI display name
+ 	Real m_buildTime;										///< database # for how long it takes to "build" this
+ 	Int m_cost;													///< cost for production 
++	Int m_researchCost;									///< NW: ResearchCost, paid in research points in place of m_cost
+ 	UpgradeMaskType m_upgradeMask;			///< Unique bitmask for this upgrade template
+ 	AudioEventRTS	m_researchSound;			///< Sound played when upgrade researched.
+ 	AudioEventRTS	m_unitSpecificSound;	///< Secondary sound played when upgrade researched.
+@@ -230,6 +319,16 @@ protected:
+ 	AsciiString m_buttonImageName;			///< "Queue" images to show in the build queue
+ 	const Image *m_buttonImage;
+ 
++	// NW
++	std::vector< UnitModifierLine > m_unitModifiers;
++	Bool m_unitModifiersFromEarlierBlock;		///< the lines above are not this block's: its first one replaces them
++	AsciiString m_modifierGroup;						///< of a group's owned upgrades only the highest level counts
++	Int m_modifierGroupID;									///< the group's number in this match, -1 for none
++	Int m_modifierLevel;
++	AsciiString m_requiredUpgradeName;			///< RequiresUpgrade, the tier before
++	const UpgradeTemplate *m_requiredUpgrade;
++	Int m_salvageLevel;											///< how far salvage may take this player's vehicles, 0: not a salvage upgrade
++
+ 	/// INI field table
+ 	static const FieldParse m_upgradeFieldParseTable[];		///< the parse table
+ 
+@@ -258,9 +357,21 @@ public:
+ 	UpgradeTemplate *newUpgrade( const AsciiString& name );				///< allocate, link, and return new upgrade
+ 
+ 	/// does this player have all the necessary things to make this upgrade
++	Bool usesResearchPoints( void ) const;		///< NW: some upgrade is priced in research points
+ 	Bool canAffordUpgrade( Player *player, const UpgradeTemplate *upgradeTemplate, Bool displayReason = FALSE ) const;
+ 	std::vector<AsciiString> getUpgradeNames( void ) const;	// For WorldBuilder only!!!
+ 
++	// NW: read by the computer players' workers side by side, so nothing here caches on a read
++	void resolveLinks( void );							///< names to templates, once a match and after its map.ini
++	Bool hasUnitModifiers( void ) const { return !m_modifierUpgrades.empty(); }
++	/// what the upgrades in the masks make of a unit of this template; `objectMask` may be NULL.  FALSE: nothing
++	Bool findUnitModifier( const ThingTemplate *thing, const UpgradeMaskType &playerMask, const UpgradeMaskType *objectMask,
++												 UnitModifier *total ) const;
++	/// RequiresUpgrade is met; `object` is who a required object upgrade has to be on, NULL to leave that unasked
++	Bool isUnlocked( const Player *player, const Object *object, const UpgradeTemplate *upgradeTemplate ) const;
++	/// the furthest salvage may take this player's vehicles: 3 (no limit) while no upgrade has a SalvageLevel
++	Int getSalvageLimit( const Player *player ) const;
++
+ 	static void parseUpgradeDefinition( INI *ini );
+ 
+ 
+@@ -279,6 +390,9 @@ protected:
+ 	std::vector< UpgradeTemplate * > m_addedByMap;
+ 	Int m_maskBitBeforeMapOverrides;
+ 
++	std::vector< const UpgradeTemplate * > m_modifierUpgrades;		///< NW: those with a UnitModifier line, for this match
++	std::vector< const UpgradeTemplate * > m_salvageUpgrades;			///< NW: those with a SalvageLevel, for this match
++
+ };
+ 
+ // EXTERNALS //////////////////////////////////////////////////////////////////////////////////////
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameClient/CampaignManager.h b/GeneralsMD/Code/GameEngine/Include/GameClient/CampaignManager.h
+index 0d5d1f38716443cf18512dbd217b6ce613380508..b379de3447c0d9b4d66727f43675937139768a4d 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameClient/CampaignManager.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameClient/CampaignManager.h
+@@ -101,6 +101,8 @@ public:
+ 	AsciiString getFinalVictoryMovie( void );
+ 	Bool isChallengeCampaign( void ) { return m_isChallengeCampaign; }
+ 	AsciiString getSide( void ) const;		///< the name with a mod's M<n>~ and the original Generals campaigns' GEN_ taken off: GEN_USA plays as usa
++	AsciiString getPictureSide( void ) const;		///< NW: the side whose pictures and colours it has: PlayerFaction for a New World region (NW_), else getSide
++	Bool isNewWorld( void ) const;				///< NW: a New World region's, "nw_region1"
+ 	Int getMod( void ) const;							///< the -mod whose own campaign it is, -1 for retail's and the original Generals'
+ 	void keepPlayableMissions( void );		///< a mod's: the chain keeps the missions whose map is there, in list order too, and ends
+ 
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h b/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
+index 4c617a280a69c3e80f6b4a35d9459995b5ed90fe..17f8956ef5a20235b0f8f917f132f131e4fa61b6 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameClient/ControlBar.h
+@@ -379,6 +379,12 @@ public:
+ 
+ 	const CommandButton* getNext() const { return m_next; }
+ 
++	// NW: a chain of tiers in one slot
++	const CommandButton* getNextLevel() const { return m_nextLevel; }		///< the button that takes this one's place once its upgrade is bought
++	const CommandButton* getLevelFor( const Player *player, const Object *obj ) const;	///< the button of the chain they stand at; `obj` may be NULL
++	const AsciiString& friend_getNextLevelName() const { return m_nextLevelName; }
++	void friend_setNextLevel( const CommandButton *next ) { m_nextLevel = next; }
++
+ 	void setName(const AsciiString& n) { m_name = n; }
+ 
+ 	void setButtonImage( const Image *image ) { m_buttonImage = image; }
+@@ -423,6 +429,8 @@ private:
+ 	AsciiString										m_buttonImageName;
+ 	GameWindow*										m_window;											///< used during the run-time assignment of a button to a gadget button window
+ 	AudioEventRTS									m_unitSpecificSound;					///< Unit sound played whenever button is clicked.
++	AsciiString										m_nextLevelName;							///< NW: NextLevelButton
++	const CommandButton*					m_nextLevel;									///< NW: the button it names, CommandStore::resolveNextLevels
+ 
+ 	// bleah. shouldn't be mutable, but is. sue me. (srj)
+ 	mutable const Image*					m_buttonImage;								///< button image
+@@ -622,6 +630,7 @@ public:
+ 
+ 	const AsciiString& getName() const { return m_name; }
+ 	const CommandButton* getCommandButton(Int i) const;
++	const CommandButton* getCommandButton( Int i, const Object *obj ) const;		///< NW: the tier `obj` stands at in slot i's chain
+ 
+ 	// only for the control bar.
+ 	CommandSet* friend_getNext() { return m_next; }
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameClient/GUICallbacks.h b/GeneralsMD/Code/GameEngine/Include/GameClient/GUICallbacks.h
+index 26e886b6467813a4f2122306ecf3086d88f9bd4a..d8e74c1efe931e4ef54f8a9c81196f7637ac2491 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameClient/GUICallbacks.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameClient/GUICallbacks.h
+@@ -66,6 +66,7 @@ extern void SoloSkirmishShutdown( WindowLayout *layout, void *userData );
+ extern void SoloMissionsInit( WindowLayout *layout, void *userData );
+ extern void SoloMissionsUpdate( WindowLayout *layout, void *userData );
+ extern void SoloMissionsShutdown( WindowLayout *layout, void *userData );
++extern void SoloNewWorldInit( WindowLayout *layout, void *userData );		// NW: its update and shutdown are SoloMissions'
+ extern void SoloLanInit( WindowLayout *layout, void *userData );
+ extern void SoloLanUpdate( WindowLayout *layout, void *userData );
+ extern void SoloLanShutdown( WindowLayout *layout, void *userData );
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameClient/InGameUI.h b/GeneralsMD/Code/GameEngine/Include/GameClient/InGameUI.h
+index 1d0b8964e455823f12dffcb4803d404f2dfb62b9..95bead43201de96b72bfeec487c6f7d999629b35 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameClient/InGameUI.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameClient/InGameUI.h
+@@ -1321,7 +1321,7 @@ public:  // ********************************************************************
+ 	/** Cash that landed on owner's purse (amount > 0) or left it (amount < 0), floating at pos.  Every
+ 		* money figure goes through here, which decides who sees it: the owner and his allies, and an
+ 		* observer or replay viewer, never an enemy.  Client only; logic may call it mid-tick. */
+-	void addMoneyText( Int amount, const Coord3D *pos, const Player *owner );
++	void addMoneyText( Int amount, const Coord3D *pos, const Player *owner, const char *gainLabel = "GUI:AddCash" );	///< NW: gainLabel is a literal, GUI:AddResearch for research points
+ 	/** What a signal was put on, as the local player knew it when it came: a truck that takes a disguise after
+ 		* that, or drops one, is no longer the thing the signal named, and nothing follows it. */
+ 	struct SignalTarget
+@@ -2056,6 +2056,7 @@ extern UnicodeString HudSeat_name( Player *player );
+ 	* ten times a second and without its sounds, until the script hands the controls back.  Only the pace
+ 	* changes, so the scripts run every frame they would have and the mission starts as it would after the
+ 	* scene; a replay of it plays the scene at its own speed. */
++extern Bool WaveCall_available( void );				///< a NewWorld mission counts down to a wave the player may call now
+ extern Bool CutsceneSkip_available( void );		///< a skippable scene is on screen now
+ extern void CutsceneSkip_start( void );				///< Space was pressed: skip from here
+ extern Bool CutsceneSkip_active( void );			///< skipping now; ends itself, sounds back on, once the scene is over
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameClient/MissionsPage.h b/GeneralsMD/Code/GameEngine/Include/GameClient/MissionsPage.h
+index 4b8239b4ca115611d54b772f59747731d285f89c..461a64b5551fabd2e8e7572035d8dcc7309b43a0 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameClient/MissionsPage.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameClient/MissionsPage.h
+@@ -77,6 +77,7 @@ struct MissionsActions
+ 	void (*lookAt)( Int seat );
+ 	/// what the screen has between the seats and the key: from x 0 to right, top to foot
+ 	void (*drawUnderSeats)( const OnlineBoard &board, Real right, Real top, Real foot );
++	Bool isNewWorld;				///< NW: the New World regions and nothing else, for one player; FALSE: everything but them
+ };
+ 
+ /// on the next mission of the campaign he had open last
+@@ -95,6 +96,8 @@ Mission *missionAt( Campaign *campaign, Int index );
+ Int missionCount( Campaign *campaign );
+ /// the first map of a campaign is there: the original Generals ones need their own game installed
+ Bool missionsInstalled( const char *campaign );
++/// NW: the New World regions, the campaigns NW_Region1.. whose first map is there, in order
++const std::vector<Campaign *> &newWorldCampaigns( void );
+ /// the player template both play in a co-op room: the general's, or the one of the campaign's side; -1 where the data has none
+ Int coopArmy( const GameInfo &game );
+ 
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameClient/SoloShell.h b/GeneralsMD/Code/GameEngine/Include/GameClient/SoloShell.h
+index 48e50f8103356636d6535d4f9b35d355e55c1792..64c6a59a60afc350ddc9f980369a19238b36747b 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameClient/SoloShell.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameClient/SoloShell.h
+@@ -18,8 +18,8 @@
+ 
+ // FILE: SoloShell.h //////////////////////////////////////////////////////////////////////////////
+ //
+-// The offline game's five pages (SoloShell.cpp): Home, Skirmish, Missions, LAN and Saved, under the online pages' head
+-// (OnlineHead.h).  Home is the main menu's screen and stays at the shell stack's foot; every other page stands over it
++// The offline game's pages (SoloShell.cpp): Home, Skirmish, Missions, New World where its data is there, LAN and Saved,
++// under the online pages' head (OnlineHead.h).  Home is the main menu's screen and stays at the shell stack's foot; every other page stands over it
+ // and gives its place to the next.  A master holds its parent window alone, and its page is one pane over the screen.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////
+ 
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameClient/UIStyle.h b/GeneralsMD/Code/GameEngine/Include/GameClient/UIStyle.h
+index 5a294604b2469a235206662a17a0c6b116cf39cf..0f6bdc0ade314b0a18798970cba74f1c5befb703 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameClient/UIStyle.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameClient/UIStyle.h
+@@ -340,6 +340,7 @@ namespace UIStyle
+ 		SOLO_TAB_HOME,					///< from here on the offline game's (SoloShell.h), which have a row of their own
+ 		SOLO_TAB_SKIRMISH,
+ 		SOLO_TAB_MISSIONS,
++		SOLO_TAB_NEWWORLD,			///< NW: the New World regions, only where the data has one
+ 		SOLO_TAB_LAN,
+ 		SOLO_TAB_SAVED,
+ 		ONLINE_TAB_COUNT
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
+index bff38edc7cf1779bae0eaf40440016ff301be38d..61df20909e91f769c0720481b1deed80794ac3d1 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/AIPlayer.h
+@@ -648,6 +648,7 @@ protected:
+ 	void buildAsap(const ThingTemplate *tmpl);	///< the plan's own unbuilt entry if it has one, otherwise a new spot behind the base
+ 
+ 	void buyMoneyUnits(void);
++	void trainResearchers(void);														///< NW: scientists into the buildings that sell upgrades for research points
+ 	Int moneyUnitRoom(void) const;	///< how many more money units this player's army and internet centers carry
+ 	Bool hasEnoughMoneyUnitsFor(TeamPrototype *proto) const;	///< this team is all hackers and there is no room for more
+ 	Bool placeNear(const ThingTemplate *tmpl, const Coord3D *center, Real innerRadius, Bool walkOutward, Coord3D *spotOnly = NULL, Bool homeOnly = FALSE, Real homeReachScale = 1.0f, Bool anySide = FALSE);	///< the nearest legal, safe spot by the ground from center, queued for a dozer, or only written to spotOnly. walkOutward keeps searching further out as the near ground fills; homeOnly holds any building to the base's edge as staysHome holds its own; homeReachScale over 1 stretches that edge and its rings, past the base only on the side away from the enemy; anySide is richRoom's walk outward to the map's end on its own cursor, kept only out of an enemy's base
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/Locomotor.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/Locomotor.h
+index fcebd79d292d5a4373705c1460b478bb302fa642..3427543bd4f5c5bd1f33df7f1bb9735887915d54 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/Locomotor.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/Locomotor.h
+@@ -368,6 +368,8 @@ public:
+ 		DEBUG_ASSERTCRASH(!(speed <= 0.0f && m_template->m_appearance == LOCO_THRUST), ("THRUST locos may not have zero speeds!\n")); 
+ 		m_maxSpeed = speed; 
+ 	}
++	/// NW: a change of the template's top speed in hundredths of a percent (LocomotorSet::setSpeedChange)
++	inline void setSpeedChange( Int change ) { m_speedChange = change; }
+ 	inline void setMaxAcceleration(Real accel) { m_maxAccel = accel; }
+ 	inline void setMaxBraking(Real braking) { m_maxBraking = braking; }
+ 	inline void setMaxTurnRate(Real turn) { m_maxTurnRate = turn; }
+@@ -462,6 +464,7 @@ protected:
+ 	void moveTowardsPositionJet(Object* obj, PhysicsBehavior *physics, const Coord3D& goalPos, Real onPathDistToGoal, Real desiredSpeed);
+ 	void flyJet(Object* obj, PhysicsBehavior *physics, Real headingError, Real goalSpeed);
+ 	Real getJetBraking(BodyDamageType condition) const;
++	Real getTemplateSpeed( Bool healthy ) const;		///< NW: the template's top speed with the owner's upgrades on it
+ 
+ 	void maintainCurrentPositionThrust(Object* obj, PhysicsBehavior *physics);
+ 	void maintainCurrentPositionOther(Object* obj, PhysicsBehavior *physics);
+@@ -558,6 +561,7 @@ private:
+ 	Real				m_driveAccelY;	///< a ground vehicle uses X alone, for its pull along the nose
+ 	Real				m_driveSpeed;		///< the speed along the nose a ground vehicle's last drive left it at
+ 	UnsignedInt m_driveFrame;		///< and the frame that drive was on
++	Int					m_speedChange;	///< NW: not saved, see setSpeedChange
+ 
+ 
+ };
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/LocomotorSet.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/LocomotorSet.h
+index a4c7eee619adf4afef2c8543df7f66a5f66a8d59..7beb7278acfaca9fd49f5ba81d81954491bae45a 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/LocomotorSet.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/LocomotorSet.h
+@@ -83,6 +83,7 @@ private:
+ 	LocomotorVector						m_locomotors;
+ 	LocomotorSurfaceTypeMask	m_validLocomotorSurfaces;
+ 	Bool											m_downhillOnly;
++	Int												m_speedChange;		///< NW: not saved, see setSpeedChange
+ 	
+ 	LocomotorSet(const LocomotorSet& that);
+ 	LocomotorSet& operator=(const LocomotorSet& that);
+@@ -102,6 +103,9 @@ public:
+ 
+ 	void addLocomotor(const LocomotorTemplate* lt);
+ 
++	/// NW: a change of the top speed in hundredths of a percent, for every locomotor in here now and later
++	void setSpeedChange( Int change );
++
+ 	Locomotor* findLocomotor(LocomotorSurfaceTypeMask t);
+ 
+ 	void xferSelfAndCurLocoPtr(Xfer *xfer, Locomotor** loco);
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
+index f2a39347ddc005332345494458491c3e796758fa..e5d01c6d9a2249a2cade7261dec31c87e6175989 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/AIUpdate.h
+@@ -456,6 +456,7 @@ public:
+ 	Bool isValidLocomotorPosition(const Coord3D* pos) const;
+ 	Bool isAircraftThatAdjustsDestination(void) const;  ///< True if is aircraft that doesn't stack destinations (missles for example do stack destinations.) 
+ 	Real getCurLocomotorSpeed() const;
++	void setSpeedChange( Int change );		///< NW: its upgrades' change of its top speed, in hundredths of a percent
+ 	Real getLocomotorDistanceToGoal();
+ 	const Locomotor *getCurLocomotor() const {return m_curLocomotor;}
+ 	Locomotor *getCurLocomotor() { return m_curLocomotor; }
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CountermeasuresBehavior.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CountermeasuresBehavior.h
+index 0335068069b123f8e43d4e224dd2e2a7fb340372..402eb50a6f2ebe610392169b69f5b39d8905eeae 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CountermeasuresBehavior.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/CountermeasuresBehavior.h
+@@ -62,10 +62,13 @@ public:
+ 	DurationFrames						m_countermeasureReactionFrames;
+ 	Bool									m_mustReloadAtAirfield;
+ 	Bool									m_startsActive;					///< fitted from birth: no upgrade, and no decoy on the ground where no flare can fly
++	AsciiString						m_extraFlaresUpgrade;		///< a player upgrade that loads m_extraFlares more; empty = none (NW)
++	UnsignedInt						m_extraFlares;
+ 
+ 	CountermeasuresBehaviorModuleData()
+ 	{
+ 		m_startsActive					= FALSE;
++		m_extraFlares						= 0;
+     m_volleySize            = 0;
+ 		m_volleyArcAngle				= 0.0f;
+     m_framesBetweenVolleys.setRaw( 0 );
+@@ -94,6 +97,8 @@ public:
+ 			{ "MissileDecoyDelay",			SPEED_FIELD( CountermeasuresBehaviorModuleData, m_missileDecoyFrames ) },
+ 			{ "ReactionLaunchLatency",	SPEED_FIELD( CountermeasuresBehaviorModuleData, m_countermeasureReactionFrames ) },
+ 			{ "StartsActive",						INI::parseBool,									NULL, offsetof( CountermeasuresBehaviorModuleData, m_startsActive ) },
++			{ "ExtraFlaresUpgrade",			INI::parseAsciiString,					NULL, offsetof( CountermeasuresBehaviorModuleData, m_extraFlaresUpgrade ) },
++			{ "ExtraFlares",						INI::parseUnsignedInt,					NULL, offsetof( CountermeasuresBehaviorModuleData, m_extraFlares ) },
+ 			{ 0, 0, 0, 0 }
+ 		};
+ 
+@@ -155,6 +160,9 @@ protected:
+ 
+ 	virtual void upgradeImplementation() 
+ 	{ 
++		// the constructor loaded the plain count, before the owner's upgrades could be asked about
++		if( getCountermeasuresBehaviorModuleData()->m_extraFlaresUpgrade.isNotEmpty() )
++			reloadCountermeasures();
+ 		setWakeFrame(getObject(), UPDATE_SLEEP_NONE);
+ 	}
+ 
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/HackInternetAIUpdate.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/HackInternetAIUpdate.h
+index d14c42cd4c534cf9a66184412846fcacad8c6547..c294d7471607af8d12911898b47e4dfa19e8cf81 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/HackInternetAIUpdate.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/Module/HackInternetAIUpdate.h
+@@ -141,6 +141,7 @@ public:
+ 	UnsignedInt		m_eliteCashAmount;
+ 	UnsignedInt		m_heroicCashAmount;
+ 	UnsignedInt		m_xpPerCashUpdate;
++	Int						m_researchAmount;			///< NW: research points an update earns inside a building, in place of cash
+ 	Real					m_packUnpackVariationFactor;
+ 
+ 	HackInternetAIUpdateModuleData()
+@@ -154,6 +155,7 @@ public:
+ 		m_eliteCashAmount = 0;
+ 		m_heroicCashAmount = 0;
+ 		m_xpPerCashUpdate = 0;
++		m_researchAmount = 0;
+ 		m_packUnpackVariationFactor = 0.0f;
+ 	}
+ 
+@@ -161,6 +163,7 @@ public:
+ 	{
+     AIUpdateModuleData::buildFieldParse(p);
+ 
++		static const INI::IntRange researchRange = { 0, 1000000 };
+ 		static const FieldParse dataFieldParse[] = 
+ 		{
+ 			{ "UnpackTime",					SPEED_FIELD( HackInternetAIUpdateModuleData, m_unpackTime ) },
+@@ -173,6 +176,7 @@ public:
+ 			{ "EliteCashAmount",		INI::parseUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_eliteCashAmount ) },
+ 			{ "HeroicCashAmount",		INI::parseUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_heroicCashAmount ) },
+ 			{ "XpPerCashUpdate",		INI::parseUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_xpPerCashUpdate ) },
++			{ "ResearchAmount",			INI::parseIntInRange,		&researchRange, offsetof( HackInternetAIUpdateModuleData, m_researchAmount ) },		// NW
+ 			{ 0, 0, 0, 0 }
+ 		};
+     p.add(dataFieldParse);
+@@ -211,6 +215,7 @@ public:
+ 	UnsignedInt getEliteCashAmount()		const { return getHackInternetAIUpdateModuleData()->m_eliteCashAmount; }
+ 	UnsignedInt getHeroicCashAmount()		const { return getHackInternetAIUpdateModuleData()->m_heroicCashAmount; }
+ 	UnsignedInt getXpPerCashUpdate()		const { return getHackInternetAIUpdateModuleData()->m_xpPerCashUpdate; }
++	Int getResearchAmount()							const { return getHackInternetAIUpdateModuleData()->m_researchAmount; }
+ 
+ 	void hackInternet();
+ 	virtual UpdateSleepTime update();
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
+index 0be8418d495cb490fadb57b989d920d9acac9365..6a2025fcd22d02d536a8dfb162664655d9f921b0 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/Object.h
+@@ -322,6 +322,14 @@ public:
+ 	Real getHandicapHealthFactor() const;	///< what the owner's lobby handicap makes of this object's max health and of flat healing into it
+ 	Real getOwnerHandicap() const;				///< the owner's lobby handicap for what this object deals, whatever it is; 1 with no owner
+ 	void friend_ownerChangedHandicap( const Player *oldOwner );	///< a new owner's factor, its share of health kept: no damage, no heal
++
++	/// NW: what the UnitModifier lines of its owner's upgrades and its own make of it now; none while it is being built
++	const UnitModifier &getUnitModifier() const { return m_unitModifier; }
++	/// NW: works it out again and carries the difference to its body, locomotors and weapons, its share of health kept
++	void refreshUnitModifier();
++	/// NW: a projectile's, the damage change of whoever fired it, in hundredths of a percent
++	Int getLaunchDamageChange() const { return m_launchDamageChange; }
++	void setLaunchDamageChange( Int change ) { m_launchDamageChange = change; }
+ 	Relationship getRelationship(const Object *that) const;
+ 
+ 	Color getIndicatorColor() const;
+@@ -420,6 +428,7 @@ public:
+ 	inline Bool testStatus( ObjectStatusTypes bit ) const { return m_status.test( bit ); }
+ 	void setStatus( ObjectStatusMaskType objectStatus, Bool set = true );
+ 	inline void clearStatus( ObjectStatusMaskType objectStatus ) { setStatus( objectStatus, false ); }
++	void findUnitModifier( UnitModifier *modifier ) const;		///< NW: getUnitModifier worked out afresh, nothing changed
+ 	void updateUpgradeModules();	///< We need to go through our Upgrade Modules and see which should be activated
+ 	UpgradeMaskType getObjectCompletedUpgradeMask() const { return m_objectUpgradesCompleted; } ///< Upgrades I complete locally
+ 
+@@ -894,6 +903,8 @@ private:
+ 	WeaponSet											m_weaponSet;
+ 	WeaponSetFlags								m_curWeaponSetFlags;
+ 	WeaponBonusConditionFlags			m_weaponBonusCondition;
++	UnitModifier									m_unitModifier;					///< NW: not saved, worked out again from the upgrade masks
++	Int														m_launchDamageChange;		///< NW: not saved, read off the one who fired it
+ 	Byte													m_lastWeaponCondition[WEAPONSLOT_COUNT];
+ 
+ 	SpecialPowerMaskType					m_specialPowerBits; ///< bits determining what kind of special abilities this object has access to.
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
+index 7b6ec9bfab22d0b15ec5d99a9afd4243b219cb12..22d4fc9e3b1adaa59873085cd4305045fb3eb045 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/ScriptEngine.h
+@@ -409,7 +409,9 @@ public:
+ 	const AttackPriorityInfo *getDefaultAttackInfo(void);
+ 	const AttackPriorityInfo *getAttackInfo(const AsciiString& name);
+ 	
+-	const TCounter *getCounter(const AsciiString& counterName);	
++	const TCounter *getCounter(const AsciiString& counterName);
++	Int findNextWaveTimer( void ) const;	///< slot of the running wave timer that ends first, 0 for none
++	Bool callNextWave( void );						///< ends that timer now; FALSE when no wave is being counted to	
+ 	
+ 	void createNamedMapReveal(const AsciiString& revealName, const AsciiString& waypointName, Real radiusToReveal, const AsciiString& playerName);
+ 	void doNamedMapReveal(const AsciiString& revealName);
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
+index 6ea79c2ba7d6e8a8d1458b53a49af221ceb439ec..7fa1f2a6dd71e4d3b34bdc62007e24746a36e30a 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/Weapon.h
+@@ -37,6 +37,7 @@
+ // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+ #include "Common/AudioEventRTS.h"
+ #include "Common/GameCommon.h"
++#include "Common/Upgrade.h"		// UnitModifier (NW)
+ 
+ #include "GameLogic/Damage.h"
+ 
+@@ -740,7 +741,10 @@ public:
+ 	inline DeathType getDeathType() const { return m_template->getDeathType(); }
+ 	inline Real getContinueAttackRange() const { return m_template->getContinueAttackRange(); }
+ 	inline Bool isShowsAmmoPips() const { return m_template->isShowsAmmoPips(); }
+-	inline Int getClipSize() const { return m_template->getClipSize(); }
++	/// what a full clip holds, the owner's upgrades counted (NW), rounded up; 0 is a weapon without clips
++	inline Int getClipSize() const { return UnitModifier_applyUp( m_template->getClipSize(), m_clipChange ); }
++	/// NW: a change of the clip in hundredths of a percent; `restock` fills one that was full and trims one over the new size
++	void setClipChange( Int change, Bool restock );
+ 	// Contact weapons (like car bombs) need to basically collide with their target.
+ 	inline Bool isContactWeapon() const { return m_template->isContactWeapon(); }
+ 
+@@ -834,6 +838,7 @@ private:
+ 	WeaponSlotType						m_wslot;										///< are we primary, secondary, etc. weapon? (used for projectile placement on reload)
+ 	mutable WeaponStatus			m_status;										///< weapon status
+ 	UnsignedInt								m_ammoInClip;								///< how many shots left in current clip
++	Int												m_clipChange;								///< NW: not saved, see setClipChange
+ 	UnsignedInt								m_whenWeCanFireAgain;				///< the first frame the weapon can fire again
+ 	UnsignedInt								m_whenPreAttackFinished;		///< the frame the pre attack will complete.
+ 	UnsignedInt								m_whenLastReloadStarted;		///< the frame the current reload/between-shots began. (only valid if status is RELOADING_CLIP or BETWEEN_FIRING_SHOTS)
+diff --git a/GeneralsMD/Code/GameEngine/Include/GameLogic/WeaponSet.h b/GeneralsMD/Code/GameEngine/Include/GameLogic/WeaponSet.h
+index a6ad8ba0a6710586d042852b4b28b259aef35707..e571da2e6fe284b4a9858a54d52bc60b55542b97 100644
+--- a/GeneralsMD/Code/GameEngine/Include/GameLogic/WeaponSet.h
++++ b/GeneralsMD/Code/GameEngine/Include/GameLogic/WeaponSet.h
+@@ -211,6 +211,7 @@ private:
+ 	DamageTypeFlags						m_totalDamageTypeMask;			///< damagetype mask of all current weapons
+ 	Bool											m_hasPitchLimit;
+ 	Bool											m_hasDamageWeapon;
++	Int												m_clipChange;								///< NW: not saved, see setClipChange
+ 
+ 	Bool isAnyWithinTargetPitch(const Object* obj, const Object* victim) const;
+ 	void recountWeapons();
+@@ -242,6 +243,7 @@ public:
+ 	const Weapon* findAmmoPipShowingWeapon() const;
+ 	const Weapon* findReturnToBaseToReloadWeapon() const;	///< for the always-on aircraft ammo display
+ 	void weaponSetOnWeaponBonusChange(const Object *source);
++	void setClipChange( Int change, Bool restock );		///< NW: Weapon::setClipChange for every weapon in here now and later
+ 	UnsignedInt getMostPercentReadyToFireAnyWeapon() const;
+ 	inline UnsignedInt getNthCommandSourceMask( WeaponSlotType n ) const { return m_curWeaponTemplateSet ? m_curWeaponTemplateSet->getNthCommandSourceMask( n ) : NULL; }
+ 	const WeaponTemplateSet* getCurWeaponTemplateSet() const { return m_curWeaponTemplateSet; }	///< one of the template's own sets, or NULL
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/MessageStream.cpp b/GeneralsMD/Code/GameEngine/Source/Common/MessageStream.cpp
+index 51293c84d6bd5b947d200252941ee751145b33cd..8887cb3fd03862c179ed271a871d1dfcc02d48c2 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/MessageStream.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/MessageStream.cpp
+@@ -712,6 +712,7 @@ AsciiString GameMessage::getCommandTypeAsAsciiString(GameMessage::Type t)
+ 	CHECK_IF(MSG_QUEUE_UNIT_FOR_GROUP)
+ 	CHECK_IF(MSG_RETIRED_AIRLIFT_ORDER)
+ 	CHECK_IF(MSG_DIRECTSTRIKE_ORDER)
++	CHECK_IF(MSG_CALL_NEXT_WAVE)
+ 	CHECK_IF(MSG_DO_GUARD_OBJECT)
+ 	CHECK_IF(MSG_DO_STOP)
+ 	CHECK_IF(MSG_DO_SCATTER)
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/RTS/Player.cpp b/GeneralsMD/Code/GameEngine/Source/Common/RTS/Player.cpp
+index 8b3132a62030e3e6d9715af2ac8c2138bbe217bd..426e8f1cbc58a5695bed630eedcf26ec5ccc2132 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/RTS/Player.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/RTS/Player.cpp
+@@ -392,6 +392,7 @@ Player::Player( Int playerIndex )
+ 	m_seatsGone = 0;
+ 	m_rankLevel = 0;
+ 	m_sciencePurchasePoints = 0;
++	m_researchPoints = 0;
+ 	m_side = 0;
+ 	m_baseSide = 0;
+ 	m_skillPoints = 0;
+@@ -3009,6 +3010,13 @@ Bool Player::addScience(ScienceType science)
+ 	return true;
+ }
+ 
++//=============================================================================
++void Player::addResearchPoints( Int delta )
++{
++	// both sides are far inside an Int: the pool by its cap, a delta by the INI ranges that feed it
++	m_researchPoints = max( 0, min( m_researchPoints + delta, (Int)MAX_RESEARCH_POINTS ) );
++}
++
+ //=============================================================================
+ void Player::addSciencePurchasePoints(Int delta)
+ {
+@@ -4169,6 +4177,12 @@ void Player::onUpgradeCompleted( const UpgradeTemplate *upgradeTemplate )
+ 	}
+ }
+ 
++//=================================================================================================
++static void refreshObjectUnitModifier( Object *obj, void * /*userData*/ )		// NW
++{
++	obj->refreshUnitModifier();
++}
++
+ //=================================================================================================
+ /** Remove upgrade from a player */
+ //=================================================================================================
+@@ -4191,7 +4205,11 @@ void Player::removeUpgrade( const UpgradeTemplate *upgradeTemplate )
+ 		m_upgradesCompleted.clear( oldMask );
+ 
+ 		if( upgrade->getStatus() == UPGRADE_STATUS_COMPLETE )
++		{
+ 			onUpgradeRemoved();
++			if( upgradeTemplate->hasUnitModifiers() )		// NW: every unit gives back what it made of them
++				iterateObjects( refreshObjectUnitModifier, NULL );
++		}
+ 
+ 	if( ThePlayerList->getLocalPlayer() == this )
+ 	{
+@@ -5495,6 +5513,10 @@ void Player::crc( Xfer *xfer )
+ 	if( talents > 0 )
+ 		xfer->xferInt( &talents );
+ 
++	// NW: the research points, only once there are some, so a match without them keeps the CRC it has.
++	if( m_researchPoints != 0 )
++		xfer->xferInt( &m_researchPoints );
++
+ }  // end crc
+ 
+ // ------------------------------------------------------------------------------------------------
+@@ -5513,13 +5535,15 @@ void Player::crc( Xfer *xfer )
+ 	* 11: m_attackedFrame, which the skirmish AI's base-under-attack test reads (fork).
+ 	* 12: m_radarJammedUntilFrame, an enemy's electronic blinding (fork).
+ 	* 13: m_logicalRetaliationModeEnabled (fork).
++	* 14: a co-op mission's extra seats (fork).
++	* 15: m_researchPoints (NW).
+ 	*/
+ // ------------------------------------------------------------------------------------------------
+ void Player::xfer( Xfer *xfer )
+ {
+ 
+ 	// version
+-	const XferVersion currentVersion = 14;	// 14 a co-op mission's extra seats
++	const XferVersion currentVersion = 15;	// 15 the research points (NW)
+ 	XferVersion version = currentVersion;
+ 	xfer->xferVersion( &version, currentVersion );
+ 
+@@ -6130,6 +6154,12 @@ void Player::xfer( Xfer *xfer )
+ 	else if( xfer->getXferMode() == XFER_LOAD )
+ 		setSeatCount( 1 );
+ 
++	// NW: the research points; an older save has none
++	if( version >= 15 )
++		xfer->xferInt( &m_researchPoints );
++	else
++		m_researchPoints = 0;
++
+ }  // end xfer
+ 
+ // ------------------------------------------------------------------------------------------------
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/System/CommandStore.cpp b/GeneralsMD/Code/GameEngine/Source/Common/System/CommandStore.cpp
+index 0f508924f5172abfe94eef4d9e99c485d297f3f1..fff7de3df4c9638f6b536043f0bbdfb562a26e7c 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/System/CommandStore.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/System/CommandStore.cpp
+@@ -168,6 +168,39 @@ const CommandSet *CommandStore::findCommandSet( const AsciiString& name )
+ 	return set;
+ }
+ 
++//-------------------------------------------------------------------------------------------------
++/** NW: a button may name one defined after it, so the names wait for the whole file, and for a map.ini's
++	* overrides.  Kept as pointers because the computer players' workers read command sets side by side. */
++//-------------------------------------------------------------------------------------------------
++void CommandStore::resolveNextLevels( void )
++{
++	for( CommandButton *listed = m_commandButtons; listed; listed = listed->friend_getNext() )
++	{
++		// a set holds the button as it was when the set was read, so every version gets the link
++		for( Overridable *version = listed; version; version = version->friend_getNextOverride() )
++		{
++			CommandButton *button = (CommandButton *)version;
++			const AsciiString &name = button->friend_getNextLevelName();
++			const CommandButton *next = name.isEmpty() || name.compareNoCase( "None" ) == 0 ? NULL : findCommandButton( name );
++			if( next == NULL && name.isNotEmpty() && name.compareNoCase( "None" ) != 0 )
++				DEBUG_LOG(( "CommandButton %s: NextLevelButton '%s' is no button\n", button->getName().str(), name.str() ));
++			button->friend_setNextLevel( next );
++		}
++	}
++}
++
++//-------------------------------------------------------------------------------------------------
++const CommandButton *CommandStore::findNextLevelOf( const UpgradeTemplate *upgrade )
++{
++	for( const CommandButton *button = m_commandButtons; button; button = button->getNext() )
++	{
++		const CommandButton *final = (const CommandButton *)button->getFinalOverride();
++		if( final->getUpgradeTemplate() == upgrade && final->getNextLevel() != NULL )
++			return final->getNextLevel();
++	}
++	return NULL;
++}
++
+ //-------------------------------------------------------------------------------------------------
+ /** Allocate a new command button, assign name, and tie to list */
+ //-------------------------------------------------------------------------------------------------
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/System/FunctionLexicon.cpp b/GeneralsMD/Code/GameEngine/Source/Common/System/FunctionLexicon.cpp
+index 57a15162b052b72eca5197df42e2284f8d63c512..84d24ac3a7cf0f5cc179a04ccc506365a098d47c 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/System/FunctionLexicon.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/System/FunctionLexicon.cpp
+@@ -273,6 +273,7 @@ static FunctionLexicon::TableEntry winLayoutInitTable[] =
+ 	{ NAMEKEY_INVALID, "SoloHomeInit",									(void *)SoloHomeInit },
+ 	{ NAMEKEY_INVALID, "SoloSkirmishInit",							(void *)SoloSkirmishInit },
+ 	{ NAMEKEY_INVALID, "SoloMissionsInit",							(void *)SoloMissionsInit },
++	{ NAMEKEY_INVALID, "SoloNewWorldInit",							(void *)SoloNewWorldInit },
+ 	{ NAMEKEY_INVALID, "SoloLanInit",										(void *)SoloLanInit },
+ 	{ NAMEKEY_INVALID, "SoloSavedInit",									(void *)SoloSavedInit },
+ 	{ NAMEKEY_INVALID, "WOLMissionsScreenInit",					(void *)WOLMissionsScreenInit },
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/System/ObjectStatusTypes.cpp b/GeneralsMD/Code/GameEngine/Source/Common/System/ObjectStatusTypes.cpp
+index 77b43fe8d9d677d037fe60d9dcfefa955cda1053..afe41891077f3af96e0f1d4c4ac796fefeda4d1c 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/System/ObjectStatusTypes.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/System/ObjectStatusTypes.cpp
+@@ -81,6 +81,7 @@ template<> const char* ObjectStatusMaskType::s_bitNameList[] =
+ 	"DISGUISED",
+ 	"DEPLOYED",
+ 	"UNATTACKABLE",
++	"RADAR_STEALTH",
+ 	NULL
+ };
+ 
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/System/Upgrade.cpp b/GeneralsMD/Code/GameEngine/Source/Common/System/Upgrade.cpp
+index 2898e4325819a3a6b3ce97d8de8167de9321d099..cf5f6923d2de007cd730bde02ca128c2befeea54 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/System/Upgrade.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/System/Upgrade.cpp
+@@ -32,10 +32,14 @@
+ #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+ 
+ #define DEFINE_VETERANCY_NAMES
++#include "Platform/MSVCCompat.h"	// strncasecmp, taught to MSVC
+ #include "Common/Upgrade.h"
+ #include "Common/Player.h"
++#include "Common/ThingFactory.h"
++#include "Common/ThingTemplate.h"
+ #include "Common/Xfer.h"
+ #include "GameLogic/GameLogic.h"
++#include "GameLogic/Object.h"
+ #include "GameClient/InGameUI.h"
+ #include "GameClient/Image.h"
+ 
+@@ -116,6 +120,8 @@ void Upgrade::loadPostProcess( void )
+ // sscanf's undefined overflow.  Both are refused, the same way on every machine.
+ static const INI::RealRange UpgradeBuildTimeRange = { 0.0f, 86400.0f };
+ static const INI::IntRange UpgradeBuildCostRange = { 0, 1000000 };
++static const INI::IntRange ModifierLevelRange = { 0, 100 };		// NW
++static const INI::IntRange SalvageLevelRange = { 0, 3 };			// NW
+ 
+ //-------------------------------------------------------------------------------------------------
+ //-------------------------------------------------------------------------------------------------
+@@ -126,10 +132,17 @@ const FieldParse UpgradeTemplate::m_upgradeFieldParseTable[] =
+ 	{ "Type",								INI::parseIndexList,			TheUpgradeTypeNames, offsetof( UpgradeTemplate, m_type ) },
+ 	{ "BuildTime",					INI::parseRealInRange,		&UpgradeBuildTimeRange, offsetof( UpgradeTemplate, m_buildTime ) },
+ 	{ "BuildCost",					INI::parseIntInRange,			&UpgradeBuildCostRange, offsetof( UpgradeTemplate, m_cost ) },
++	{ "ResearchCost",				INI::parseIntInRange,			&UpgradeBuildCostRange, offsetof( UpgradeTemplate, m_researchCost ) },		// NW
+ 	{ "ButtonImage",				INI::parseAsciiString,		NULL, offsetof( UpgradeTemplate, m_buttonImageName ) },
+ 	{ "ResearchSound",			INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_researchSound ) }, 
+ 	{ "UnitSpecificSound",	INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_unitSpecificSound ) }, 
+ 	{ "AcademyClassify",		INI::parseIndexList,			TheAcademyClassificationTypeNames, offsetof( UpgradeTemplate, m_academyClassificationType ) },
++	// NW
++	{ "UnitModifier",				UpgradeTemplate::parseUnitModifier,	NULL, 0 },
++	{ "ModifierGroup",			INI::parseAsciiString,		NULL, offsetof( UpgradeTemplate, m_modifierGroup ) },
++	{ "ModifierLevel",			INI::parseIntInRange,			&ModifierLevelRange, offsetof( UpgradeTemplate, m_modifierLevel ) },
++	{ "RequiresUpgrade",		INI::parseAsciiString,		NULL, offsetof( UpgradeTemplate, m_requiredUpgradeName ) },
++	{ "SalvageLevel",				INI::parseIntInRange,			&SalvageLevelRange, offsetof( UpgradeTemplate, m_salvageLevel ) },
+ 	{ NULL,						NULL,												 NULL, 0 }  // keep this last
+ 
+ };
+@@ -141,6 +154,7 @@ UpgradeTemplate::UpgradeTemplate( void )
+ 	//Added By Sadullah Nader
+ 	//Initialization(s) inserted
+ 	m_cost = 0;
++	m_researchCost = 0;
+ 	//
+ 	m_type = UPGRADE_TYPE_PLAYER;
+ 	m_nameKey = NAMEKEY_INVALID;
+@@ -149,6 +163,11 @@ UpgradeTemplate::UpgradeTemplate( void )
+ 	m_prev = NULL;
+ 	m_buttonImage = NULL;
+ 	m_academyClassificationType = ACT_NONE;
++	m_unitModifiersFromEarlierBlock = FALSE;
++	m_modifierGroupID = -1;
++	m_modifierLevel = 0;
++	m_requiredUpgrade = NULL;
++	m_salvageLevel = 0;
+ 
+ }  // end UpgradeTemplate
+ 
+@@ -183,11 +202,196 @@ Int UpgradeTemplate::calcTimeToBuild( Player *player ) const
+ Int UpgradeTemplate::calcCostToBuild( Player *player ) const
+ {
+ 
++	// NW: an upgrade priced in research points costs no money
++	if( m_researchCost > 0 )
++		return 0;
++
+ 	///@todo modify this by any player handicaps
+ 	return m_cost;
+ 
+ }  // end calcCostToBuild
+ 
++//-------------------------------------------------------------------------------------------------
++/** NW: "9%", "-9", "2.5%" in hundredths of a percent.  By hand and in whole numbers: a float parsed and
++	* scaled could round to another hundredth on another machine. */
++//-------------------------------------------------------------------------------------------------
++static Int scanPercentHundredths( const char *text )
++{
++	const Bool negative = *text == '-';
++	if( *text == '-' || *text == '+' )
++		++text;
++	if( *text < '0' || *text > '9' )
++		throw INI_INVALID_DATA;
++	Int value = 0;
++	for( ; *text >= '0' && *text <= '9'; ++text )
++	{
++		value = value * 10 + ( *text - '0' );
++		if( value > 1000 )
++			throw INI_INVALID_DATA;
++	}
++	value *= 100;
++	if( *text == '.' )
++	{
++		++text;
++		for( Int place = 10; *text >= '0' && *text <= '9'; ++text, place /= 10 )
++			value += ( *text - '0' ) * place;
++	}
++	if( *text == '%' )
++		++text;
++	if( *text != 0 )
++		throw INI_INVALID_DATA;
++	return negative ? -value : value;
++}
++
++static const Int UNITMOD_LEAST = -9000;		///< no field goes under a tenth of what it was, however many upgrades add up
++
++//-------------------------------------------------------------------------------------------------
++/** NW: UnitModifier = Targets:AmericaTankCrusader,AmericaVehicle* Cost:9% Speed:-9% Health:15%
++	* Any number of lines; a field left out changes nothing.  A line without Targets is an object upgrade's
++	* and means the object it is on. */
++//-------------------------------------------------------------------------------------------------
++/*static*/ void UpgradeTemplate::parseUnitModifier( INI *ini, void *instance, void * /*store*/, const void * /*userData*/ )
++{
++	static const char *const FIELD_NAMES[ UNITMOD_COUNT ] =
++		{ "Cost", "BuildTime", "Speed", "Health", "Damage", "RateOfFire", "Range", "Clip", "Flares" };
++
++	UpgradeTemplate *self = (UpgradeTemplate *)instance;
++	if( self->m_unitModifiersFromEarlierBlock )
++	{
++		self->m_unitModifiers.clear();
++		self->m_unitModifiersFromEarlierBlock = FALSE;
++	}
++
++	UnitModifierLine line;
++	Bool inTargets = FALSE;		// "Targets:A, B" with a space after the comma is still the list
++	for( const char *token = ini->getNextTokenOrNull(); token != NULL; token = ini->getNextTokenOrNull() )
++	{
++		const char *names = NULL;
++		const char *colon = strchr( token, ':' );
++		if( colon == NULL )
++		{
++			if( !inTargets )
++				throw INI_INVALID_DATA;
++			names = token;
++		}
++		else if( strncasecmp( token, "Targets:", 8 ) == 0 )
++		{
++			inTargets = TRUE;
++			names = colon + 1;
++		}
++		if( names != NULL )
++		{
++			while( *names != 0 )
++			{
++				const char *end = names;
++				while( *end != 0 && *end != ',' )
++					++end;
++				if( end != names )
++				{
++					const std::string name( names, end - names );
++					line.m_targets.push_back( AsciiString( name.c_str() ) );
++				}
++				names = *end == ',' ? end + 1 : end;
++			}
++			continue;
++		}
++
++		inTargets = FALSE;
++		Int field = 0;
++		while( field < UNITMOD_COUNT && ( strlen( FIELD_NAMES[ field ] ) != (size_t)( colon - token ) ||
++																			strncasecmp( token, FIELD_NAMES[ field ], colon - token ) != 0 ) )
++			++field;
++		if( field == UNITMOD_COUNT )
++		{
++			DEBUG_LOG(( "[LINE: %d in '%s'] UnitModifier has no field '%s'\n", ini->getLineNum(), ini->getFilename().str(), token ));
++			throw INI_INVALID_DATA;
++		}
++		const Int change = scanPercentHundredths( colon + 1 );
++		if( change < UNITMOD_LEAST )
++			throw INI_INVALID_DATA;
++		line.m_modifier.m_change[ field ] = change;
++	}
++	self->m_unitModifiers.push_back( line );
++}
++
++//-------------------------------------------------------------------------------------------------
++//-------------------------------------------------------------------------------------------------
++static Bool unitModifierLineHits( const UnitModifierLine &line, UpgradeType type, const ThingTemplate *thing )
++{
++	if( line.m_targets.empty() )
++		return type == UPGRADE_TYPE_OBJECT;
++	return std::binary_search( line.m_targetIDs.begin(), line.m_targetIDs.end(), thing->getTemplateID() );
++}
++
++//-------------------------------------------------------------------------------------------------
++//-------------------------------------------------------------------------------------------------
++Bool UpgradeTemplate::modifiesUnit( const ThingTemplate *thing ) const
++{
++	for( size_t i = 0; i < m_unitModifiers.size(); ++i )
++		if( unitModifierLineHits( m_unitModifiers[ i ], m_type, thing ) )
++			return TRUE;
++	return FALSE;
++}
++
++//-------------------------------------------------------------------------------------------------
++//-------------------------------------------------------------------------------------------------
++void UpgradeTemplate::addUnitModifiers( const ThingTemplate *thing, UnitModifier *total ) const
++{
++	for( size_t i = 0; i < m_unitModifiers.size(); ++i )
++		if( unitModifierLineHits( m_unitModifiers[ i ], m_type, thing ) )
++			for( Int f = 0; f < UNITMOD_COUNT; ++f )
++				total->m_change[ f ] += m_unitModifiers[ i ].m_modifier.m_change[ f ];
++}
++
++//-------------------------------------------------------------------------------------------------
++/** NW: the templates the UnitModifier lines name, and the upgrade RequiresUpgrade names.  A target stands for
++	* its BuildVariations too: a Technical is made from one of its three chassis, never from the name its
++	* button has. */
++//-------------------------------------------------------------------------------------------------
++void UpgradeTemplate::friend_resolveLinks( void )
++{
++	m_requiredUpgrade = NULL;
++	if( m_requiredUpgradeName.isNotEmpty() && m_requiredUpgradeName.compareNoCase( "None" ) != 0 )
++	{
++		m_requiredUpgrade = TheUpgradeCenter->findUpgrade( m_requiredUpgradeName );
++		if( m_requiredUpgrade == NULL )
++			DEBUG_LOG(( "Upgrade %s requires '%s', which is no upgrade; it is open without it\n", m_name.str(), m_requiredUpgradeName.str() ));
++	}
++
++	for( size_t i = 0; i < m_unitModifiers.size(); ++i )
++	{
++		UnitModifierLine &line = m_unitModifiers[ i ];
++		line.m_targetIDs.clear();
++		for( size_t t = 0; t < line.m_targets.size(); ++t )
++		{
++			const char *name = line.m_targets[ t ].str();
++			const size_t length = strlen( name );
++			const Bool prefix = length > 0 && name[ length - 1 ] == '*';
++			Bool found = FALSE;
++			for( const ThingTemplate *thing = TheThingFactory->firstTemplate(); thing; thing = thing->friend_getNextTemplate() )
++			{
++				if( prefix ? strncmp( thing->getName().str(), name, length - 1 ) != 0 : strcmp( thing->getName().str(), name ) != 0 )
++					continue;
++				found = TRUE;
++				line.m_targetIDs.push_back( thing->getTemplateID() );
++				const std::vector<AsciiString> &variations = ( (const ThingTemplate *)thing->getFinalOverride() )->getBuildVariations();
++				for( size_t v = 0; v < variations.size(); ++v )
++				{
++					const ThingTemplate *variation = TheThingFactory->findTemplate( variations[ v ], FALSE );
++					if( variation != NULL )
++						line.m_targetIDs.push_back( variation->getTemplateID() );
++				}
++				if( !prefix )
++					break;
++			}
++			if( !found )
++				DEBUG_LOG(( "Upgrade %s: UnitModifier target '%s' names no object\n", m_name.str(), name ));
++		}
++		std::sort( line.m_targetIDs.begin(), line.m_targetIDs.end() );
++		line.m_targetIDs.erase( std::unique( line.m_targetIDs.begin(), line.m_targetIDs.end() ), line.m_targetIDs.end() );
++	}
++}
++
+ //-------------------------------------------------------------------------------------------------
+ //-------------------------------------------------------------------------------------------------
+ static AsciiString getVetUpgradeName(VeterancyLevel v)
+@@ -295,6 +499,10 @@ void UpgradeCenter::init( void )
+ //-------------------------------------------------------------------------------------------------
+ void UpgradeCenter::reset( void )
+ {
++	// NW: these point at what is about to go; the next match works them out again (resolveLinks)
++	m_modifierUpgrades.clear();
++	m_salvageUpgrades.clear();
++
+ 	/* What a map.ini changed goes back, or the next match in this process researches at that price
+ 		 and speed while a machine that never loaded the map does not.  Links stay as they are now: an
+ 		 upgrade the map.ini added may have been linked in beside one it changed. */
+@@ -465,6 +673,105 @@ void UpgradeCenter::unlinkUpgrade( UpgradeTemplate *upgrade )
+ 
+ }  // end unlinkUpgrade
+ 
++//-------------------------------------------------------------------------------------------------
++/** NW: whether this game's data prices anything in research points.  Without it their readout stays off. */
++//-------------------------------------------------------------------------------------------------
++Bool UpgradeCenter::usesResearchPoints( void ) const
++{
++	for( const UpgradeTemplate *upgrade = m_upgradeList; upgrade; upgrade = upgrade->friend_getNext() )
++		if( upgrade->getResearchCost() > 0 )
++			return TRUE;
++	return FALSE;
++}
++
++//-------------------------------------------------------------------------------------------------
++/** NW: every name an upgrade's unit modifiers and tiers hold turned into what it names.  Once a match, after
++	* its map.ini and before its first object: an upgrade may name an object or an upgrade defined later. */
++//-------------------------------------------------------------------------------------------------
++void UpgradeCenter::resolveLinks( void )
++{
++	m_modifierUpgrades.clear();
++	m_salvageUpgrades.clear();
++	std::vector< const UpgradeTemplate * > groups;		// one of each modifier group, its place the group's number
++	for( UpgradeTemplate *upgrade = m_upgradeList; upgrade; upgrade = upgrade->friend_getNext() )
++	{
++		upgrade->friend_resolveLinks();
++		upgrade->friend_setModifierGroupID( -1 );
++		if( upgrade->getSalvageLevel() > 0 )
++			m_salvageUpgrades.push_back( upgrade );
++		if( !upgrade->hasUnitModifiers() )
++			continue;
++		m_modifierUpgrades.push_back( upgrade );
++		if( upgrade->friend_getModifierGroup().isEmpty() )
++			continue;
++		size_t g = 0;
++		while( g < groups.size() && groups[ g ]->friend_getModifierGroup().compareNoCase( upgrade->friend_getModifierGroup() ) != 0 )
++			++g;
++		if( g == groups.size() )
++			groups.push_back( upgrade );
++		upgrade->friend_setModifierGroupID( (Int)g );
++	}
++}
++
++//-------------------------------------------------------------------------------------------------
++//-------------------------------------------------------------------------------------------------
++Bool UpgradeCenter::findUnitModifier( const ThingTemplate *thing, const UpgradeMaskType &playerMask, const UpgradeMaskType *objectMask,
++																			UnitModifier *total ) const
++{
++	total->clear();
++	if( thing == NULL || m_modifierUpgrades.empty() )
++		return FALSE;
++
++	std::vector< const UpgradeTemplate * > owned;
++	for( size_t i = 0; i < m_modifierUpgrades.size(); ++i )
++	{
++		const UpgradeTemplate *upgrade = m_modifierUpgrades[ i ];
++		const Int bit = upgrade->getMaskBit();
++		if( ( playerMask.test( bit ) || ( objectMask != NULL && objectMask->test( bit ) ) ) && upgrade->modifiesUnit( thing ) )
++			owned.push_back( upgrade );
++	}
++
++	for( size_t i = 0; i < owned.size(); ++i )
++	{
++		// of a group's tiers the highest speaks for all of them: its figures are the whole change so far
++		Bool outranked = FALSE;
++		for( size_t j = 0; j < owned.size() && owned[ i ]->getModifierGroupID() >= 0 && !outranked; ++j )
++			outranked = owned[ j ]->getModifierGroupID() == owned[ i ]->getModifierGroupID() && owned[ j ]->getModifierLevel() > owned[ i ]->getModifierLevel();
++		if( !outranked )
++			owned[ i ]->addUnitModifiers( thing, total );
++	}
++	for( Int f = 0; f < UNITMOD_COUNT; ++f )
++		total->m_change[ f ] = max( total->m_change[ f ], UNITMOD_LEAST );
++	return total->any();
++}
++
++//-------------------------------------------------------------------------------------------------
++//-------------------------------------------------------------------------------------------------
++Bool UpgradeCenter::isUnlocked( const Player *player, const Object *object, const UpgradeTemplate *upgradeTemplate ) const
++{
++	const UpgradeTemplate *required = upgradeTemplate ? upgradeTemplate->getRequiredUpgrade() : NULL;
++	if( required == NULL )
++		return TRUE;
++	if( player != NULL && player->hasUpgradeComplete( required ) )
++		return TRUE;
++	if( required->getUpgradeType() == UPGRADE_TYPE_OBJECT )
++		return object == NULL || object->hasUpgrade( required );
++	return FALSE;
++}
++
++//-------------------------------------------------------------------------------------------------
++//-------------------------------------------------------------------------------------------------
++Int UpgradeCenter::getSalvageLimit( const Player *player ) const
++{
++	if( m_salvageUpgrades.empty() )
++		return SalvageLevelRange.hi;
++	Int level = 0;
++	for( size_t i = 0; i < m_salvageUpgrades.size() && player != NULL; ++i )
++		if( m_salvageUpgrades[ i ]->getSalvageLevel() > level && player->hasUpgradeComplete( m_salvageUpgrades[ i ] ) )
++			level = m_salvageUpgrades[ i ]->getSalvageLevel();
++	return level;
++}
++
+ //-------------------------------------------------------------------------------------------------
+ /** does this player have all the necessary things to make this upgrade */
+ //-------------------------------------------------------------------------------------------------
+@@ -480,6 +787,18 @@ Bool UpgradeCenter::canAffordUpgrade( Player *player, const UpgradeTemplate *upg
+ 	if( TheGameLogic->isProRules() && ProRulesBanUpgrade( upgradeTemplate->getUpgradeName() ) )
+ 		return FALSE;
+ 
++	// NW: a tier whose tier before is not bought; one on an object is asked where the object is known
++	if( !isUnlocked( player, NULL, upgradeTemplate ) )
++		return FALSE;
++
++	// NW: the research points, for an upgrade priced in them
++	if( player->getResearchPoints() < upgradeTemplate->getResearchCost() )
++	{
++		if( displayReason )
++			TheInGameUI->message( "GUI:NotEnoughResearchToUpgrade" );
++		return FALSE;
++	}
++
+ 	// money check
+ 	Money *money = player->getMoney();
+ 	if( money->countMoney() < upgradeTemplate->calcCostToBuild( player ) )
+@@ -545,6 +864,7 @@ void UpgradeCenter::parseUpgradeDefinition( INI *ini )
+ 	DEBUG_ASSERTCRASH( upgrade, ("parseUpgradeDefinition: Unable to allocate upgrade '%s'\n", name.str()) );
+ 
+ 	// parse the ini definition
++	upgrade->friend_beginBlock();		// NW: a later block's UnitModifier lines replace an earlier one's
+ 	ini->initFromINI( upgrade, upgrade->getFieldParse() );
+ 
+ }
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp b/GeneralsMD/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp
+index bdf30d6aa1b5b5b2c45609755883fb32426074b1..28c30d08a2d87134c85f4f2bffcab1d5cba50bc9 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp
+@@ -1780,7 +1780,14 @@ Int ThingTemplate::calcCostToBuild( const Player* player) const
+ 	// changePercent format is "-.2 equals 20% cheaper"
+ 	Real factionModifier = 1 + player->getProductionCostChangePercent( getNameKey() );
+ 	factionModifier *= player->getProductionCostChangeBasedOnKindOf( m_kindof );
+-	return getBuildCost() * factionModifier * player->getHandicap()->getHandicap(Handicap::BUILDCOST, this);
++	const Int cost = getBuildCost() * factionModifier * player->getHandicap()->getHandicap(Handicap::BUILDCOST, this);
++
++	// NW: the player's upgrades, in whole numbers and up to the next 5.  The one place a price changes
++	UnitModifier modifier;
++	if( TheUpgradeCenter && TheUpgradeCenter->hasUnitModifiers() &&
++			TheUpgradeCenter->findUnitModifier( this, player->getCompletedUpgradeMask(), NULL, &modifier ) )
++		return UnitModifier_applyToCost( cost, modifier.m_change[ UNITMOD_COST ] );
++	return cost;
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+@@ -1823,6 +1830,12 @@ Int ThingTemplate::calcTimeToBuild( const Player* player) const
+ 	Real factionModifier = 1 + player->getProductionTimeChangePercent( getNameKey() );
+ 	buildTime *= factionModifier;
+ 
++	// NW: the player's upgrades
++	UnitModifier modifier;
++	if( TheUpgradeCenter && TheUpgradeCenter->hasUnitModifiers() &&
++			TheUpgradeCenter->findUnitModifier( this, player->getCompletedUpgradeMask(), NULL, &modifier ) )
++		buildTime = UnitModifier_applyUp( buildTime, modifier.m_change[ UNITMOD_BUILD_TIME ] );
++
+ 	if( player->buildsInstantly() )
+ 	{
+ 		buildTime = 1;
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp
+index 0730bced51920d581b159b8459a6d6c753f9187b..cd3a6eb6b8490c2c9ef69ed1d841204f3b35dd4f 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp
+@@ -145,6 +145,7 @@ const FieldParse CommandButton::s_commandButtonFieldParseTable[] =
+ 	{ "ButtonBorderType",			INI::parseLookupList,				 CommandButtonMappedBorderTypeNames, offsetof( CommandButton, m_commandButtonBorder ) },
+ 	{ "RadiusCursorType",			INI::parseIndexList,				 TheRadiusCursorNames, offsetof( CommandButton, m_radiusCursor ) },
+ 	{ "UnitSpecificSound",		INI::parseAudioEventRTS,		 NULL, offsetof( CommandButton, m_unitSpecificSound ) }, 
++	{ "NextLevelButton",			INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_nextLevelName ) },		// NW
+ 
+ 	{ NULL,						NULL,												 NULL, 0 }  // keep this last
+ 
+@@ -1907,6 +1908,7 @@ CommandButton::CommandButton( void )
+ 	m_science.clear();
+ 	m_specialPower = NULL;
+ 	m_buttonImage = NULL;
++	m_nextLevel = NULL;
+ 
+ 	//Code renderer handles these states now.
+ 	//m_disabledImage = NULL;
+@@ -2046,6 +2048,24 @@ Bool CommandButton::isReady(const Object *sourceObj) const
+ 	return false;
+ }
+ 
++//-------------------------------------------------------------------------------------------------
++const CommandButton* CommandButton::getLevelFor( const Player *player, const Object *obj ) const
++{
++	const CommandButton *button = this;
++	if( player == NULL )
++		return button;
++	// a chain that names itself ends too
++	enum { MOST_LEVELS = 16 };
++	for( Int step = 0; step < MOST_LEVELS && button->m_nextLevel != NULL && button->m_upgradeTemplate != NULL; ++step )
++	{
++		if( !player->hasUpgradeComplete( button->m_upgradeTemplate ) &&
++				( obj == NULL || !obj->hasUpgrade( button->m_upgradeTemplate ) ) )
++			break;
++		button = button->m_nextLevel;
++	}
++	return button;
++}
++
+ //-------------------------------------------------------------------------------------------------
+ Bool CommandButton::isValidObjectTarget(const Drawable* source, const Drawable* target) const
+ {
+@@ -2211,6 +2231,14 @@ const CommandButton* CommandSet::getCommandButton(Int i) const
+ 	return m_command[i]; 
+ }
+ 
++//-------------------------------------------------------------------------------------------------
++//-------------------------------------------------------------------------------------------------
++const CommandButton* CommandSet::getCommandButton( Int i, const Object *obj ) const
++{
++	const CommandButton *button = getCommandButton( i );
++	return button != NULL ? button->getLevelFor( obj != NULL ? obj->getControllingPlayer() : NULL, obj ) : NULL;
++}
++
+ //-------------------------------------------------------------------------------------------------
+ //-------------------------------------------------------------------------------------------------
+ void CommandSet::friend_addToList(CommandSet** listHead)
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp
+index f5ae99bc9ef1b6deab1b38858f49e3e9678a7a20..ab15e8b1eaa5da763fcb3e68d0f0ebccec070799 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp
+@@ -526,7 +526,7 @@ void ControlBar::populateCommand( Object *obj )
+ 	const CommandButton *slot[ MAX_COMMANDS_PER_SET ];
+ 	for( i = 0; i < MAX_COMMANDS_PER_SET; i++ )
+ 	{
+-		const CommandButton *button = commandSet->getCommandButton( i );
++		const CommandButton *button = commandSet->getCommandButton( i, obj );		// NW: the tier it stands at
+ 		slot[ i ] = ( m_commandWindows[ i ] && button && !BitTest( button->getOptions(), SCRIPT_ONLY ) ) ? button : NULL;
+ 	}
+ 
+@@ -1686,7 +1686,8 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
+ 				return COMMAND_CANT_AFFORD;//COMMAND_RESTRICTED;
+ 
+ 			// if this is an upgrade create we must be able to build it.
+-			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE )
++			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE ||
++					!TheUpgradeCenter->isUnlocked( player, obj, command->getUpgradeTemplate() ) )		// NW
+ 				return COMMAND_RESTRICTED;//COMMAND_CANT_AFFORD;
+ 
+ 			for( Int i = 0; i < command->getScienceVec().size(); i++ )
+@@ -1722,7 +1723,8 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
+ 					obj->affectedByUpgrade( command->getUpgradeTemplate() ) == FALSE )
+ 				return COMMAND_CANT_AFFORD;//COMMAND_RESTRICTED;
+ 
+-			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE )
++			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE ||
++					!TheUpgradeCenter->isUnlocked( player, obj, command->getUpgradeTemplate() ) )		// NW
+ 				return COMMAND_RESTRICTED;//COMMAND_CANT_AFFORD;
+ 
+ 			for( Int i = 0; i < command->getScienceVec().size(); i++ )
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp
+index fbfdf344a2374802c8fe2caee5d9e8a5a6299d4c..0c83d6daa7ebb9b32b947e1dd27573964e2632e5 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp
+@@ -864,6 +864,11 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
+ 				Player *player = ThePlayerList->getLocalPlayer();
+ 				Int purse = player->getMoney()->countMoney();
+ 				Int cost = upgradeT->calcCostToBuild( player );
++				if( upgradeT->getResearchCost() > 0 )		// NW: paid in research points
++				{
++					purse = player->getResearchPoints();
++					cost = upgradeT->getResearchCost();
++				}
+ 				Int sent = 0;
+ 
+ 				const DrawableList *selected = TheInGameUI->getAllSelectedDrawables();
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp
+index bba2c0aa9c54ef99b9c1477bad7abc8e7499f812..bfc107e7d3f5c16940d338b7d3f8f11022715f88 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp
+@@ -168,6 +168,8 @@ static void radarPickEnemy( Drawable *draw, void *userData )
+ 		return;
+ 	if( obj->getRadarPriority() == RADAR_PRIORITY_LOCAL_UNIT_ONLY )
+ 		return;
++	if( obj->testStatus( OBJECT_STATUS_RADAR_STEALTH ) )
++		return;
+ 	if( draw->getStealthLook() == STEALTHLOOK_INVISIBLE || draw->isDrawableEffectivelyHidden() )
+ 		return;
+ 	const Bool detected = obj->testStatus( OBJECT_STATUS_DETECTED );
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp
+index f0b5b2658c5aeedfcaeea6681361fa6fdd9a0fe2..3fdeb6952bbd6d1cf863dc9d1670ea0b26f0ec1d 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp
+@@ -533,7 +533,7 @@ static const CommandButton *upgradeButton( const UpgradeTemplate *upgrade )
+ 	const CommandSet *set = seller ? TheControlBar->findCommandSet( seller->getCommandSetString() ) : NULL;
+ 	for( Int slot = 0; set && slot < MAX_COMMANDS_PER_SET; ++slot )
+ 	{
+-		const CommandButton *button = set->getCommandButton( slot );
++		const CommandButton *button = set->getCommandButton( slot, seller );		// NW
+ 		if( button && button->getUpgradeTemplate() == upgrade && button->getTextLabel().isNotEmpty() )
+ 			return button;
+ 	}
+@@ -568,11 +568,23 @@ static UnicodeString gainsText( const std::vector< FigureChange > &changes )
+ 	return text;
+ }
+ 
++/// NW: the player's UnitModifier lines on the figures, as the unit comes out of the factory
++static void applyUnitModifier( UnitFigures &figures, const UnitModifier &modifier )
++{
++	figures.health *= modifier.factor( UNITMOD_HEALTH );
++	for( Int slot = PRIMARY_WEAPON; slot < WEAPONSLOT_COUNT; ++slot )
++	{
++		figures.slots[ slot ].damage *= modifier.factor( UNITMOD_DAMAGE );
++		figures.slots[ slot ].range *= modifier.factor( UNITMOD_RANGE );
++		figures.slots[ slot ].attacksPerSecond *= modifier.factor( UNITMOD_RATE_OF_FIRE );
++	}
++}
++
+ //-------------------------------------------------------------------------------------------------
+ /** A unit's health and weapon with the upgrades the player owns, in green what they would be with the
+ 	* rest, and a row for each upgrade that changes one of them: what it adds, or that he has it. */
+ //-------------------------------------------------------------------------------------------------
+-static void putWeaponAndUpgrades( BuildCard &card, const ThingTemplate *thing, const Player *player )
++static void putWeaponAndUpgrades( BuildCard &card, const ThingTemplate *thing, const Player *player, const UnitModifier &modifier )
+ {
+ 	const UpgradeEffects effects = findUpgradeEffects( thing );
+ 	UpgradeEffect all = {};
+@@ -601,7 +613,9 @@ static void putWeaponAndUpgrades( BuildCard &card, const ThingTemplate *thing, c
+ 		card.rows.push_back( row );
+ 	}
+ 
+-	const UnitFigures now = figuresOf( thing, ownedEffect( effects, player, "" ) ), later = figuresOf( thing, all );
++	UnitFigures now = figuresOf( thing, ownedEffect( effects, player, "" ) ), later = figuresOf( thing, all );
++	applyUnitModifier( now, modifier );		// NW
++	applyUnitModifier( later, modifier );
+ 	if( REAL_TO_INT( now.health ) > 0 )
+ 		card.body.push_back( figure( ControlBarTooltipImages::ICON_HEALTH, TheGameText->fetch( "TOOLTIP:StatHealth" ), now.health, later.health ) );
+ 	const Int main = now.mainSlot();
+@@ -1168,9 +1182,11 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
+ 						{
+ 							cardWarning = TheGameText->fetch( "TOOLTIP:TooltipCannotPurchaseBecauseQueueFull" );
+ 						}
+-						else if( !TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeTemplate, FALSE ) )
++						else if( TheUpgradeCenter->isUnlocked( ThePlayerList->getLocalPlayer(), selectedObject, upgradeTemplate ) &&		// NW: else the card says what it waits for
++										 !TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeTemplate, FALSE ) )
+ 						{
+-							cardWarning = TheGameText->fetch( "TOOLTIP:TooltipNotEnoughMoneyToBuild" );
++							cardWarning = TheGameText->fetch( upgradeTemplate->getResearchCost() > 0 ? "TOOLTIP:NotEnoughResearch"		// NW
++								: "TOOLTIP:TooltipNotEnoughMoneyToBuild" );
+ 						}
+ 					}
+ 				}
+@@ -1201,14 +1217,16 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
+ 			card.kind = isStructure ? BuildCard::KIND_BUILDING : BuildCard::KIND_UNIT;
+ 			card.time = clockText( thingTemplate->calcTimeToBuild( player ) );
+ 			const ThingTemplate *built = builtAs( thingTemplate );
+-			putWeaponAndUpgrades( card, built, player );
++			UnitModifier modifier;		// NW
++			TheUpgradeCenter->findUnitModifier( built, player->getCompletedUpgradeMask(), NULL, &modifier );
++			putWeaponAndUpgrades( card, built, player, modifier );
+ 			const UnicodeString armor = armorClass( built );
+ 			if( !armor.isEmpty() )
+ 			{
+ 				const BuildCard::Figure put = { ControlBarTooltipImages::ICON_ARMOR, TheGameText->fetch( "TOOLTIP:StatArmor" ), armor, UnicodeString::TheEmptyString };
+ 				card.body.push_back( put );
+ 			}
+-			const Int speed = isStructure ? 0 : topSpeed( built );
++			const Int speed = isStructure ? 0 : REAL_TO_INT( topSpeed( built ) * modifier.factor( UNITMOD_SPEED ) );
+ 			if( speed > 0 )
+ 				card.body.push_back( figure( ControlBarTooltipImages::ICON_SPEED, TheGameText->fetch( "TOOLTIP:StatSpeed" ), (Real)speed, (Real)speed ) );
+ 			powerSaid = thingTemplate->getEnergyProduction();
+@@ -1315,10 +1333,23 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
+ 					card.cost = UIStyle::grouped( costToBuild );
+ 					card.costIsMoney = TRUE;
+ 				}
++				else if( upgradeTemplate->getResearchCost() > 0 )		// NW
++					card.cost.format( TheGameText->fetch( "TOOLTIP:ResearchCost" ), upgradeTemplate->getResearchCost() );
+ 				card.time = clockText( upgradeTemplate->calcTimeToBuild( player ) );
+ 
+ 				if( missingScience )
+ 					cardRequires.format( TheGameText->fetch( "CONTROLBAR:Requirements" ).str(), TheGameText->fetch( "CONTROLBAR:GeneralsPromotion" ).str() );
++				else if( playerUpgradeButton || objectUpgradeButton )		// NW: the tier before
++				{
++					const Drawable *draw = TheInGameUI->getFirstSelectedDrawable();
++					if( !TheUpgradeCenter->isUnlocked( player, draw ? draw->getObject() : NULL, upgradeTemplate ) )
++					{
++						const UpgradeTemplate *before = upgradeTemplate->getRequiredUpgrade();
++						const CommandButton *seller = upgradeButton( before );
++						const UnicodeString beforeName = ControlBar_withoutHotkey( TheGameText->fetch( seller ? seller->getTextLabel() : before->getDisplayNameLabel() ) );
++						cardRequires.format( TheGameText->fetch( "CONTROLBAR:Requirements" ).str(), beforeName.str() );
++					}
++				}
+ 			}
+ 		}	
+ 		else if( st != SCIENCE_INVALID && !fireScienceButton )
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/LoadScreen.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
+index 2334c97ab0c959d45e3e7236afb6555fa126872e..3e47f54e38083c98e30cefbed2aa708584e9f914 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
+@@ -2833,7 +2833,7 @@ void SinglePlayerLoadScreen::init( GameInfo *game )
+ 	// format the progress bar: USA to blue, GLA to green, China to red
+ 	// and set the background image.  Before the movie, which may not open: the original Generals
+ 	// campaigns' movies come from a Generals install, and without one the side's picture was lost too.
+-	AsciiString campaignName = TheCampaignManager->getCurrentCampaign()->getSide();
++	AsciiString campaignName = TheCampaignManager->getCurrentCampaign()->getPictureSide();
+ 	GameWindow *backgroundWin = TheWindowManager->winGetWindowFromId( m_loadScreen,TheNameKeyGenerator->nameToKey( AsciiString( "SinglePlayerLoadScreen.wnd:ParentSinglePlayerLoadScreen" ) ));
+ 	if (const Image *picture = missionLoadPicture( *TheCampaignManager->getCurrentCampaign() ))
+ 		backgroundWin->winSetEnabledImage( 0, picture );
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/MissionsPage.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/MissionsPage.cpp
+index 00859eaca661624a948dba4de16a89923502f68e..f09ab9e6c2ca1c086e642cfd96c18b687904555d 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/MissionsPage.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/MissionsPage.cpp
+@@ -143,6 +143,22 @@ Bool missionsInstalled( const char *campaign )
+ 	return first && TheFileSystem->doesFileExist( first->m_mapName.str() );
+ }
+ 
++const std::vector<Campaign *> &newWorldCampaigns( void )
++{
++	enum { REGIONS = 6 };
++	static std::vector<Campaign *> s_regions;		// the data is read once, at the start
++	static Bool s_isRead = FALSE;
++	for (Int region = 1; !s_isRead && region <= REGIONS; ++region)
++	{
++		AsciiString name;
++		name.format( "NW_Region%d", region );
++		if (missionsInstalled( name.str() ))
++			s_regions.push_back( TheCampaignManager->findCampaign( name ) );
++	}
++	s_isRead = TRUE;
++	return s_regions;
++}
++
+ /// a Challenge general the data can play; one that leads to a story, as Cold War Crisis's do, is among the campaigns
+ static Bool isPlayable( const GeneralPersona &persona )
+ {
+@@ -213,7 +229,7 @@ Int coopArmy( const GameInfo &game )
+ 	if (leader >= 0)
+ 		return ThePlayerTemplateStore->getTemplateNumByName( generals[ leader ].getPlayerTemplateName() );
+ 	const Campaign *campaign = TheCampaignManager->findCampaign( name );
+-	const Int side = sideOf( campaign ? campaign->getSide() : name );
++	const Int side = sideOf( campaign ? campaign->getPictureSide() : name );
+ 	const Int army = mod >= 0 ? armyOfSide( mod, side ) : -1;
+ 	return army >= 0 ? army : ThePlayerTemplateStore->getTemplateNumByName( SIDE_ARMIES[ side ] );
+ }
+@@ -375,6 +391,31 @@ static void findPictures( const Campaign &campaign, const AsciiString &path, con
+ 		art = map;
+ }
+ 
++/// NW: a region's mission says its title and its objectives in Campaign.ini.  The first stands under the title, as
++/// a retail mission's place does, and the rest are its goal
++static void sayNewWorld( const Mission &mission, MissionCard &card )
++{
++	card.title = TheGameText->fetch( mission.m_locationNameLabel );
++	UnicodeString rest;
++	Bool isFirst = TRUE;
++	for (Int i = 0; i < MAX_OBJECTIVE_LINES; ++i)
++	{
++		const AsciiString &label = mission.m_missionObjectivesLabel[ i ];
++		if (label.isEmpty() || label.startsWithNoCase( "GUI:Objectives" ))		// the load screen's heading over them
++			continue;
++		const UnicodeString objective = TheGameText->fetch( label );
++		if (isFirst)
++			card.line = missionGoal( objective );
++		else
++		{
++			rest.concat( objective );
++			rest.concat( u'\n' );
++		}
++		isFirst = FALSE;
++	}
++	card.goal = missionGoal( rest );
++}
++
+ static MissionCard missionCard( Campaign *campaign, Int index, Bool isWon )
+ {
+ 	const Mission *mission = missionAt( campaign, index );
+@@ -383,10 +424,12 @@ static MissionCard missionCard( Campaign *campaign, Int index, Bool isWon )
+ 	const AsciiString &map = mission->m_mapName;
+ 	const MissionLabels *labels = labelsOf( mapStem( map ) );
+ 	MissionCard card;
+-	card.side = sideOf( campaign->getSide() );
++	card.side = sideOf( campaign->getPictureSide() );
+ 	findPictures( *campaign, map, card.art, card.map );
+-	card.isNamed = labels || campaign->getMod() >= 0;
+-	if (labels)
++	card.isNamed = labels || campaign->getMod() >= 0 || campaign->isNewWorld();
++	if (campaign->isNewWorld())
++		sayNewWorld( *mission, card );
++	else if (labels)
+ 	{
+ 		missionOpening( TheGameText->fetch( labels->opening ), card.line, card.title );
+ 		if (labels->objective)
+@@ -537,6 +580,12 @@ struct CampaignGroup
+ static std::vector<CampaignGroup> groupsOf( Int source )
+ {
+ 	std::vector<CampaignGroup> groups;
++	if (s_actions->isNewWorld)
++	{
++		const CampaignGroup regions = { TheGameText->fetch( "GUI:NewWorld" ), newWorldCampaigns() };
++		groups.push_back( regions );
++		return groups;
++	}
+ 	if (source >= 0)
+ 	{
+ 		const CampaignGroup own = { TheGameText->fetch( "GUI:SPCampaign" ), modCampaigns( source ) };
+@@ -587,19 +636,32 @@ static void pressSeat( Int seat )
+ 	s_actions->lookAt( seat );
+ }
+ 
++/// NW: the campaign the page opens on when the pick is none of its own
++static AsciiString firstCampaign( void )
++{
++	return s_actions->isNewWorld && !newWorldCampaigns().empty() ? newWorldCampaigns().front()->m_name : AsciiString( CAMPAIGNS[ GROUP_ZERO_HOUR ][ SIDE_USA ] );
++}
++
++/// NW: a region stands on the New World page alone, and every other campaign on the rest
++static Bool isOfThisPage( const CoopPick &pick )
++{
++	const Campaign *campaign = TheCampaignManager->findCampaign( pick.campaign );
++	return ( campaign != NULL && campaign->isNewWorld() ) == ( s_actions->isNewWorld != FALSE );
++}
++
+ void missionsPageOpen( const MissionsActions &actions )
+ {
+ 	s_actions = &actions;
+ 	s_rowsPane = NULL;		// the last visit's
+ 	s_sources.assign( 1, -1 );
+-	for (Int mod = 0; mod < (Int)TheGlobalData->m_modNames.size(); ++mod)
++	for (Int mod = 0; !actions.isNewWorld && mod < (Int)TheGlobalData->m_modNames.size(); ++mod)
+ 		if (!modCampaigns( mod ).empty() || !playableGenerals( mod ).empty())
+ 			s_sources.push_back( mod );
+ 	CoopPick pick = s_pick;
+-	if (isChallenge( pick ) ? !isPlayable( TheChallengeGenerals->getGeneralsOf( shownSource() )[ pick.general ] ) : !missionsInstalled( pick.campaign.str() ))
++	if (!isOfThisPage( pick ) || ( isChallenge( pick ) ? !isPlayable( TheChallengeGenerals->getGeneralsOf( shownSource() )[ pick.general ] ) : !missionsInstalled( pick.campaign.str() ) ))
+ 	{
+ 		pick.kind = GameInfo::COOP_KIND_CAMPAIGN;
+-		pick.campaign = CAMPAIGNS[ GROUP_ZERO_HOUR ][ SIDE_USA ];
++		pick.campaign = firstCampaign();
+ 		pick.general = -1;
+ 	}
+ 	pick.mission = nextMission( pick.campaign );
+@@ -687,6 +749,8 @@ static void drawMedal( const OnlineBoard &board, Bool isDuel, Int side, Int diff
+ 
+ static UnicodeString campaignName( Campaign *campaign )
+ {
++	if (campaign->isNewWorld())
++		return TheGameText->fetch( campaign->m_campaignNameLabel );
+ 	return campaign->getMod() >= 0 ? modCampaignName( campaign ) : TheGameText->fetch( SIDE_WORDS[ sideOf( campaign->getSide() ) ] );
+ }
+ 
+@@ -696,7 +760,7 @@ static void drawCampaign( const OnlineBoard &board, Int tile, Real top, Real rig
+ 		MEDAL_IN = 12, PICKED_LIGHT = 70, ART_DARK = 51 };
+ 	static const Real EMBLEM_LINE = 0.42f;
+ 	Campaign *campaign = s_tiles[ tile ];
+-	const Int side = sideOf( campaign->getSide() );
++	const Int side = sideOf( campaign->getPictureSide() );
+ 	const IRegion2D at = board.at( 0, top, right, top + tall ), art = board.at( right - ART_WIDE, top, right, top + tall );
+ 	const Bool isPicked = campaign->m_name == s_pick.campaign, answers = s_facts.mayPick && !isPicked;
+ 	const Real middle = top + tall / 2, room = right - INDENT - 2 * MEDAL_IN - MEDAL;
+@@ -809,7 +873,7 @@ static void drawTracks( GameWindow *pane )
+ 		}
+ 		y += GROUP_GAP;
+ 	}
+-	const std::vector<Int> generals = playableGenerals( shownSource() );
++	const std::vector<Int> generals = s_actions->isNewWorld ? std::vector<Int>() : playableGenerals( shownSource() );
+ 	if (generals.empty())
+ 		return;
+ 	board.head( 0, y, GROUP_WORDS[ GROUP_CHALLENGE ] );
+@@ -897,7 +961,7 @@ static void drawRow( const OnlineBoard &board, const MissionCard &card, const Mi
+ 		drawLock( board, right - LOCK_IN, middle );
+ 	else if (row.win >= 0)
+ 	{
+-		drawMedal( board, card.portrait != NULL, sideOf( TheCampaignManager->findCampaign( s_pick.campaign )->getSide() ), row.win, right - MEDAL_IN, middle, MEDAL );
++		drawMedal( board, card.portrait != NULL, sideOf( TheCampaignManager->findCampaign( s_pick.campaign )->getPictureSide() ), row.win, right - MEDAL_IN, middle, MEDAL );
+ 		board.words( right - WORD_IN, middle, difficultyWord( row.win ), TEXT_HINT, UIStyle::INK, TRUE, HOME_RIGHT, WORD_ROOM );
+ 	}
+ 	else if (row.isWon)
+@@ -939,7 +1003,8 @@ static void drawRows( GameWindow *pane )
+ 	const Int open = s_actions->open( s_pick.campaign, progress.count );
+ 
+ 	const Bool isModStory = shownSource() >= 0 && !isChallenge( s_pick );
+-	const Real whose = board.capitals( 0, -HEAD_UP, isModStory ? RoomModName( shownSource() ) : TheGameText->fetch( GROUP_WORDS[ groupOf( s_pick ) ] ), UIStyle::ACTIVE )
++	const Real whose = board.capitals( 0, -HEAD_UP, isModStory ? RoomModName( shownSource() )
++		: TheGameText->fetch( s_actions->isNewWorld ? "GUI:NewWorld" : GROUP_WORDS[ groupOf( s_pick ) ] ), UIStyle::ACTIVE )
+ 		+ HEAD_GAP;
+ 	board.words( whose, -HEAD_UP, whoseMissions(), TEXT_HINT, UIStyle::INK, TRUE, HOME_LEFT, right - whose - COUNT_ROOM );
+ 	UnicodeString howFar;
+@@ -1093,7 +1158,9 @@ static void drawBar( GameWindow *pane )
+ 	const std::vector<UnicodeString> &goal = homeLines( card.goal, homeFont( TEXT_TAB ), homePx( right ), GOAL_LINES );
+ 	for (size_t i = 0; i < goal.size(); ++i)
+ 		board.words( 0, (Real)( ( card.isNumbered ? places.line : places.goal ) + i * GOAL_PITCH ), goal[ i ], TEXT_TAB, UIStyle::MUTED );
+-	drawDifficulty( board, places, right, campaign->isChallengeCampaign(), sideOf( campaign->getSide() ) );
++	drawDifficulty( board, places, right, campaign->isChallengeCampaign(), sideOf( campaign->getPictureSide() ) );
++	if (s_actions->isNewWorld)
++		return;		// one player's: no seats
+ 	const Real wide = board.head( 0, (Real)places.players, "GUI:Players" );
+ 	UnicodeString count;
+ 	count.format( u"%d / %d", isFull ? 2 : 1, (Int)COOP_SEATS );
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ModMissions.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ModMissions.cpp
+index a21c789075cdf7772ce06defc7d99a74c0a3c362..8de7436b8b0e612d4276cefa3b33266dff5166ba 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ModMissions.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ModMissions.cpp
+@@ -317,7 +317,7 @@ static const char *const SIDES[] = { "usa", "china", "gla" };
+ /// its place in SIDES, their count for a campaign of no side
+ static size_t sidePlace( const Campaign *campaign )
+ {
+-	const AsciiString side = campaign->getSide();
++	const AsciiString side = campaign->getPictureSide();
+ 	size_t place = 0;
+ 	while (place < ARRAY_SIZE( SIDES ) && side.compareNoCase( SIDES[ place ] ) != 0)
+ 		++place;
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/OnlineHead.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/OnlineHead.cpp
+index 51a0835b15549d0aac7ed0ab879642243467c8c6..e24df98477d7cc59312c84e41aa3102d168ad23c 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/OnlineHead.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/OnlineHead.cpp
+@@ -34,6 +34,7 @@
+ #include "GameClient/GameWindowManager.h"
+ #include "GameClient/GUICallbacks.h"
+ #include "GameClient/MessageBox.h"
++#include "GameClient/MissionsPage.h"
+ #include "GameClient/Mouse.h"
+ #include "GameClient/OnlineHead.h"
+ #include "GameClient/OnlineHome.h"
+@@ -181,6 +182,8 @@ static void addSoloTabs( void )
+ 	addTab( UIStyle::SOLO_TAB_HOME, "GUI:OnlineTabHome" );
+ 	addTab( UIStyle::SOLO_TAB_SKIRMISH, "GUI:Skirmish" );
+ 	addTab( UIStyle::SOLO_TAB_MISSIONS, "GUI:OnlineHubMissions" );
++	if (!newWorldCampaigns().empty())		// NW
++		addTab( UIStyle::SOLO_TAB_NEWWORLD, "GUI:NewWorld" );
+ 	addTab( UIStyle::SOLO_TAB_LAN, "GUI:SoloTabLan" );
+ 	addTab( UIStyle::SOLO_TAB_SAVED, "GUI:SoloTabSaved" );
+ }
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloHome.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloHome.cpp
+index cd4d83e6544a07c7310a924d074638e54394dd0f..0df962d000a71320387fcba28710bc6765560680 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloHome.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloHome.cpp
+@@ -158,6 +158,11 @@ static void goMissions( Int )
+ 	soloGo( UIStyle::SOLO_TAB_MISSIONS );
+ }
+ 
++static void goNewWorld( Int )		// NW
++{
++	soloGo( UIStyle::SOLO_TAB_NEWWORLD );
++}
++
+ static void goReplays( Int )
+ {
+ 	soloShowReplays();
+@@ -253,6 +258,11 @@ static WayOn readMissions( void )
+ 		way.age = (Int)time( NULL ) - record.getLastPlayed();
+ 	if (campaign == NULL)
+ 		return way;
++	if (campaign->isNewWorld() && !newWorldCampaigns().empty())		// NW: played on a page of its own
++	{
++		way.kind = TheGameText->fetch( "GUI:NewWorld" );
++		way.press = goNewWorld;
++	}
+ 	const Int count = missionCount( campaign ), next = min( MissionRecord::firstToWin( record.getBest( campaign->m_name ), count ), count - 1 );
+ 	if (!missionFace( campaign, next, way.title, way.art ))
+ 		way.title = CampaignShownName( campaign );
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloMissions.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloMissions.cpp
+index 995dc76b78cdf6c9d89b6e70dad43f85ac8d1c83..3e4a60cd94f699558c67ff6139bede381248f7e4 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloMissions.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloMissions.cpp
+@@ -92,7 +92,13 @@ static void drawUnderSeats( const OnlineBoard &board, Real right, Real top, Real
+ 	homeKey( board.pane, board.at( 0, key, right, key + KEY_TALL ), TheGameText->fetch( "GUI:SoloOpenOnLan" ), soloLanMission, 0, !TheGlobalData->m_noMultiplayer, HOME_TAB_TEXT );
+ }
+ 
+-static const MissionsActions ACTIONS = { won, openMissions, picked, lookAt, drawUnderSeats };
++static void drawNothing( const OnlineBoard &, Real, Real, Real )
++{
++	// a New World mission is one player's
++}
++
++static const MissionsActions ACTIONS = { won, openMissions, picked, lookAt, drawUnderSeats, FALSE };
++static const MissionsActions NEW_WORLD_ACTIONS = { won, openMissions, picked, lookAt, drawNothing, TRUE };		// NW
+ 
+ static void pressStart( Int )
+ {
+@@ -135,25 +141,36 @@ static void turn( Int lines )
+ 	missionsPageTurn( lines );
+ }
+ 
+-void SoloMissionsInit( WindowLayout *layout, void * )
++static void openPage( WindowLayout *layout, const MissionsActions &actions, const char *master, const char *parent, UIStyle::OnlineTab tab )
+ {
+ 	s_isStarted = FALSE;
+ 	s_record = NEW MissionRecord;
+ 	s_name = OnlineNickBytes( SkirmishPreferences().getUserName() );
+ 	s_face = homeArmyPicture( soloLastArmy() );
+ 	followRecord();
+-	missionsPageOpen( ACTIONS );
++	missionsPageOpen( actions );
+ 
+ 	SoloPage page = {};
+-	page.master = "SoloMissions.wnd";
+-	page.parent = "SoloMissionsParent";
+-	page.tab = UIStyle::SOLO_TAB_MISSIONS;
++	page.master = master;
++	page.parent = parent;
++	page.tab = tab;
+ 	page.draw = drawPage;
+ 	page.wheel = turn;
+ 	page.busy = isWaiting;
+ 	soloOpen( layout, page );
+ }
+ 
++void SoloMissionsInit( WindowLayout *layout, void * )
++{
++	openPage( layout, ACTIONS, "SoloMissions.wnd", "SoloMissionsParent", UIStyle::SOLO_TAB_MISSIONS );
++}
++
++/// NW: the same page with the New World regions alone
++void SoloNewWorldInit( WindowLayout *layout, void * )
++{
++	openPage( layout, NEW_WORLD_ACTIONS, "SoloNewWorld.wnd", "SoloNewWorldParent", UIStyle::SOLO_TAB_NEWWORLD );
++}
++
+ void SoloMissionsUpdate( WindowLayout *layout, void * )
+ {
+ 	if (!s_isStarted)
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloShell.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloShell.cpp
+index cd7262f9808e92d0191d75f9a4fe6760cff6932c..00e1cba39ddc7f4ef9f5324da87ada49516e1769 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloShell.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/SoloShell.cpp
+@@ -18,7 +18,7 @@
+ 
+ // FILE: SoloShell.cpp ////////////////////////////////////////////////////////////////////////////
+ //
+-// What the offline game's five pages share.  See SoloShell.h.
++// What the offline game's pages share.  See SoloShell.h.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////
+ 
+ #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/UIStyle.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/UIStyle.cpp
+index eb0cbbb99e89f0528d11d388ee1c17c6809a846c..477e7bbce301d65e8ae43ee6f7e4e2a2aaeb74a1 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/UIStyle.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/GUI/UIStyle.cpp
+@@ -1190,11 +1190,11 @@ UnicodeString onlineServerLine( void )
+ 	return place;
+ }
+ 
+-static const char *const TAB_WINDOW[ ONLINE_TAB_COUNT ] = { "TabHome", "TabCustom", NULL, "TabLadder", NULL, "TabSkins", NULL, NULL, NULL, NULL, NULL, NULL };
++static const char *const TAB_WINDOW[ ONLINE_TAB_COUNT ] = { "TabHome", "TabCustom", NULL, "TabLadder", NULL, "TabSkins", NULL, NULL, NULL, NULL, NULL, NULL, NULL };
+ // either Home is at the stack's foot, reached by popping
+ static const char *const TAB_SCREEN[ ONLINE_TAB_COUNT ] = { NULL, "Menus/WOLCustomLobby.wnd", "Menus/WOLMissionsScreen.wnd", "Menus/WOLLadderScreen.wnd",
+ 	"Menus/WOLProfileScreen.wnd", "Menus/WOLLadderScreen.wnd", "Menus/WOLProfileScreen.wnd",
+-	NULL, "Menus/SkirmishGameOptionsMenu.wnd", "Menus/SoloMissions.wnd", "Menus/LanLobbyMenu.wnd", "Menus/SaveLoad.wnd" };
++	NULL, "Menus/SkirmishGameOptionsMenu.wnd", "Menus/SoloMissions.wnd", "Menus/SoloNewWorld.wnd", "Menus/LanLobbyMenu.wnd", "Menus/SaveLoad.wnd" };
+ 
+ static GameWindow *s_pageParent = NULL;
+ static GameWindow *s_tabs[ ONLINE_TAB_COUNT ];
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/InGameUI.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/InGameUI.cpp
+index 2dd49b20036a5ea5ce2cc30f368ee2a742ec2421..18927943ab3d08f716698163b0d8ac3d95b8efe2 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/InGameUI.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/InGameUI.cpp
+@@ -411,6 +411,8 @@ static const Player *s_incomePlayer = NULL;
+ static Int s_incomeShown = -1;			///< the figure drawIncomeReadout puts beside the money
+ static Int s_incomeModeShown = 0;		///< and how, INCOME_READOUT_OFF for not at all
+ static DisplayString *s_incomeText = NULL;	///< its words, made on first use
++static Int s_researchShown = -1;		///< NW: the research points drawResearchReadout writes, -1 for no readout
++static DisplayString *s_researchText = NULL;
+ 
+ /// the income a second or a minute for `player` (NULL: none, which also forgets the readings), and in
+ /// `mode` which of the two, INCOME_READOUT_OFF when the option is off
+@@ -3750,6 +3752,7 @@ void InGameUI::update( void )
+ 		s_incomeShown = incomeReadoutRate( TheControlBar->isObserverControlBarOn() ? NULL : moneyPlayer, &s_incomeModeShown );
+ 		if( unlimited )
+ 			s_incomeModeShown = INCOME_READOUT_OFF;
++		s_researchShown = TheUpgradeCenter->usesResearchPoints() ? moneyPlayer->getResearchPoints() : -1;		// NW
+ 		if( m_lastMoneyDisplayed != currentMoney )
+ 		{
+ 			UnicodeString buffer;
+@@ -3779,6 +3782,7 @@ void InGameUI::update( void )
+ 		powerWin->winHide(TRUE);
+ 		m_moneyShownPlayer = NULL;
+ 		s_incomeModeShown = INCOME_READOUT_OFF;
++		s_researchShown = -1;
+ 	}
+ 	
+ 	// Update the floating Text;
+@@ -9079,17 +9083,11 @@ void InGameUI::disregardDrawable( Drawable *draw )
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+-/** The IncomeReadout option's figure, "+2,400/min", on a readout plate of the side's own at the money
+-	* box's right end: over the box's top edge on a bar along the bottom of the screen, under its foot
+-	* where the box stands at the top.  Its own plate and not the box's text, because the
+-	* box is sized for the money: at 1920x1080 the Reforged bar's glass is about 151 pixels and
+-	* "$ 15,400" already takes 100 of them, so "+2,400/min" beside it never fitted. */
++/** A figure on a readout plate of its own at the money box's right end, row plates away from the box. */
+ //-------------------------------------------------------------------------------------------------
+ static Int hudReadoutFrame( void );
+-static void drawIncomeReadout( void )
++static void drawMoneyPlate( DisplayString **words, const UnicodeString &text, Int row, Color color )
+ {
+-	if( s_incomeModeShown != INCOME_READOUT_PER_SECOND && s_incomeModeShown != INCOME_READOUT_PER_MINUTE )
+-		return;
+ 	if( TheGameLogic == NULL || !TheGameLogic->isInGame() || TheGameLogic->isInShellGame() )
+ 		return;
+ 	static const NameKeyType moneyKey = NAMEKEY( "ControlBar.wnd:MoneyDisplay" );
+@@ -9100,19 +9098,15 @@ static void drawIncomeReadout( void )
+ 	if( money == NULL )
+ 		return;
+ 
+-	UnicodeString text;
+-	text.format( TheGameText->fetch( s_incomeModeShown == INCOME_READOUT_PER_MINUTE ? "GUI:IncomeReadoutMinute" : "GUI:IncomeReadoutSecond" ),
+-							 s_incomeShown );
+-	text = groupThousands( text );
+-	if( s_incomeText == NULL )
+-		s_incomeText = TheDisplayStringManager->newDisplayString();
++	if( *words == NULL )
++		*words = TheDisplayStringManager->newDisplayString();
+ 	GameFont *font = TheFontLibrary->getFont( "Arial", max( REAL_TO_INT( 9.0f * TheDisplay->getHeight() / 1080.0f ), 7 ), TRUE );
+-	if( s_incomeText->getFont() != font )
+-		s_incomeText->setFont( font );
+-	if( s_incomeText->getText().compare( text ) != 0 )
+-		s_incomeText->setText( text );
++	if( (*words)->getFont() != font )
++		(*words)->setFont( font );
++	if( (*words)->getText().compare( text ) != 0 )
++		(*words)->setText( text );
+ 	Int textW = 0, textH = 0;
+-	s_incomeText->getSize( &textW, &textH );
++	(*words)->getSize( &textW, &textH );
+ 
+ 	Int x, y, w, h;
+ 	money->winGetScreenPosition( &x, &y );
+@@ -9125,10 +9119,42 @@ static void drawIncomeReadout( void )
+ 	IRegion2D cell;
+ 	cell.lo.x = x;
+ 	cell.hi.x = x + w;
+-	cell.lo.y = above ? y - air - tall : y + h + air;
++	cell.lo.y = above ? y - air - tall * ( row + 1 ) : y + h + air + tall * row;
+ 	cell.hi.y = cell.lo.y + tall;
+-	HudReadout_draw( s_incomeText, cell, above ? HUD_READOUT_BOTTOM_RIGHT : HUD_READOUT_TOP_RIGHT,
+-									 GameMakeColor( 120, 230, 90, 255 ), hudCellStyle().plate );
++	HudReadout_draw( *words, cell, above ? HUD_READOUT_BOTTOM_RIGHT : HUD_READOUT_TOP_RIGHT, color, hudCellStyle().plate );
++}
++
++static Bool incomeReadoutOn( void )
++{
++	return s_incomeModeShown == INCOME_READOUT_PER_SECOND || s_incomeModeShown == INCOME_READOUT_PER_MINUTE;
++}
++
++/** NW: the research points, over the income's plate where that one is on.  Only where the game's data
++	* prices something in them (s_researchShown). */
++static void drawResearchReadout( void )
++{
++	if( s_researchShown < 0 )
++		return;
++	UnicodeString text;
++	text.format( TheGameText->fetch( "GUI:ResearchReadout" ), s_researchShown );
++	drawMoneyPlate( &s_researchText, groupThousands( text ), incomeReadoutOn() ? 1 : 0, GameMakeColor( 120, 200, 255, 255 ) );
++}
++
++//-------------------------------------------------------------------------------------------------
++/** The IncomeReadout option's figure, "+2,400/min", on a readout plate of the side's own at the money
++	* box's right end: over the box's top edge on a bar along the bottom of the screen, under its foot
++	* where the box stands at the top.  Its own plate and not the box's text, because the
++	* box is sized for the money: at 1920x1080 the Reforged bar's glass is about 151 pixels and
++	* "$ 15,400" already takes 100 of them, so "+2,400/min" beside it never fitted. */
++//-------------------------------------------------------------------------------------------------
++static void drawIncomeReadout( void )
++{
++	if( !incomeReadoutOn() )
++		return;
++	UnicodeString text;
++	text.format( TheGameText->fetch( s_incomeModeShown == INCOME_READOUT_PER_MINUTE ? "GUI:IncomeReadoutMinute" : "GUI:IncomeReadoutSecond" ),
++							 s_incomeShown );
++	drawMoneyPlate( &s_incomeText, groupThousands( text ), 0, GameMakeColor( 120, 230, 90, 255 ) );
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+@@ -9246,6 +9272,14 @@ Bool CutsceneSkip_available( void )
+ 		&& TheDisplay != NULL && TheDisplay->isLetterBoxed() && !TheDisplay->isMoviePlaying();
+ }
+ 
++Bool WaveCall_available( void )
++{
++	return TheGameLogic != NULL && TheGameLogic->isInGame() && TheGameLogic->getGameMode() == GAME_SINGLE_PLAYER
++		&& !TheGameLogic->isInReplayGame() && TheNetwork == NULL && !TheGameLogic->isGamePaused()
++		&& TheInGameUI != NULL && TheInGameUI->getInputEnabled() && !TheInGameUI->isQuitMenuVisible()
++		&& TheScriptEngine != NULL && TheScriptEngine->findNextWaveTimer() != 0;
++}
++
+ void CutsceneSkip_start( void )
+ {
+ 	if (s_cutsceneSkipping || !CutsceneSkip_available())
+@@ -9310,6 +9344,7 @@ void InGameUI::postDraw( void )
+ 	m_hudCellDrawnPass = m_hudCellPass;
+ 	drawCutsceneSkipHint();
+ 	drawIncomeReadout();
++	drawResearchReadout();
+ 	drawRadarAlarmPointers();
+ 	drawProductionList();
+ 	drawClassicMessages();
+@@ -11122,12 +11157,12 @@ FloatingTextData *InGameUI::addFloatingText(const UnicodeString& text,const Coor
+ 	* killer is only ever seen by his own side.  Money made is in its owner's colour, as retail's was,
+ 	* so a team game says whose truck that was, and money taken is red whoever lost it. */
+ //-------------------------------------------------------------------------------------------------
+-void InGameUI::addMoneyText( Int amount, const Coord3D *pos, const Player *owner )
++void InGameUI::addMoneyText( Int amount, const Coord3D *pos, const Player *owner, const char *gainLabel )
+ {
+ 	if( LogicThread::defersEffects() )
+ 	{
+ 		const Coord3D at = *pos;
+-		LogicThread::callAfterTick( [=]() { addMoneyText( amount, &at, owner ); } );
++		LogicThread::callAfterTick( [=]() { addMoneyText( amount, &at, owner, gainLabel ); } );
+ 		return;
+ 	}
+ 	const Player *local = ThePlayerList->getLocalPlayer();
+@@ -11141,7 +11176,7 @@ void InGameUI::addMoneyText( Int amount, const Coord3D *pos, const Player *owner
+ 	const Color color = amount > 0 ? UIStyle::readable( clientPlayerColor( owner ) ) : LOSS_RED;
+ 
+ 	UnicodeString text;
+-	text.format( TheGameText->fetch( amount > 0 ? "GUI:AddCash" : "GUI:LoseCash" ), amount > 0 ? amount : -amount );
++	text.format( TheGameText->fetch( amount > 0 ? gainLabel : "GUI:LoseCash" ), amount > 0 ? amount : -amount );
+ 	addFloatingText( text, pos, color );
+ }
+ 
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/MessageStream/WindowXlat.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/MessageStream/WindowXlat.cpp
+index f2fc472edced0e5f61cfdd8459be7d6ad94bd50e..1d79269d4a0fec0b98d659062604b4e792b851c0 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/MessageStream/WindowXlat.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/MessageStream/WindowXlat.cpp
+@@ -457,6 +457,16 @@ GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage
+ 				returnCode = WIN_INPUT_USED;
+ 			}
+ 
++			// Space while a NewWorld mission counts down to a wave sends that wave now; press and release are both taken
++			if(returnCode != WIN_INPUT_USED
++				&& (key == KEY_SPACE)
++				&& WaveCall_available() )
++			{
++				if( BitTest( state, KEY_STATE_UP ) )
++					TheMessageStream->appendMessage( GameMessage::MSG_CALL_NEXT_WAVE );
++				returnCode = WIN_INPUT_USED;
++			}
++
+ 			// With input disabled - a scripted camera scene - swallow every key but Escape.  This
+ 			// read the other way round: it ate Escape, the one key meant to get through, and let
+ 			// everything else past to move the camera out from under the scene.
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameClient/System/CampaignManager.cpp b/GeneralsMD/Code/GameEngine/Source/GameClient/System/CampaignManager.cpp
+index b212341b017f87b1ea967c27e27a333b43980d16..56f9a0891b37ada5d17a5d17dca84775f6b14458 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameClient/System/CampaignManager.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameClient/System/CampaignManager.cpp
+@@ -368,6 +368,18 @@ Campaign *CampaignManager::findTrack( const AsciiString &track )
+ 	return NULL;
+ }
+ 
++//-----------------------------------------------------------------------------
++AsciiString Campaign::getPictureSide( void ) const
++{
++	return isNewWorld() ? m_playerFactionName : getSide();
++}
++
++//-----------------------------------------------------------------------------
++Bool Campaign::isNewWorld( void ) const
++{
++	return m_name.startsWith( "nw_" );
++}
++
+ //-----------------------------------------------------------------------------
+ Campaign *CampaignManager::getCurrentCampaign( void )
+ {
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
+index 6b50bdef2d6776cdb95ceee05e5f63e5ca5893e6..abb5a2008266a45920ee7917cd0e5288f6924ff9 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp
+@@ -95,6 +95,7 @@
+ #include "GameLogic/ExperienceTracker.h"				// ... and whether one did anything before it died
+ #include "GameLogic/Module/CollideModule.h"	// ... and the collide that takes a vehicle by touching it
+ #include "GameLogic/Module/ContainModule.h"
++#include "GameLogic/Module/HackInternetAIUpdate.h"	// NW: what a scientist earns, asked of its template
+ #include "GameLogic/Module/OpenContain.h"			// a seat's own shoot-out flag, asked before a rider exists
+ #include "GameLogic/Module/TransportContain.h"	// ... and a template's hold, before one exists
+ #include "GameLogic/Module/OverlordContain.h"	// ... and the turret an Avenger is born carrying
+@@ -5782,6 +5783,21 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
+ 		TheScriptEngine->AppendDebugMessage( msg, false);
+ 		return;
+ 	}
++
++	// NW: a script names one tier, and what it gets is the next one to buy: the tier before while that is
++	// missing, the tier after once this one is owned.  Counted, so a chain that names itself ends too.
++	for( Int step = 0; step < 16; ++step )
++	{
++		const UpgradeTemplate *instead = curUpgrade->getRequiredUpgrade();
++		if( instead == NULL || instead->getUpgradeType() != UPGRADE_TYPE_PLAYER || m_player->hasUpgradeComplete( instead ) )
++		{
++			const CommandButton *next = m_player->hasUpgradeComplete( curUpgrade ) ? TheCommandStore->findNextLevelOf( curUpgrade ) : NULL;
++			instead = next != NULL ? next->getUpgradeTemplate() : NULL;
++		}
++		if( instead == NULL || instead->getUpgradeType() != UPGRADE_TYPE_PLAYER )
++			break;
++		curUpgrade = instead;
++	}
+  	if (curUpgrade->getUpgradeType()==UPGRADE_TYPE_OBJECT) {
+ 		AsciiString msg = "Player build upgrade: Upgrade ";
+ 		msg.concat(upgrade);
+@@ -5834,7 +5850,7 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
+ 			for( Int j = 0; j < MAX_COMMANDS_PER_SET; j++ )
+ 			{
+ 				//Get the command button.
+-				const CommandButton *commandButton = commandSet->getCommandButton(j);
++				const CommandButton *commandButton = commandSet->getCommandButton( j, factory );		// NW: the tier it stands at
+ 				if (commandButton==NULL) continue;
+ 				if (commandButton->getName().isEmpty() )	continue;	
+ 				if (commandButton->getUpgradeTemplate() == NULL )	continue;	
+@@ -14651,6 +14667,7 @@ void AIPlayer::doSpending( void )
+ 		trainFavoured();
+ 	const Int target = bankTarget();
+ 	const Bool overTarget = bank > target;
++	trainResearchers();		// NW
+ 	buyUpgradesForArmy( overTarget );
+ 	if( !overTarget )
+ 	{
+@@ -14720,6 +14737,103 @@ static Bool showsUpgrade( const ThingTemplate *tmpl, const UpgradeTemplate *upgr
+ 	return FALSE;
+ }
+ 
++/** NW: the scientists the computer keeps at each research center, half of what the building holds. */
++static const Int AI_RESEARCHERS_PER_CENTER = 5;
++
++/// NW: the research points a unit of this template earns an update, 0 for any other
++static Int researchAmountOf( const ThingTemplate *tmpl )
++{
++	const ModuleInfo &modules = tmpl->getBehaviorModuleInfo();
++	for( Int m = 0; m < modules.getCount(); ++m )
++		if( modules.getNthName( m ) == "HackInternetAIUpdate" )
++			return ( (const HackInternetAIUpdateModuleData *)modules.getNthData( m ) )->m_researchAmount;
++	return 0;
++}
++
++/// NW: a finished building that holds scientists and sells something for the points they earn
++static Bool isResearchCenter( const Object *obj )
++{
++	static const NameKeyType containKey = NAMEKEY( "InternetHackContain" );
++	if( !obj->isKindOf( KINDOF_STRUCTURE ) || obj->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) || obj->findUpdateModule( containKey ) == NULL )
++		return FALSE;
++	const CommandSet *commandSet = TheCommandStore->findCommandSet( obj->getCommandSetString() );
++	for( Int i = 0; commandSet && i < MAX_COMMANDS_PER_SET; ++i )
++	{
++		const CommandButton *button = commandSet->getCommandButton( i, obj );
++		if( button && button->getUpgradeTemplate() && button->getUpgradeTemplate()->getResearchCost() > 0 )
++			return TRUE;
++	}
++	return FALSE;
++}
++
++/** NW: scientists are the only source of research points, and no money unit to the rules above: they fight
++	* nothing and earn no cash.  The idle ones walk into a center with room, and one more is trained while
++	* the centers have fewer than their number, through the purchase queue like everything else. */
++void AIPlayer::trainResearchers( void )
++{
++	if( !TheUpgradeCenter->usesResearchPoints() )
++		return;
++
++	std::vector<Object *> owned;
++	m_player->iterateObjects( collectOwned, &owned );
++	std::vector<Object *> centers;
++	std::vector<Object *> idle;
++	Int staff = 0;
++	for( size_t o = 0; o < owned.size(); ++o )
++	{
++		Object *obj = owned[ o ];
++		if( obj->isEffectivelyDead() )
++			continue;
++		if( isResearchCenter( obj ) )
++			centers.push_back( obj );
++		else if( researchAmountOf( obj->getTemplate() ) > 0 )
++		{
++			++staff;
++			if( !obj->isContained() && obj->getAI() && obj->getAI()->isIdle() )
++				idle.push_back( obj );
++		}
++	}
++	if( centers.empty() )
++		return;
++
++	for( size_t s = 0; s < idle.size(); ++s )
++		for( size_t c = 0; c < centers.size(); ++c )
++			if( centers[ c ]->getContain() && centers[ c ]->getContain()->isValidContainerFor( idle[ s ], TRUE ) )
++			{
++				idle[ s ]->getAI()->aiEnter( centers[ c ], CMD_FROM_AI );
++				break;
++			}
++
++	if( staff >= AI_RESEARCHERS_PER_CENTER * (Int)centers.size() )
++		return;
++	std::vector<Object *> factories;
++	m_player->iterateObjects( collectFactories, &factories );
++	ProductionUpdateInterface *trainer = NULL;
++	const ThingTemplate *scientist = NULL;
++	for( size_t f = 0; f < factories.size(); ++f )
++	{
++		const CommandSet *commandSet = TheCommandStore->findCommandSet( factories[ f ]->getCommandSetString() );
++		ProductionUpdateInterface *pu = factories[ f ]->getProductionUpdateInterface();
++		for( Int i = 0; commandSet && i < MAX_COMMANDS_PER_SET; ++i )
++		{
++			const CommandButton *button = commandSet->getCommandButton( i );
++			if( button == NULL || button->getCommandType() != GUI_COMMAND_UNIT_BUILD || button->getThingTemplate() == NULL ||
++					researchAmountOf( button->getThingTemplate() ) == 0 )
++				continue;
++			if( pu->countUnitTypeInQueue( button->getThingTemplate() ) > 0 )
++				return;		// one on order at a time
++			if( m_player->canBuild( button->getThingTemplate() ) && ( trainer == NULL || pu->getProductionCount() < trainer->getProductionCount() ) )
++			{
++				trainer = pu;
++				scientist = button->getThingTemplate();
++			}
++		}
++	}
++	if( trainer && buyUnit( trainer, scientist, AIBUY_ECONOMY, MONEY_UNIT_BID ) )
++		DEBUG_LOG(("AI RESEARCH frame %d player %d trains '%s', %d at %d centers, %d points in hand\n", TheGameLogic->getFrame(),
++			m_player->getPlayerIndex(), scientist->getName().str(), staff, (Int)centers.size(), m_player->getResearchPoints()));
++}
++
+ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
+ {
+ 	const AIDifficultyProfile *profile = getSkillProfile();
+@@ -14744,11 +14858,12 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
+ 		const UnsignedInt queued = (*f)->getProductionUpdateInterface()->getProductionCount();
+ 		for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
+ 		{
+-			const CommandButton *button = commandSet->getCommandButton( i );
++			const CommandButton *button = commandSet->getCommandButton( i, *f );		// NW: the tier it stands at
+ 			if( button == NULL || button->getCommandType() != GUI_COMMAND_PLAYER_UPGRADE || button->getUpgradeTemplate() == NULL )
+ 				continue;
+ 			const UpgradeTemplate *upgrade = button->getUpgradeTemplate();
+-			if( m_player->hasUpgradeComplete( upgrade ) || m_player->hasUpgradeInProduction( upgrade ) )
++			if( m_player->hasUpgradeComplete( upgrade ) || m_player->hasUpgradeInProduction( upgrade ) ||
++					!TheUpgradeCenter->isUnlocked( m_player, *f, upgrade ) )		// NW
+ 				continue;
+ 			Bool sciences = TRUE;
+ 			for( size_t s = 0; s < button->getScienceVec().size(); ++s )
+@@ -14769,6 +14884,27 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
+ 		}
+ 	}
+ 
++	// NW: what is priced in research points has a purse of its own that buys nothing else, so it stays out
++	// of the weighing against the army's money below: the cheapest one in reach goes on order each pass
++	Int research = -1;
++	for( size_t u = 0; u < upgrades.size(); ++u )
++	{
++		const Int price = upgrades[ u ]->getResearchCost();
++		if( price > 0 && price <= m_player->getResearchPoints() && ( research < 0 || price < upgrades[ research ]->getResearchCost() ) &&
++				where[ u ]->getProductionUpdateInterface()->canQueueUpgrade( upgrades[ u ] ) == CANMAKE_OK )
++			research = (Int)u;
++	}
++	if( research >= 0 && where[ research ]->getProductionUpdateInterface()->queueUpgrade( upgrades[ research ] ) )
++		DEBUG_LOG(("AI UPGRADE frame %d player %d queues '%s' at '%s' for %d research points, %d left\n",
++			now, m_player->getPlayerIndex(), upgrades[ research ]->getUpgradeName().str(), where[ research ]->getTemplate()->getName().str(),
++			upgrades[ research ]->getResearchCost(), m_player->getResearchPoints()));
++	for( size_t u = upgrades.size(); u-- > 0; )
++		if( upgrades[ u ]->getResearchCost() > 0 )
++		{
++			upgrades.erase( upgrades.begin() + u );
++			where.erase( where.begin() + u );
++		}
++
+ 	// A silo whose missile is silenced is only where China buys Uranium Shells, Nuclear Tanks and
+ 	// Neutron Shells, so it goes up when one of them is worth buying: while none stands or is asked
+ 	// for, its upgrades are weighed with the rest at the silo's price on top, with no building to
+@@ -14785,10 +14921,14 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
+ 	for( Int i = 0; siloSet && i < MAX_COMMANDS_PER_SET; ++i )
+ 	{
+ 		const CommandButton *button = siloSet->getCommandButton( i );
++		if( button != NULL )		// NW: no silo stands yet, so by what the player owns
++			button = button->getLevelFor( m_player, NULL );
+ 		if( button == NULL || button->getCommandType() != GUI_COMMAND_PLAYER_UPGRADE || button->getUpgradeTemplate() == NULL )
+ 			continue;
+ 		const UpgradeTemplate *upgrade = button->getUpgradeTemplate();
+ 		if( m_player->hasUpgradeComplete( upgrade ) || m_player->hasUpgradeInProduction( upgrade ) ||
++				upgrade->getResearchCost() > 0 ||		// NW: no silo goes up for one the money does not buy
++				!TheUpgradeCenter->isUnlocked( m_player, NULL, upgrade ) ||		// NW
+ 				std::find( upgrades.begin(), upgrades.end(), upgrade ) != upgrades.end() ||
+ 				( TheGameLogic->isProRules() && ProRulesBanUpgrade( upgrade->getUpgradeName() ) ) )
+ 			continue;
+@@ -14847,8 +14987,10 @@ void AIPlayer::buyUpgradesForArmy( Bool overTarget )
+ 		// ones it does not half, so its infantry, armour or air upgrades come first
+ 		const Real liking = tasted && fights ? unitTaste( taste, tmpl ) : 0.0f;
+ 		value *= liking > 0.0f ? PERSONA_UPGRADE_LIKED : liking < 0.0f ? PERSONA_UPGRADE_DISLIKED : 1.0f;
++		// NW: a salvage upgrade has no module on anything; it is worth what drives over the wrecks
++		const Bool salvages = obj->isKindOf( KINDOF_WEAPON_SALVAGER ) || obj->isKindOf( KINDOF_ARMOR_SALVAGER );
+ 		for( size_t u = 0; u < upgrades.size(); ++u )
+-			if( obj->affectedByUpgrade( upgrades[ u ] ) || ( tasted && showsUpgrade( tmpl, upgrades[ u ] ) ) )
++			if( obj->affectedByUpgrade( upgrades[ u ] ) || ( salvages && upgrades[ u ]->getSalvageLevel() > 0 ) || ( tasted && showsUpgrade( tmpl, upgrades[ u ] ) ) )
+ 			{
+ 				covered[ u ] += value;
+ 				if( liking > 0.0f )
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Behavior/CountermeasuresBehavior.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Behavior/CountermeasuresBehavior.cpp
+index e0842b7c39fed13c33a5631d2bbba1c160051af4..864144ecddd0573dc8a1f95d7d03b1a54020a81c 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Behavior/CountermeasuresBehavior.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Behavior/CountermeasuresBehavior.cpp
+@@ -37,6 +37,7 @@
+ #include "Common/INI.h"
+ #include "Common/Player.h"
+ #include "Common/ThingFactory.h"
++#include "Common/Upgrade.h"
+ #include "Common/Xfer.h"
+ #include "GameClient/ParticleSys.h"
+ #include "GameClient/Anim2D.h"
+@@ -308,6 +309,15 @@ void CountermeasuresBehavior::reloadCountermeasures()
+ {
+ 	const CountermeasuresBehaviorModuleData *data = getCountermeasuresBehaviorModuleData();
+ 	m_availableCountermeasures = data->m_numberOfVolleys * data->m_volleySize;
++	if( data->m_extraFlaresUpgrade.isNotEmpty() )
++	{
++		const UpgradeTemplate *extra = TheUpgradeCenter->findUpgrade( data->m_extraFlaresUpgrade );
++		const Player *owner = getObject()->getControllingPlayer();
++		if( extra != NULL && owner != NULL && owner->hasUpgradeComplete( extra ) )
++			m_availableCountermeasures += data->m_extraFlares;
++	}
++	// NW: and what a UnitModifier line's Flares makes of the load
++	m_availableCountermeasures = UnitModifier_applyUp( m_availableCountermeasures, getObject()->getUnitModifier().m_change[ UNITMOD_FLARES ] );
+ 	m_reloadFrame = 0;
+ }
+  
+@@ -320,6 +330,10 @@ void CountermeasuresBehavior::launchVolley()
+ 	Real volleySize = (Real)data->m_volleySize;
+ 	for( int i = 0; i < data->m_volleySize; i++ )
+ 	{
++		// extra flares need not fill the last volley, and the count is unsigned
++		if( m_availableCountermeasures == 0 )
++			break;
++
+ 		//Each flare in a volley will calculate a different vector to fly out. We have a +/- angle to 
+ 		//spread out equally. With only one flare, it'll come straight out the back. Two flares will
+ 		//launch at the extreme positive and negative angle. Three flares will launch at extreme angles
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Body/UndeadBody.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Body/UndeadBody.cpp
+index 813ed21a3cb376365cb29889bbd5c086ccd4d2fd..6bae70b8fe18ed52f0ab325f02760d7989aa9c28 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Body/UndeadBody.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Body/UndeadBody.cpp
+@@ -139,7 +139,7 @@ void UndeadBody::startSecondLife(DamageInfo *damageInfo)
+ 	m_isSecondLife = TRUE;
+ 
+ 	// Modify ActiveBody's max health and initial health
+-	setMaxHealth(data->m_secondLifeMaxHealth * getObject()->getHandicapHealthFactor(), FULLY_HEAL);
++	setMaxHealth(data->m_secondLifeMaxHealth * getObject()->getHandicapHealthFactor() * getObject()->getUnitModifier().factor( UNITMOD_HEALTH ), FULLY_HEAL);
+ 
+ 	// Set Armor set flag to use second life armor
+ 	setArmorSetFlag(ARMORSET_SECOND_LIFE);
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp
+index ecb573a09ad7a8a22fc47c04ff3abd45b22d40d9..2469038650c429ddf87439f70903ca2792d391a9 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp
+@@ -40,6 +40,7 @@
+ #include "Common/RandomValue.h"
+ #include "Common/Player.h"
+ #include "Common/ThingTemplate.h"
++#include "Common/Upgrade.h"
+ #include "Common/Xfer.h"
+ #include "GameClient/GameText.h"
+ #include "GameClient/InGameUI.h"
+@@ -137,7 +138,8 @@ Bool SalvageCrateCollide::eligibleForWeaponSet( Object *other )
+ 	if( other->testWeaponSetFlag(WEAPONSET_CRATEUPGRADE_TWO) )
+ 		return FALSE;
+ 
+-	return TRUE;
++	// NW: how far his salvage upgrades let him take it
++	return TheUpgradeCenter->getSalvageLimit( other->getControllingPlayer() ) >= ( other->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_ONE ) ? 2 : 1 );
+ }
+ 
+ // ------------------------------------------------------------------------------------------------
+@@ -152,7 +154,8 @@ Bool SalvageCrateCollide::eligibleForArmorSet( Object *other )
+ 	if( other->testArmorSetFlag(ARMORSET_CRATE_UPGRADE_TWO) )
+ 		return FALSE;
+ 
+-	return TRUE;
++	// NW: as the weapon's
++	return TheUpgradeCenter->getSalvageLimit( other->getControllingPlayer() ) >= ( other->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_ONE ) ? 2 : 1 );
+ }
+ 
+ // ------------------------------------------------------------------------------------------------
+@@ -169,7 +172,8 @@ Bool SalvageCrateCollide::eligibleForLevel( Object *other )
+ 	if( !other->getExperienceTracker()->isTrainable() )
+ 		return FALSE;
+ 
+-	return TRUE;
++	// NW: the rank a fully fitted salvager may take off a wreck is the third and last step
++	return TheUpgradeCenter->getSalvageLimit( other->getControllingPlayer() ) >= 3;
+ }
+ 
+ // ------------------------------------------------------------------------------------------------
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Locomotor.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Locomotor.cpp
+index 1e7dc9b60b143d22347aae6d9a6887101c5355f7..dcb74e8c67b79c894d810e02830258eb10a2ea2d 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Locomotor.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Locomotor.cpp
+@@ -835,6 +835,7 @@ Locomotor::Locomotor(const LocomotorTemplate* tmpl)
+ 	m_driveAccelY = 0.0f;
+ 	m_driveSpeed = 0.0f;
+ 	m_driveFrame = 0;
++	m_speedChange = 0;
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+@@ -870,6 +871,7 @@ Locomotor::Locomotor(const Locomotor& that)
+ 	m_driveAccelY = that.m_driveAccelY;
+ 	m_driveSpeed = that.m_driveSpeed;
+ 	m_driveFrame = that.m_driveFrame;
++	m_speedChange = that.m_speedChange;
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+@@ -898,6 +900,7 @@ Locomotor& Locomotor::operator=(const Locomotor& that)
+ 		m_driveAccelY = that.m_driveAccelY;
+ 		m_driveSpeed = that.m_driveSpeed;
+ 		m_driveFrame = that.m_driveFrame;
++		m_speedChange = that.m_speedChange;
+ 	}
+ 	return *this;
+ }
+@@ -1001,14 +1004,16 @@ void Locomotor::startMove(void)
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+-Real Locomotor::getMaxSpeedForCondition(BodyDamageType condition) const
++Real Locomotor::getTemplateSpeed( Bool healthy ) const
+ {
+-	Real speed;
++	const Real speed = healthy ? m_template->m_maxSpeed : m_template->m_maxSpeedDamaged;
++	return m_speedChange == 0 ? speed : speed * (Real)( 10000 + m_speedChange ) / 10000.0f;
++}
+ 
+-	if( IS_CONDITION_BETTER( condition, TheGlobalData->m_movementPenaltyDamageState ) )
+-		speed = m_template->m_maxSpeed;
+-	else
+-		speed = m_template->m_maxSpeedDamaged;
++//-------------------------------------------------------------------------------------------------
++Real Locomotor::getMaxSpeedForCondition(BodyDamageType condition) const
++{
++	Real speed = getTemplateSpeed( IS_CONDITION_BETTER( condition, TheGlobalData->m_movementPenaltyDamageState ) );
+ 
+ 	if (speed > m_maxSpeed)
+ 		speed = m_maxSpeed;
+@@ -2346,7 +2351,7 @@ static const Real JET_ORBIT_CORRECTION = PI / 3.0f;	// circling, a radius off th
+ Real Locomotor::getJetCornerSpeed(BodyDamageType condition) const
+ {
+ 	Bool healthy = IS_CONDITION_BETTER( condition, TheGlobalData->m_movementPenaltyDamageState );
+-	return JET_CORNER_SHARE * (healthy ? m_template->m_maxSpeed : m_template->m_maxSpeedDamaged);
++	return JET_CORNER_SHARE * getTemplateSpeed( healthy );
+ }
+ 
+ //-------------------------------------------------------------------------------------------------
+@@ -2759,7 +2764,7 @@ void Locomotor::flyJet(Object* obj, PhysicsBehavior *physics, Real headingError,
+ 	// locomotor says "not much braking, so we go supersonic->sluggish slowly"). The airbrake took 480
+ 	// down to 160 in a second and left it crawling over the target.
+ 	Bool healthy = IS_CONDITION_BETTER( bdt, TheGlobalData->m_movementPenaltyDamageState );
+-	const Bool coasting = speed > (healthy ? m_template->m_maxSpeed : m_template->m_maxSpeedDamaged);
++	const Bool coasting = speed > getTemplateSpeed( healthy );
+ 	Real decel = coasting ? getBraking() : getJetBraking(bdt);
+ 	// Landing (the precision JetTakeoffOrLandingState asks for), flaps and airbrakes take it down at its
+ 	// full Acceleration. The final is planned at MinSpeed; on the airbrake alone a jet turned onto it at
+@@ -3970,6 +3975,7 @@ LocomotorSet::LocomotorSet()
+ 	m_locomotors.clear();
+ 	m_validLocomotorSurfaces = 0;
+ 	m_downhillOnly = FALSE;
++	m_speedChange = 0;
+ 
+ }
+ 
+@@ -4127,6 +4133,7 @@ void LocomotorSet::addLocomotor(const LocomotorTemplate* lt)
+ 	Locomotor* loco = TheLocomotorStore->newLocomotor(lt);
+ 	if (loco)
+ 	{
++		loco->setSpeedChange( m_speedChange );		// NW
+ 		m_locomotors.push_back(loco);
+ 		m_validLocomotorSurfaces |= loco->getLegalSurfaces();
+ 		if (loco->getIsDownhillOnly())
+@@ -4141,6 +4148,15 @@ void LocomotorSet::addLocomotor(const LocomotorTemplate* lt)
+ 	}
+ }
+ 
++//-------------------------------------------------------------------------------------------------
++void LocomotorSet::setSpeedChange( Int change )
++{
++	m_speedChange = change;
++	for (LocomotorVector::iterator it = m_locomotors.begin(); it != m_locomotors.end(); ++it)
++		if (*it)
++			(*it)->setSpeedChange( change );
++}
++
+ //-------------------------------------------------------------------------------------------------
+ Locomotor* LocomotorSet::findLocomotor(LocomotorSurfaceTypeMask t)
+ {
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp
+index fa2fca13112f63d0599e17bf3e40ec6946e6eea9..64416760c9b2bbff6ef2b6c2a52457f982c505dd 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp
+@@ -297,6 +297,7 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
+ 	}
+ 
+ 	m_weaponBonusCondition = 0;
++	m_launchDamageChange = 0;
+ 	m_curWeaponSetFlags.clear();
+ 
+ 	// sanity
+@@ -1838,6 +1839,50 @@ void Object::friend_ownerChangedHandicap( const Player *oldOwner )
+ 	// A new object takes its factor at the end of its constructor; one going away has no use for one.
+ 	if( m_modulesReady && !isDestroyed() )
+ 		scaleMaxHealth( this, getHandicapHealthFactor() / handicapHealthFactor( this, oldOwner ) );
++	refreshUnitModifier();		// NW: and serves with his upgrades, not the old one's
++}
++
++//=============================================================================
++// NW: Object::findUnitModifier
++//=============================================================================
++void Object::findUnitModifier( UnitModifier *modifier ) const
++{
++	const Player *owner = getControllingPlayer();
++	if( owner == NULL || testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) || !TheUpgradeCenter->hasUnitModifiers() )
++	{
++		modifier->clear();
++		return;
++	}
++	const UpgradeMaskType ownerMask = owner->getCompletedUpgradeMask();
++	TheUpgradeCenter->findUnitModifier( getTemplate(), ownerMask, &m_objectUpgradesCompleted, modifier );
++}
++
++//=============================================================================
++// NW: Object::refreshUnitModifier
++//=============================================================================
++void Object::refreshUnitModifier()
++{
++	if( !m_modulesReady || isDestroyed() || isEffectivelyDead() )
++		return;
++	UnitModifier now;
++	findUnitModifier( &now );
++	if( now.isSameAs( m_unitModifier ) )
++		return;
++	const UnitModifier was = m_unitModifier;
++	m_unitModifier = now;
++
++	// out with the old change and in with the new in one step: 240 at +15% is 276 whichever tier came before
++	BodyModuleInterface *body = getBodyModule();
++	if( was.whole( UNITMOD_HEALTH ) != now.whole( UNITMOD_HEALTH ) && body != NULL && body->getMaxHealth() > 0.0f )
++		body->setMaxHealth( body->getMaxHealth() * (Real)now.whole( UNITMOD_HEALTH ) / (Real)was.whole( UNITMOD_HEALTH ), PRESERVE_RATIO );
++	if( was.m_change[ UNITMOD_SPEED ] != now.m_change[ UNITMOD_SPEED ] && getAIUpdateInterface() != NULL )
++		getAIUpdateInterface()->setSpeedChange( now.m_change[ UNITMOD_SPEED ] );
++	if( was.m_change[ UNITMOD_CLIP ] != now.m_change[ UNITMOD_CLIP ] )
++		m_weaponSet.setClipChange( now.m_change[ UNITMOD_CLIP ], TRUE );
++	if( was.m_change[ UNITMOD_RATE_OF_FIRE ] != now.m_change[ UNITMOD_RATE_OF_FIRE ] )
++		m_weaponSet.weaponSetOnWeaponBonusChange( this );
++	if( was.m_change[ UNITMOD_FLARES ] != now.m_change[ UNITMOD_FLARES ] && getCountermeasuresBehaviorInterface() != NULL )
++		getCountermeasuresBehaviorInterface()->reloadCountermeasures();
+ }
+ 
+ //=============================================================================
+@@ -2902,6 +2947,8 @@ void Object::updateUpgradeModules()
+ 	if( getControllingPlayer() == NULL )
+ 		return;  // This can only happen in game teardown.  No upgrades for you without a player.  Weird crashes are bad.
+ 
++	refreshUnitModifier();		// NW
++
+ 	UpgradeMaskType playerMask = getControllingPlayer()->getCompletedUpgradeMask();
+ 	UpgradeMaskType objectMask = getObjectCompletedUpgradeMask();
+ 	UpgradeMaskType maskToCheck = playerMask;
+@@ -4197,7 +4244,7 @@ void Object::updateObjValuesFromMapProperties(Dict* properties)
+ 	if (exists && valInt >= 0) {
+ 		BodyModuleInterface* body = getBodyModule();
+ 		if (body)	{
+-			body->setMaxHealth(valInt * getHandicapHealthFactor());
++			body->setMaxHealth(valInt * getHandicapHealthFactor() * m_unitModifier.factor( UNITMOD_HEALTH ));
+ 		}
+ 	}
+ 
+@@ -5337,6 +5384,21 @@ void Object::loadPostProcess()
+ 	if( m_indicatorColor != 0 && m_drawable )
+ 		m_drawable->changedTeam();
+ 
++	// NW: the saved body and clips have the change in them already; what is not saved is the change itself
++	findUnitModifier( &m_unitModifier );
++	if( getAIUpdateInterface() != NULL )
++		getAIUpdateInterface()->setSpeedChange( m_unitModifier.m_change[ UNITMOD_SPEED ] );
++	m_weaponSet.setClipChange( m_unitModifier.m_change[ UNITMOD_CLIP ], FALSE );
++	if( isKindOf( KINDOF_PROJECTILE ) && TheUpgradeCenter->hasUnitModifiers() )
++	{
++		// the firer's own may not be worked out yet, so not read off its m_unitModifier
++		const Object *firer = TheGameLogic->findObjectByID( getProducerID() );
++		UnitModifier firers;
++		if( firer != NULL )
++			firer->findUnitModifier( &firers );
++		m_launchDamageChange = firers.m_change[ UNITMOD_DAMAGE ];
++	}
++
+ }  // end loadPostProcess
+ 
+ //-------------------------------------------------------------------------------------------------
+@@ -5362,6 +5424,11 @@ Bool Object::affectedByUpgrade( const UpgradeTemplate *upgradeT ) const
+ 	maskToCheck.set( objectMask );
+ 	maskToCheck.set( upgradeT->getUpgradeMask() );
+ 
++	// NW: one that only changes this unit's figures has no module on it
++	if( upgradeT->hasUnitModifiers() && !playerMask.test( upgradeT->getMaskBit() ) && !objectMask.test( upgradeT->getMaskBit() ) &&
++			upgradeT->modifiesUnit( getTemplate() ) )
++		return TRUE;
++
+ 	// We need to add in all of the already owned upgrades to handle "AND" requiring upgrades.
+ 	// We combine all the masks in case someone has a Object AND Player combination
+ 
+@@ -5401,6 +5468,10 @@ void Object::giveUpgrade( const UpgradeTemplate *upgradeT )
+ 		// grant a new upgrade
+ 		//
+ 		updateUpgradeModules();
++
++		// NW: the bar shows the button of the next tier in its place.  The bar's own flag, on the seat that owns it
++		if( isLocallyControlled() )
++			TheControlBar->markUIDirty();
+ 	}
+ }  // end giveUpgrade
+ 
+@@ -5411,6 +5482,7 @@ void Object::removeUpgrade( const UpgradeTemplate *upgradeT )
+ {
+ 	m_objectUpgradesCompleted.clear( upgradeT->getUpgradeMask() );
+ 	notifyObjectUpgradesChanged();
++	refreshUnitModifier();		// NW
+ 	for (BehaviorModule** module = m_behaviors; *module; ++module)
+ 	{
+ 		UpgradeModuleInterface* upgrade = (*module)->getUpgrade();
+@@ -7234,9 +7306,13 @@ Bool Object::canProduceUpgrade( const UpgradeTemplate *upgrade )
+ 	if( set == NULL )
+ 		return FALSE;	// a Supply Drop Zone, a GLA hole or a captured Oil Derrick has no command set
+ 
++	// NW: the tier before has to be bought, on this object when it is an object upgrade
++	if( upgrade && !TheUpgradeCenter->isUnlocked( getControllingPlayer(), this, upgrade ) )
++		return FALSE;
++
+ 	for( Int buttonIndex = 0; buttonIndex < MAX_COMMANDS_PER_SET; buttonIndex++ )
+ 	{
+-		const CommandButton *button = set->getCommandButton(buttonIndex);
++		const CommandButton *button = set->getCommandButton( buttonIndex, this );		// NW: the tier it stands at
+ 		if( button  &&  button->getUpgradeTemplate()  &&  (button->getUpgradeTemplate() == upgrade) )		
+ 			return TRUE; // getUpgradeTemplate only returns something if it is actually an upgrade
+ 	}
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp
+index aa164af960557e28c2019f1488ea6fc861ca0dfd..9d019df3d6fda63b99896aa3d046070af4b23ba3 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp
+@@ -1089,6 +1089,15 @@ Real AIUpdateInterface::getCurLocomotorSpeed() const
+ 	return 0.0f;
+ }
+ 
++//=============================================================================
++void AIUpdateInterface::setSpeedChange( Int change )
++{
++	m_locomotorSet.setSpeedChange( change );
++	// a group marches at its slowest member's speed
++	if( getGroup() )
++		getGroup()->recomputeGroupSpeed();
++}
++
+ //=============================================================================
+ void AIUpdateInterface::setLocomotorUpgrade(Bool set)
+ {
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HackInternetAIUpdate.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HackInternetAIUpdate.cpp
+index 5c2109d5e77a908267b2680de651fe33ff94d0d6..bd074a19e45b14e3e84e42c975e28f61129fd474 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HackInternetAIUpdate.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HackInternetAIUpdate.cpp
+@@ -512,6 +512,24 @@ StateReturnType HackInternetState::update()
+ 		//Decrement frame counter.
+ 		m_framesRemaining--;
+ 	}
++	else if( ai->getResearchAmount() > 0 )
++	{
++		// NW: a scientist earns research points and never cash, and only inside a building
++		const Object *center = owner->getContainedBy();
++		if( center )
++		{
++			owner->getControllingPlayer()->addResearchPoints( ai->getResearchAmount() );
++
++			Coord3D pos = *owner->getPosition();
++			const Real width = center->getGeometryInfo().getMajorRadius() * 0.3f;
++			const Real depth = center->getGeometryInfo().getMinorRadius() * 0.3f;
++			pos.x += GameClientRandomValue( -width, width );
++			pos.y += GameClientRandomValue( -depth, depth );
++			pos.z += 20.0f;
++			TheInGameUI->addMoneyText( ai->getResearchAmount(), &pos, owner->getControllingPlayer(), "GUI:AddResearch" );
++		}
++		m_framesRemaining = ai->getCashUpdateDelay();
++	}
+ 	else
+ 	{
+ 		//We have waited the full amount of the delay, so hack some cash from the heavens!
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp
+index 714e2f7de444e0a671324a2d3cd6a3132f3f0855..526e1bd13995b16d8fef00d67223cb926935293e 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp
+@@ -304,6 +304,11 @@ Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
+ 					  getObject()->affectedByUpgrade( upgrade ) == FALSE) )
+ 		return FALSE;
+ 
++	// NW: nothing priced in research points goes on short, an object upgrade included
++	const Int researchCost = upgrade->getResearchCost();
++	if( player->getResearchPoints() < researchCost )
++		return FALSE;
++
+ 	// you cannot queue the production of an upgrade twice in this queue
+ 	if( isUpgradeInQueue( upgrade ) == TRUE )
+ 		return FALSE;
+@@ -327,8 +332,14 @@ Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
+ 	}
+ 
+ 	// take the cost for the build away from the player
+-	Money *money = player->getMoney();
+-	const UnsignedInt costPaid = money->withdraw( upgrade->calcCostToBuild( player ) );
++	UnsignedInt costPaid;
++	if( researchCost > 0 )
++	{
++		player->addResearchPoints( -researchCost );
++		costPaid = researchCost;
++	}
++	else
++		costPaid = player->getMoney()->withdraw( upgrade->calcCostToBuild( player ) );
+ 
+ 	// allocate a new production entry
+ 	ProductionEntry *production = newInstance(ProductionEntry);
+@@ -392,11 +403,13 @@ void ProductionUpdate::cancelUpgrade( const UpgradeTemplate *upgrade )
+ 	if( production == NULL )
+ 		return;
+ 
+-	// refund money back to the player
++	// refund money back to the player, or the research points it was bought with (NW)
+ 	if( refundIt )
+ 	{
+-		Money *money = player->getMoney();
+-		money->deposit( production->m_costPaid );
++		if( upgrade->getResearchCost() > 0 )
++			player->addResearchPoints( (Int)production->m_costPaid );
++		else
++			player->getMoney()->deposit( production->m_costPaid );
+ 	}
+ 
+ 	// remove this production from the queue
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgrade.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgrade.cpp
+index ad81fa5353f26c0f0996056bfa3b03894b8fe476..7eef7077fcdb2e71edd65d0a42a7baf5b7cf3ab8 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgrade.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Upgrade/MaxHealthUpgrade.cpp
+@@ -92,7 +92,7 @@ void MaxHealthUpgrade::upgradeImplementation( )
+ 		// Armor ended on 750 where one armored first and promoted later ended on 780.
+ 		// The lobby's handicap is a multiplier that is already in the max health too.
+ 		Real add = data->m_addMaxHealth * TheGlobalData->m_healthBonus[ obj->getVeterancyLevel() ]
+-			* obj->getHandicapHealthFactor();
++			* obj->getHandicapHealthFactor() * obj->getUnitModifier().factor( UNITMOD_HEALTH );		// NW: and so is its UnitModifier
+ 		body->setMaxHealth( body->getMaxHealth() + add, data->m_maxHealthChangeType );
+ 	}
+ }
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp
+index 85a8af24c78aaa42a52f4191cd03da60f2e4618b..475bce8682fa82488e10eff5bb8f0b7deb13b0c9 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp
+@@ -1305,6 +1305,7 @@ UnsignedInt WeaponTemplate::fireWeaponTemplate
+ 		Player *owningPlayer = sourceObj->getControllingPlayer(); //Need to know so missiles don't collide with firer
+ 		Object *projectile = TheThingFactory->newObject( getProjectileTemplate(), owningPlayer->getDefaultTeam() );
+ 		projectile->setProducer(sourceObj);
++		projectile->setLaunchDamageChange( sourceObj->getUnitModifier().m_change[ UNITMOD_DAMAGE ] + sourceObj->getLaunchDamageChange() );		// NW
+ 		
+ 		//If the player has battle plans (America Strategy Center), then apply those bonuses
+ 		//to this object if applicable. Internally it validates certain kinds of objects.
+@@ -1408,7 +1409,12 @@ void WeaponTemplate::trimOldHistoricDamage() const
+ 	if (m_historicDamage.empty())
+ 		return;
+ 
+-	const UnsignedInt expirationFrame = TheGameLogic->getFrame() - m_historicBonusTime;
++	// in a match's first moments no hit can be too old yet, and the unsigned difference would wrap round
++	// and drop them all
++	const UnsignedInt now = TheGameLogic->getFrame(), window = m_historicBonusTime;
++	if (now < window)
++		return;
++	const UnsignedInt expirationFrame = now - window;
+ 
+ 	HistoricWeaponDamageList::iterator it = m_historicDamage.begin();
+ 	while (it != m_historicDamage.end())
+@@ -2172,6 +2178,7 @@ Weapon::Weapon(const WeaponTemplate* tmpl, WeaponSlotType wslot)
+ 	m_wslot = wslot;
+ 	m_status = OUT_OF_AMMO;
+ 	m_ammoInClip = 0;
++	m_clipChange = 0;
+ 	m_whenWeCanFireAgain = 0;
+ 	m_whenPreAttackFinished = 0;
+ 	m_whenLastReloadStarted = 0;
+@@ -2193,6 +2200,7 @@ Weapon::Weapon(const Weapon& that)
+ 	this->m_wslot = that.m_wslot;
+ 	this->m_status = OUT_OF_AMMO;
+ 	this->m_ammoInClip = 0;
++	this->m_clipChange = that.m_clipChange;
+ 	this->m_whenPreAttackFinished = 0;
+ 	this->m_whenLastReloadStarted = 0;
+ 	this->m_whenWeCanFireAgain = 0;
+@@ -2216,6 +2224,7 @@ Weapon& Weapon::operator=(const Weapon& that)
+ 		this->m_wslot = that.m_wslot;
+ 		this->m_status = OUT_OF_AMMO;
+ 		this->m_ammoInClip = 0;
++		this->m_clipChange = that.m_clipChange;
+ 		this->m_whenPreAttackFinished = 0;
+ 		this->m_whenLastReloadStarted = 0;
+ 		this->m_whenWeCanFireAgain = 0;
+@@ -2290,6 +2299,16 @@ void Weapon::computeBonus(const Object *source, WeaponBonusConditionFlags extraB
+ 	if (extra)
+ 		extra->appendBonuses(flags, bonus);
+ 
++	// NW: what its upgrades' UnitModifier lines make of it.  A projectile goes off with its firer's change on it.
++	const UnitModifier &modifier = source->getUnitModifier();
++	if( modifier.m_change[ UNITMOD_RATE_OF_FIRE ] != 0 )
++		bonus.setField( WeaponBonus::RATE_OF_FIRE, bonus.getField( WeaponBonus::RATE_OF_FIRE ) * modifier.factor( UNITMOD_RATE_OF_FIRE ) );
++	if( modifier.m_change[ UNITMOD_RANGE ] != 0 )
++		bonus.setField( WeaponBonus::RANGE, bonus.getField( WeaponBonus::RANGE ) * modifier.factor( UNITMOD_RANGE ) );
++	const Int damageChange = modifier.m_change[ UNITMOD_DAMAGE ] + source->getLaunchDamageChange();
++	if( damageChange != 0 && lobbyHandicapScalesDamage( m_template->getDamageType() ) )
++		bonus.setField( WeaponBonus::DAMAGE, bonus.getField( WeaponBonus::DAMAGE ) * (Real)( UNITMOD_WHOLE + damageChange ) / (Real)UNITMOD_WHOLE );
++
+ 	// The lobby's handicap. In the bonus, so a shell or a delayed hit carries it past its firer's death.
+ 	// A point defense laser stays whole: a Tomahawk has 200 health and deals 150, the laser's two hits of 100
+ 	// stop one, and at half they stop none.  AntiSmallMissile is the mark of those lasers alone; the mask cannot
+@@ -2331,10 +2350,10 @@ Int Weapon::getClipReloadTime(const Object *source) const
+ //-------------------------------------------------------------------------------------------------
+ void Weapon::setClipPercentFull(Real percent, Bool allowReduction)
+ {
+-	if (m_template->getClipSize() == 0)
++	if (getClipSize() == 0)
+ 		return;
+ 
+-	Int ammo = REAL_TO_INT_FLOOR(m_template->getClipSize() * percent);
++	Int ammo = REAL_TO_INT_FLOOR(getClipSize() * percent);
+ 	if (ammo > m_ammoInClip || (allowReduction && ammo < m_ammoInClip))
+ 	{
+ 		m_ammoInClip = ammo;
+@@ -2350,6 +2369,19 @@ void Weapon::setClipPercentFull(Real percent, Bool allowReduction)
+ 	}
+ }
+ 
++//-------------------------------------------------------------------------------------------------
++void Weapon::setClipChange( Int change, Bool restock )
++{
++	const Int before = getClipSize();
++	m_clipChange = change;
++	const Int after = getClipSize();
++	if( !restock || before <= 0 || before == after )
++		return;
++	// one being reloaded says full already (getRemainingAmmo), so it comes out of the wait with the new size
++	if( (Int)m_ammoInClip == before || (Int)m_ammoInClip > after )
++		m_ammoInClip = after;
++}
++
+ //-------------------------------------------------------------------------------------------------
+ void Weapon::rebuildScatterTargets()
+ {
+@@ -2366,12 +2398,12 @@ void Weapon::rebuildScatterTargets()
+ //-------------------------------------------------------------------------------------------------
+ void Weapon::reloadWithBonus(const Object *sourceObj, const WeaponBonus& bonus, Bool loadInstantly)
+ {
+-	if (m_template->getClipSize() > 0 
+-			&& m_ammoInClip == m_template->getClipSize()
++	if (getClipSize() > 0 
++			&& m_ammoInClip == getClipSize()
+ 			&& !sourceObj->isReloadTimeShared())
+ 		return;	// don't restart our reload delay.
+ 
+-	m_ammoInClip = m_template->getClipSize();
++	m_ammoInClip = getClipSize();
+ 	if (m_ammoInClip <= 0)
+ 		m_ammoInClip = 0x7fffffff;	// 0 == unlimited (or effectively so)
+ 
+@@ -3149,6 +3181,9 @@ Bool Weapon::privateFireWeapon(
+ 			// To erase from a vector, put the last on the one you used and pop the back.
+ 			m_scatterTargetsUnused[randomPick] = m_scatterTargetsUnused.back();
+ 			m_scatterTargetsUnused.pop_back();
++			// NW: a clip an upgrade made longer than the pattern goes round it again
++			if( m_clipChange > 0 && m_scatterTargetsUnused.empty() )
++				rebuildScatterTargets();
+ 			m_template->fireWeaponTemplate(sourceObj, m_wslot, m_curBarrel, victimObj, &targetPos, bonus, isProjectileDetonation, ignoreRanges, this, projectileID, inflictDamage );
+ 		}
+ 		else
+@@ -3387,7 +3422,7 @@ Int Weapon::getPreAttackDelay( const Object *source, const Object *victim ) cons
+ 	WeaponPrefireType type = m_template->getPrefireType();
+ 	if( type == PREFIRE_PER_CLIP )
+ 	{
+-		if( m_template->getClipSize() > 0  &&  m_ammoInClip < m_template->getClipSize() )
++		if( getClipSize() > 0  &&  m_ammoInClip < getClipSize() )
+ 			return 0;// I only delay once a clip, and this is not the first shot
+ 	}
+ 	else if( type == PREFIRE_PER_ATTACK )
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/WeaponSet.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/WeaponSet.cpp
+index 880c00656c83035c103d955fd2220dbf067dd61b..ed538f5ee02bc3af3b7d8cb72bf82dfd8b6cabff 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/WeaponSet.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/Object/WeaponSet.cpp
+@@ -193,6 +193,7 @@ WeaponSet::WeaponSet()
+ 	m_totalDamageTypeMask.clear();
+ 	m_hasPitchLimit = false;
+ 	m_hasDamageWeapon = false;
++	m_clipChange = 0;
+ 	for (Int i = 0; i < WEAPONSLOT_COUNT; ++i)
+ 		m_weapons[i] = NULL;
+ }
+@@ -400,6 +401,7 @@ void WeaponSet::updateWeaponSet(const Object* obj)
+ 			if (set->getNth((WeaponSlotType)i))
+ 			{
+ 				m_weapons[i] = TheWeaponStore->allocateNewWeapon(set->getNth((WeaponSlotType)i), (WeaponSlotType)i);
++				m_weapons[i]->setClipChange( m_clipChange, FALSE );		// NW
+ 				m_weapons[i]->loadAmmoNow(obj);	// start 'em all with full clips.
+ 
+ 				// no, do NOT do this; always start with the cur weapon being primary, even if there is no primary
+@@ -505,6 +507,15 @@ Int WeaponSet::getVictimAntiMask(const Object* victim)
+ 	}
+ }
+ 
++//-------------------------------------------------------------------------------------------------
++void WeaponSet::setClipChange( Int change, Bool restock )
++{
++	m_clipChange = change;
++	for( Int i = 0; i < WEAPONSLOT_COUNT; i++ )
++		if( m_weapons[ i ] )
++			m_weapons[ i ]->setClipChange( change, restock );
++}
++
+ //-------------------------------------------------------------------------------------------------
+ void WeaponSet::weaponSetOnWeaponBonusChange(const Object *source)
+ {
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp
+index 3a9a2a44ad1b88f3eca5b917f2114ee1f92f69bf..17900c7b418fc1d9f1441752b13aa32a58a83d60 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp
+@@ -6433,6 +6433,37 @@ const TCounter *ScriptEngine::getCounter(const AsciiString& counterName)
+ 	return NULL;
+ }
+ 
++//-------------------------------------------------------------------------------------------------
++/** The NewWorld missions name their wave timers "Dalga" and two digits; no other map's script does.
++	* The names decide it, not the hash map's order: the smallest value wins, the smaller slot on a tie. */
++//-------------------------------------------------------------------------------------------------
++Int ScriptEngine::findNextWaveTimer( void ) const
++{
++	Int found = 0;
++	for (Int i = 1; i < m_numCounters; ++i)
++	{
++		const TCounter &counter = m_counters[i];
++		if (!counter.isCountdownTimer || counter.value < 1)
++			continue;
++		const char *name = counter.name.str();
++		if (strncmp( name, "Dalga", 5 ) != 0 || name[5] < '0' || name[5] > '9' || name[6] < '0' || name[6] > '9' || name[7] != 0)
++			continue;
++		if (found == 0 || counter.value < m_counters[found].value)
++			found = i;
++	}
++	return found;
++}
++
++Bool ScriptEngine::callNextWave( void )
++{
++	const Int slot = findNextWaveTimer();
++	if (slot == 0)
++		return FALSE;
++	m_counters[slot].value = 0;
++	DEBUG_LOG(( "WAVE CALLED early: '%s' at frame %u\n", m_counters[slot].name.str(), TheGameLogic->getFrame() ));
++	return TRUE;
++}
++
+ //-------------------------------------------------------------------------------------------------
+ void ScriptEngine::createNamedMapReveal(const AsciiString& revealName, const AsciiString& waypointName, Real radiusToReveal, const AsciiString& playerName)
+ {
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp
+index d3e246e300aa95fcba315a44ba1746a2083a75b4..dd44d27bfd36146ae2ab9d7a9669909c40f353b5 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp
+@@ -1880,6 +1880,11 @@ void GameLogic::startNewGame( Bool loadingSaveGame )
+ 	// before loading the map, load the map.ini file in the same directory.
+ 	loadMapINI( TheGlobalData->m_mapName );
+ 
++	// NW: what the upgrades' unit modifiers and tiers name, and the command buttons' next tiers, before the
++	// first object and before any computer player's worker reads them
++	TheUpgradeCenter->resolveLinks();
++	TheCommandStore->resolveNextLevels();
++
+ 	// load a map; a mod's own reads its objects, sides and scripts with the mod's names.  A save's copy
+ 	// of one is named by the map it was copied from, as loadMapINI does
+ 	const AsciiString modMapName = TheGameState->isInSaveDirectory( TheGlobalData->m_mapName )
+@@ -5819,9 +5824,13 @@ static void neutralBuildingRepair( Object *obj )
+ /** A unit that can still take something off a wreck besides the money in it. */
+ static Bool wantsSalvageUpgrade( const Object *obj )
+ {
+-	if( obj->isKindOf( KINDOF_WEAPON_SALVAGER ) && !obj->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_TWO ) )
++	// NW: as far as SalvageCrateCollide will take it for this owner
++	const Int limit = TheUpgradeCenter->getSalvageLimit( obj->getControllingPlayer() );
++	if( obj->isKindOf( KINDOF_WEAPON_SALVAGER ) && !obj->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_TWO ) &&
++			limit >= ( obj->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_ONE ) ? 2 : 1 ) )
+ 		return TRUE;
+-	if( obj->isKindOf( KINDOF_ARMOR_SALVAGER ) && !obj->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_TWO ) )
++	if( obj->isKindOf( KINDOF_ARMOR_SALVAGER ) && !obj->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_TWO ) &&
++			limit >= ( obj->testArmorSetFlag( ARMORSET_CRATE_UPGRADE_ONE ) ? 2 : 1 ) )
+ 		return TRUE;
+ 
+ 	return FALSE;
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp
+index 67cbb1092fc73184fea8dff066db05dcc0ccee15..1407e00b60cfbb1c6301ae40184303a5e30c8c95 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp
+@@ -1708,6 +1708,14 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, AIGroup *orderedGroup
+ 			break;
+ 		}
+ 		
++		//---------------------------------------------------------------------------------------------
++		case GameMessage::MSG_CALL_NEXT_WAVE:
++		{
++			if (getGameMode() == GAME_SINGLE_PLAYER && TheScriptEngine)
++				TheScriptEngine->callNextWave();
++			break;
++		}
++
+ 		//---------------------------------------------------------------------------------------------
+ 		case GameMessage::MSG_CREATE_FORMATION:
+ 		{
+diff --git a/GeneralsMD/Code/GameEngine/Source/GameLogic/System/ScenarioDrill.cpp b/GeneralsMD/Code/GameEngine/Source/GameLogic/System/ScenarioDrill.cpp
+index cef10a96f80affd402d9a6798aab2e98b3affa46..5fbf4168627c2d6acc947e6cc2ed78887501fb2e 100644
+--- a/GeneralsMD/Code/GameEngine/Source/GameLogic/System/ScenarioDrill.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/GameLogic/System/ScenarioDrill.cpp
+@@ -2106,6 +2106,24 @@ static Bool executeTally( const ScenarioAction &action, Player *player )
+ 								 widest <= action.radius ? "PASS" : "FAIL",
+ 								 action.frame, action.slot, action.selector.str(), widest, action.radius));
+ 	}
++	// NW: the first one's figures with its owner's and its own upgrades on them, once the data has any that change some
++	const Object *shown = TheUpgradeCenter->hasUnitModifiers() ? findFirstMatching( player, action.selector ) : NULL;
++	if (shown != NULL)
++	{
++		const Weapon *weapon = shown->getCurrentWeapon();
++		WeaponBonus bonus;
++		if (weapon != NULL)
++			weapon->computeBonus( shown, 0, bonus );
++		DEBUG_LOG(("HEADLESS UNITMOD: frame %d slot %d '%s' %d: costs %d in %d frames, health %.1f of %.1f, speed %.2f, damage x%.4f, rate of fire x%.4f, range %.1f, clip %d of %d, salvage %d\n",
++							 action.frame, action.slot, shown->getTemplate()->getName().str(), (Int)shown->getID(),
++							 shown->getTemplate()->calcCostToBuild( player ), shown->getTemplate()->calcTimeToBuild( player ),
++							 shown->getBodyModule()->getHealth(), shown->getBodyModule()->getMaxHealth(),
++							 shown->getAI() != NULL && shown->getAI()->getCurLocomotor() != NULL ? shown->getAI()->getCurLocomotorSpeed() * LOGICFRAMES_PER_SECOND : 0.0f,
++							 bonus.getField( WeaponBonus::DAMAGE ), bonus.getField( WeaponBonus::RATE_OF_FIRE ),
++							 weapon != NULL ? weapon->getAttackRange( shown ) : 0.0f,
++							 weapon != NULL && weapon->getClipSize() > 0 ? (Int)weapon->getRemainingAmmo() : 0, weapon != NULL ? weapon->getClipSize() : 0,
++							 shown->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_TWO ) ? 2 : shown->testWeaponSetFlag( WEAPONSET_CRATEUPGRADE_ONE ) ? 1 : 0));
++	}
+ 	if (action.count >= 0 && action.name == "inside")
+ 		DEBUG_LOG(("HEADLESS EXPECT: %s: frame %d slot %d '%s': %d inside, wanted %d\n",
+ 							 inside == action.count ? "PASS" : "FAIL",
+@@ -4312,6 +4330,11 @@ Bool ScenarioDrill_describeVisible( Int slot, Int maxObjects, std::string *membe
+ 						player->getEnergy()->getProduction(), player->getEnergy()->getConsumption(), player->getRankLevel(),
+ 						player->getSciencePurchasePoints() );
+ 	std::string out( piece );
++	if (TheUpgradeCenter->usesResearchPoints())		// NW
++	{
++		snprintf( piece, sizeof( piece ), "\"research\":%d,", player->getResearchPoints() );
++		out.insert( out.rfind( "\"sciences\"" ), piece );
++	}
+ 	const ScienceVec &sciences = player->getSciences();
+ 	for (ScienceVec::const_iterator it = sciences.begin(); it != sciences.end(); ++it)
+ 	{
+@@ -5360,6 +5383,8 @@ static Bool cmdBuild( const Player *constPlayer, const AsciiString *tokens, Int
+ 		}
+ 		else if (obj->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ))
+ 			why->format( "%s %d is still under construction", objName, objId );
++		else if (!TheUpgradeCenter->isUnlocked( player, obj, upgrade ))		// NW
++			why->format( "%s needs %s first", upgradeName, upgrade->getRequiredUpgrade()->getUpgradeName().str() );
+ 		else if (!obj->canProduceUpgrade( upgrade ))
+ 			why->format( "%s %d has no button for %s", objName, objId, upgradeName );
+ 		else if (forPlayer ? player->hasUpgradeComplete( upgrade ) : obj->hasUpgrade( upgrade ))
+@@ -5368,6 +5393,9 @@ static Bool cmdBuild( const Player *constPlayer, const AsciiString *tokens, Int
+ 			why->format( "%s is already being researched", upgradeName );
+ 		else if (!forPlayer && !obj->affectedByUpgrade( upgrade ))
+ 			why->format( "%s does not apply to %s %d", upgradeName, objName, objId );
++		else if (player->getResearchPoints() < upgrade->getResearchCost())		// NW
++			why->format( "not enough research points: %s costs %d, the player has %d", upgradeName, upgrade->getResearchCost(),
++									 player->getResearchPoints() );
+ 		else if (!TheUpgradeCenter->canAffordUpgrade( player, upgrade, FALSE ))
+ 			why->format( "not enough money: %s costs %d, the player has %u", upgradeName, upgrade->calcCostToBuild( player ),
+ 									 player->getMoney()->countMoney() );
+diff --git a/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/Common/System/W3DRadar.cpp b/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/Common/System/W3DRadar.cpp
+index 3649583b9655d6f776075c9ecca97e0e43c1b307..6deb0a5f016fd1e1340464d676621810ea37fd92 100644
+--- a/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/Common/System/W3DRadar.cpp
++++ b/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/Common/System/W3DRadar.cpp
+@@ -1338,6 +1338,11 @@ void W3DRadar::collectBlips( const RadarObject *listHead, Bool calcHero )
+  				obj->getControllingPlayer() != viewer && viewer->isPlayerActive() )
+  			skip = TRUE;
+ 
++		// a radar-absorbent aircraft shows on its owner's and his allies' radar, never on an enemy's (NW)
++		if( obj->testStatus( OBJECT_STATUS_RADAR_STEALTH ) && viewer != NULL && viewer->isPlayerActive() &&
++				viewer->getRelationship( obj->getTeam() ) == ENEMIES )
++			skip = TRUE;
++
+     if ( skip )
+       continue;
+ 
+diff --git a/GeneralsMD/Code/Tests/test_gameengine.cpp b/GeneralsMD/Code/Tests/test_gameengine.cpp
+index 07904855ad2b3b2cc30f6e50b8815cd46dbb8688..fdbfb42e3fe545122af2b8c13a14e507b330b1c4 100644
+--- a/GeneralsMD/Code/Tests/test_gameengine.cpp
++++ b/GeneralsMD/Code/Tests/test_gameengine.cpp
+@@ -33060,6 +33060,7 @@ TEST(game_speed_set_to_200_and_back_reads_what_it_read)
+ #include "test_game_lists.inc"
+ #include "test_options_menu.inc"
+ #include "test_single_player.inc"
++#include "test_new_world.inc"
+ #include "test_online_self.inc"
+ 
+ #include "GameClient/Snow.h"
+diff --git a/GeneralsMD/Code/Tests/test_new_world.inc b/GeneralsMD/Code/Tests/test_new_world.inc
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d988b3ffd95159b7f297bf872fd9b148fb69126
+--- /dev/null
++++ b/GeneralsMD/Code/Tests/test_new_world.inc
+@@ -0,0 +1,145 @@
++// NewWorld's engine changes: unit modifiers and tiers of upgrades, the salvage limit and the New World
++// campaigns.  Included by test_gameengine.cpp.
++
++#include "Common/GlobalData.h"
++#include "Common/ThingFactory.h"
++#include "Common/ThingTemplate.h"
++#include "Common/Upgrade.h"
++#include "GameClient/CampaignManager.h"
++
++/// the stores an upgrade's names are looked up in, empty; the test process's own back when it goes
++class NewWorldStores
++{
++public:
++	NewWorldStores()
++	{
++		bootOnce();
++		m_savedThings = TheThingFactory;
++		m_savedUpgrades = TheUpgradeCenter;
++		m_savedData = TheWritableGlobalData;
++		TheWritableGlobalData = NEW GlobalData;
++		TheThingFactory = NEW ThingFactory;
++		TheUpgradeCenter = NEW UpgradeCenter;
++	}
++	~NewWorldStores()
++	{
++		delete TheUpgradeCenter;
++		delete TheThingFactory;
++		TheUpgradeCenter = m_savedUpgrades;
++		TheThingFactory = m_savedThings;
++		delete TheWritableGlobalData;
++		TheWritableGlobalData = m_savedData;
++		remove( TEST_INI );
++	}
++	/// FALSE when the parser refused it
++	Bool read( const char *text )
++	{
++		writeFile( TEST_INI, text );
++		try
++		{
++			INI ini;
++			ini.load( AsciiString( TEST_INI ), INI_LOAD_OVERWRITE, NULL );
++		}
++		catch( ... )
++		{
++			return FALSE;
++		}
++		TheUpgradeCenter->resolveLinks();
++		return TRUE;
++	}
++
++private:
++	ThingFactory *m_savedThings;
++	UpgradeCenter *m_savedUpgrades;
++	GlobalData *m_savedData;
++};
++
++static Int newWorldChange( const ThingTemplate *thing, const UpgradeMaskType &owned, UnitModifierField field )
++{
++	UnitModifier modifier;
++	TheUpgradeCenter->findUnitModifier( thing, owned, NULL, &modifier );
++	return modifier.m_change[ field ];
++}
++
++TEST( new_world_a_changed_price_goes_up_to_the_next_five )
++{
++	CHECK_EQ( UnitModifier_applyToCost( 900, 900 ), 985 );
++	CHECK_EQ( UnitModifier_applyToCost( 700, 300 ), 725 );
++	CHECK_EQ( UnitModifier_applyToCost( 1200, -1000 ), 1080 );
++	CHECK_EQ( UnitModifier_applyToCost( 901, 0 ), 901 );		// nothing changes it: not rounded either
++	CHECK_EQ( UnitModifier_applyToCost( 0, 900 ), 0 );
++	CHECK_EQ( UnitModifier_applyUp( 4, 2500 ), 5 );
++	CHECK_EQ( UnitModifier_applyUp( 1, 2500 ), 2 );
++}
++
++TEST( new_world_of_a_groups_tiers_the_highest_owned_counts )
++{
++	NewWorldStores stores;
++	const ThingTemplate *tank = TheThingFactory->newTemplate( "NwProbeTankA" );
++	const ThingTemplate *other = TheThingFactory->newTemplate( "NwOtherTank" );
++	CHECK( stores.read(
++		"Upgrade NwProbe_L1\n  UnitModifier = Targets:NwProbeTank* Cost:5% Health:10%\n  ModifierGroup = Armor\n  ModifierLevel = 1\nEnd\n"
++		"Upgrade NwProbe_L2\n  UnitModifier = Targets:NwProbeTankA, NwNobody Cost:10% Health:15% Speed:-9%\n  ModifierGroup = Armor\n  ModifierLevel = 2\n"
++		"  RequiresUpgrade = NwProbe_L1\nEnd\n"
++		"Upgrade NwProbe_Gun\n  UnitModifier = Targets:NwProbeTankA Cost:9% RateOfFire:-2.5%\nEnd\n" ) );
++	const UpgradeTemplate *first = TheUpgradeCenter->findUpgrade( "NwProbe_L1" ), *second = TheUpgradeCenter->findUpgrade( "NwProbe_L2" );
++	const UpgradeTemplate *gun = TheUpgradeCenter->findUpgrade( "NwProbe_Gun" );
++	CHECK( first != NULL && second != NULL && gun != NULL );
++	CHECK( second->getRequiredUpgrade() == first && first->getRequiredUpgrade() == NULL );
++
++	UpgradeMaskType owned = first->getUpgradeMask();
++	CHECK_EQ( newWorldChange( tank, owned, UNITMOD_COST ), 500 );
++	CHECK_EQ( newWorldChange( tank, owned, UNITMOD_HEALTH ), 1000 );
++	CHECK_EQ( newWorldChange( other, owned, UNITMOD_COST ), 0 );
++	owned.set( second->getUpgradeMask() );
++	CHECK_EQ( newWorldChange( tank, owned, UNITMOD_HEALTH ), 1500 );
++	CHECK_EQ( newWorldChange( tank, owned, UNITMOD_SPEED ), -900 );
++	owned.set( gun->getUpgradeMask() );
++	CHECK_EQ( newWorldChange( tank, owned, UNITMOD_COST ), 1900 );
++	CHECK_EQ( newWorldChange( tank, owned, UNITMOD_RATE_OF_FIRE ), -250 );
++}
++
++TEST( new_world_a_unit_modifier_line_that_says_nothing_known_is_refused )
++{
++	static const char *const LINES[] = { "Targets:A Haste:9%", "Targets:A Speed:x%", "Targets:A Speed:-95%", "Speed:9%%", "Alone" };
++	for( const char *line : LINES )
++	{
++		NewWorldStores stores;
++		const std::string text = std::string( "Upgrade NwProbe_Bad\n  UnitModifier = " ) + line + "\nEnd\n";
++		CHECK( !stores.read( text.c_str() ) );
++	}
++}
++
++TEST( new_world_salvage_is_limited_only_where_the_data_sells_its_steps )
++{
++	NewWorldStores stores;
++	CHECK_EQ( TheUpgradeCenter->getSalvageLimit( NULL ), 3 );
++	CHECK( stores.read( "Upgrade NwProbe_Salvage\n  SalvageLevel = 1\nEnd\n" ) );
++	CHECK_EQ( TheUpgradeCenter->getSalvageLimit( NULL ), 0 );
++}
++
++TEST( new_world_an_upgrade_priced_in_research_points_costs_no_money )
++{
++	NewWorldStores stores;
++	CHECK( !TheUpgradeCenter->usesResearchPoints() );
++	CHECK( stores.read( "Upgrade NwProbe_Science\n  BuildCost = 2000\n  ResearchCost = 150\nEnd\n" ) );
++	const UpgradeTemplate *science = TheUpgradeCenter->findUpgrade( "NwProbe_Science" );
++	CHECK( science != NULL );
++	CHECK_EQ( science->calcCostToBuild( NULL ), 0 );
++	CHECK_EQ( science->getResearchCost(), 150 );
++	CHECK( TheUpgradeCenter->usesResearchPoints() );
++}
++
++TEST( new_world_a_region_wears_the_side_its_campaign_names )
++{
++	CHECK( bootOnce() );
++	CampaignManager manager;
++	Campaign *region = manager.newCampaign( "NW_Region1" ), *retail = manager.newCampaign( "GEN_GLA" );
++	region->m_playerFactionName = "USA";
++	CHECK( region->isNewWorld() );
++	CHECK( !retail->isNewWorld() );
++	CHECK_STR( region->getPictureSide().str(), "USA" );
++	CHECK_STR( retail->getPictureSide().str(), "gla" );
++	CHECK_EQ( region->getMod(), -1 );
++	CHECK_STR( CampaignManager::trackOf( region->m_name ).str(), "nw_region1" );		// what its progress is kept under
++}

@@ -1,0 +1,537 @@
+// Reforged etiketlerinin NW karsiliklari -> Data\Turkish\Generals.str
+
+MAP:AlpineAssault
+"Alp Taarruzu"
+END
+
+MAP:Badlands
+"Çöl Hışmı"
+END
+
+MAP:BridgeBusters
+"Demir Ejder"
+END
+
+MAP:KashmarKlash
+"Çorak Diyar Ağaları"
+END
+
+MAP:Oasis
+"Altın Vaha"
+END
+
+MAP:ScorchedEarth
+"Yanmış Toprak"
+END
+
+MAP:SleepyHollow
+"Anayurt Kalkanı"
+END
+
+MAP:SmalltownUSA
+"Anavatan İttifakı"
+END
+
+MAP:TampicoTrauma
+"Sessiz Nehir"
+END
+
+MAP:WoodcrestCircle
+"Son Haçlı"
+END
+
+MAP:XinjiangBang
+"Kış Kurdu"
+END
+
+MAP:TourneyArena
+"Turnuva Çölü"
+END
+
+MAP:BigRivers
+"Dağ Tilkisi"
+END
+
+MAP:Bavarian
+"Son Haçlı Seferi"
+END
+
+MAP:CLake
+"Turnuva Gölü"
+END
+
+MAP:SBlast
+"Kum Yılanı"
+END
+
+MAP:SleepingGiant
+"Karanlık Dağ"
+END
+
+MAP:SwissMP
+"Tek Kartal"
+END
+
+MAP:KandaharHighlands
+"Alacakaranlık Alevi"
+END
+
+MAP:BoraBora
+"Turnuva Adası"
+END
+
+MAP:PrecipicePass
+"Çığ Kalesi"
+END
+
+MAP:TTourney
+"Turnuva Tundrası"
+END
+
+MAP:Gwall
+"Çökmüş İmparatorluk"
+END
+
+MAP:BarrenBadlands
+"Kıraç Topraklar"
+END
+
+MAP:CraterCanyon
+"Krater Kanyonu"
+END
+
+MAP:DustDevil
+"Toz Şeytanı"
+END
+
+MAP:EasternEverglades
+"Doğu Bataklıkları"
+END
+
+MAP:ForgottenForest
+"Unutulmuş Orman"
+END
+
+MAP:InterstateInferno
+"Otoyol Cehennemi"
+END
+
+MAP:MountainMayhem
+"Dağ Kıyameti"
+END
+
+MAP:NoMansLand
+"Tarafsız Bölge"
+END
+
+MAP:OverlandOffensive
+"Kara Harekâtı"
+END
+
+MAP:RockyRampage
+"Kayalık Çılgınlığı"
+END
+
+MAP:SnowblindStrike
+"Kar Körlüğü Harekâtı"
+END
+
+MAP:UrbanUnderground
+"Şehir Altı"
+END
+
+MAP:VictoryValley
+"Zafer Vadisi"
+END
+
+MAP:WastelandWarfare
+"Çorak Diyar Savaşı"
+END
+
+MAP:RogueAgent
+"Hain Ajan"
+END
+
+MAP:DesertEagle
+"Çöl Kartalı"
+END
+
+MAP:FlashFire
+"Ani Yangın"
+END
+
+MAP:MountainGuns
+"Dağ Topları"
+END
+
+MAP:FlashEffect
+"Parlama Etkisi"
+END
+
+MAP:LightsOut
+"Işıklar Kapanıyor"
+END
+
+MAP:SteelTrap
+"Çelik Kapan"
+END
+
+MAP:ArmoredFury
+"Zırhlı Hışım"
+END
+
+MAP:InfiniteJustice
+"Kahire Komandoları"
+END
+
+MAP:Whiteout
+"Kar Beyazı"
+END
+
+MAP:FalloutEffect
+"Serpinti Etkisi"
+END
+
+MAP:FloodedPlains
+"Su Basmış Ovalar"
+END
+
+MAP:TournamentContinent
+"Turnuva Kıtası"
+END
+
+MAP:TournamentCity
+"Turnuva Şehri"
+END
+
+MAP:TournamentLadder01
+"Turnuva Ligi 01"
+END
+
+MAP:TournamentLadder02
+"Turnuva Ligi 02"
+END
+
+MAP:TournamentLadder03
+"Turnuva Ligi 03"
+END
+
+MAP:TournamentLadder04
+"Turnuva Ligi 04"
+END
+
+MAP:RiverSnakes
+"Kıvrımlı Nehir"
+END
+
+MAP:KillingFields
+"Ölüm Tarlaları"
+END
+
+MAP:ThinIce
+"İnce Buz"
+END
+
+MAP:GreenPastures
+"Yeşil Meralar"
+END
+
+MAP:FreeFireZone
+"Serbest Ateş Bölgesi"
+END
+
+MAP:DestructionStation
+"Yıkım İstasyonu"
+END
+
+MAP:PolarStorm
+"Kutup Fırtınası"
+END
+
+MAP:BitterWinter
+"Zorlu Kış"
+END
+
+MAP:CitySweep
+"Şehir Taraması"
+END
+
+MAP:FrozenPlains
+"Donmuş Ovalar"
+END
+
+MAP:RoadRage
+"Yol Öfkesi"
+END
+
+MAP:TournamentPlains
+"Turnuva Ovaları"
+END
+
+MAP:DarkNight
+"Karanlık Gece"
+END
+
+MAP:TournamentUrban
+"Turnuva Kenti"
+END
+
+MAP:TwoRoads
+"İki Yol"
+END
+
+MAP:Breakdown
+"Çöküş"
+END
+
+MAP:BulletMassacre
+"Kurşun Yağmuru"
+END
+
+MAP:CarnageCityLimits
+"Kıyım Şehri Sınırları"
+END
+
+MAP:Cityscape
+"Şehir Silüeti"
+END
+
+MAP:CivilUnrest
+"Halk Ayaklanması"
+END
+
+MAP:CottageCheese
+"Köy Peyniri"
+END
+
+MAP:DeathValley
+"Ölüm Vadisi"
+END
+
+MAP:DogsOfWar
+"Savaşın Köpekleri"
+END
+
+MAP:DoorToDoor
+"Kapı Kapı"
+END
+
+MAP:FarmersFrenzy
+"Çiftçi Çılgınlığı"
+END
+
+MAP:Firestorm
+"Ateş Fırtınası"
+END
+
+MAP:FlakAttack
+"Uçaksavar Saldırısı"
+END
+
+MAP:FlankTown
+"Kuşatma Kasabası"
+END
+
+MAP:Flashbang
+"Ses Bombası"
+END
+
+MAP:FoxHunt
+"Tilki Avı"
+END
+
+MAP:GhostTown
+"Hayalet Kasaba"
+END
+
+MAP:HighRoad
+"Yüksek Yol"
+END
+
+MAP:HighlandHunt
+"Yayla Avı"
+END
+
+MAP:HostileDawn
+"Düşman Şafağı"
+END
+
+MAP:IslandInTheZone
+"Bölgedeki Ada"
+END
+
+MAP:JungleRebellion
+"Orman İsyanı"
+END
+
+MAP:LARiot
+"L.A. Ayaklanması"
+END
+
+MAP:Liberation
+"Kurtuluş"
+END
+
+MAP:LongNight
+"Uzun Gece"
+END
+
+MAP:ManicAggression
+"Çılgın Saldırganlık"
+END
+
+MAP:Marshland
+"Bataklık"
+END
+
+MAP:Mirage
+"Serap"
+END
+
+MAP:PanicDemise
+"Panik ve Çöküş"
+END
+
+MAP:PowerPlay
+"Güç Oyunu"
+END
+
+MAP:RedRock
+"Kızıl Kaya"
+END
+
+MAP:RubbleTown
+"Moloz Kasabası"
+END
+
+MAP:SeasideMutiny
+"Sahil İsyanı"
+END
+
+MAP:ShellShocker
+"Obüs Şoku"
+END
+
+MAP:Shellshock
+"Mermi Şoku"
+END
+
+MAP:ShockAndAwe
+"Şok ve Dehşet"
+END
+
+MAP:Shockwave
+"Şok Dalgası"
+END
+
+MAP:SniperDuel
+"Keskin Nişancı Düellosu"
+END
+
+MAP:TheFrontline
+"Cephe Hattı"
+END
+
+MAP:TournamentBeach
+"Turnuva Sahili"
+END
+
+MAP:TournamentCanyon
+"Turnuva Kanyonu"
+END
+
+MAP:TournamentDesolate
+"Turnuva Çoraklığı"
+END
+
+MAP:TournamentForest
+"Turnuva Ormanı"
+END
+
+MAP:TournamentIceStorm
+"Turnuva Buz Fırtınası"
+END
+
+MAP:TournamentTactics
+"Turnuva Taktikleri"
+END
+
+MAP:TournamentTown
+"Turnuva Kasabası"
+END
+
+MAP:TournamentValley
+"Turnuva Vadisi"
+END
+
+MAP:UnholyWar
+"Kutsanmamış Savaş"
+END
+
+MAP:Unstable
+"Dengesiz"
+END
+
+MAP:UrbanUprising
+"Kent Ayaklanması"
+END
+
+MAP:VictoryOutlook
+"Zafer Manzarası"
+END
+
+MAP:VictoryRoad
+"Zafer Yolu"
+END
+
+MAP:NorthAmerica
+"Kuzey Amerika"
+END
+
+MAP:Floodplains
+"Taşkın Ovaları"
+END
+
+MAP:TournamentA
+"Turnuva A"
+END
+
+MAP:TournamentB
+"Turnuva B"
+END
+
+GUI:CampaignGenerals
+"GENERALS"
+END
+
+Map:LeipzigLowlands
+"Leipzig Ovaları"
+END
+
+Map:BombardmentBeach
+"Bombardıman Sahili"
+END
+
+Map:BearTownBeatdown
+"Ayı Kasabası Hesaplaşması"
+END
+
+GUI:LoadTip8
+"Sohbete yardım, saldır ya da para yazın: bilgisayar müttefikleriniz yardıma gelir, oraya saldırır ya da para gönderir."
+END
+
+TOOLTIP:HudLayout
+"Reforged, komuta çubuğunu altta, bu sürümün eklediği her şeyle tutar: yapım sekmeleri, mini haritanın üstündeki işaret tuşları, üretim listesi, takım listesi ve üretim tepsisi, kahraman tuşu, süper silah simgeleri ve tepsideki general güçleri. Klasik, aynı çubuğun ilk oyundaki hâlidir, bunların hiçbiri yok: süper silahlar ad ve süre olarak yazılır, generalin güçleri sağ kenarda tek sütunda aşağıdan yukarı dizilir. Tuş Izgarası, klavyeye göre yeniden kurulmuş Reforged çubuğudur: komutlar kaydırmalı altışar tuşluk üç sırada, Q W E R T Y, altında A S D F G H, en altta Z X C V B N; mini haritanın kutusu her haritanın kendi biçimini alır. Izgara Tuşları açıkken her tuş harfini taşır ve o harf ona basar; hepsini seç, aynı birimleri seç, karargâh ve boştaki işçi J, U, M ve I'ya geçer. Reforged ve Klasik oyunun kendi tuşlarını paylaşır, Tuş Izgarası kendi tuşlarını tutar; hepsi Kısayollar sayfasında değişir."
+END
+
+GUI:OnlineUnrated_teamai
+"Yapay zekâya karşı takım maçları henüz puana sayılmıyor."
+END
+
+OPTIONTIP:DisableAIContent
+"Mod anonsörleri susturulur, fraksiyon portreleri klasik hâle döner ve mod kartları çizimli amblemleri kullanır. Yükseltilmiş dokular açık kalır."
+END
+
+GUI:GameModeKothSolo
+"SEN VE YAPAY ZEKÂ"
+END

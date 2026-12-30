@@ -1,0 +1,265 @@
+// Unite/cin2: Turkce -> Data\Turkish\Generals.str
+
+UPGRADE:NWHibrit
+"Hibrit Motorlar"
+END
+
+CONTROLBAR:UpgradeNWHibrit
+"&Hibrit Motorlar"
+END
+
+CONTROLBAR:ToolTipUpgradeNWHibrit
+"BattleMaster, Overlord, Emperor ve Dozer yüzde 30 hızlanır; yok olan tank radyasyon bırakmaz \n Bedeli: bu araçların fiyatı ve üretim süresi yüzde 10 artar"
+END
+
+UPGRADE:NWTungsten
+"Tungsten Başlıklı Mermiler"
+END
+
+CONTROLBAR:UpgradeNWTungsten
+"&Tungsten Başlıklı Mermiler"
+END
+
+CONTROLBAR:ToolTipUpgradeNWTungsten
+"BattleMaster, Overlord ve Emperor mermilerinin hasarı yüzde 25 artar, radyasyon bırakmaz \n Bedeli: bu tankların fiyatı ve üretim süresi yüzde 10 artar"
+END
+
+UPGRADE:NWMakineli
+"Makineli Tüfek Kulesi"
+END
+
+CONTROLBAR:UpgradeNWMakineli
+"Makineli &Tüfek Kulesi"
+END
+
+CONTROLBAR:ToolTipUpgradeNWMakineli
+"BattleMaster ve Hafif Tank piyadeye makineli tüfekle ateş eder; araç ve binaya yine top kullanır \n Bedeli: bu tankların fiyatı ve üretim süresi yüzde 10 artar. Piyadeye karşı menzil 100 olur"
+END
+
+UPGRADE:NWHelixZirhi
+"Helix Zırhı"
+END
+
+CONTROLBAR:UpgradeNWHelixZirhi
+"Heli&x Zırhı"
+END
+
+CONTROLBAR:ToolTipUpgradeNWHelixZirhi
+"Helix'in canı yüzde 15 artar \n Bedeli: Helix yüzde 15 yavaşlar, fiyatı yüzde 15 artar"
+END
+
+UPGRADE:NWDoldurucu
+"Otomatik Doldurucu"
+END
+
+CONTROLBAR:UpgradeNWDoldurucu
+"&Otomatik Doldurucu"
+END
+
+CONTROLBAR:ToolTipUpgradeNWDoldurucu
+"BattleMaster yüzde 17 daha hızlı ateş eder \n Bedeli: yüzde 15 yavaşlar, fiyatı yüzde 15 artar"
+END
+
+UPGRADE:NWKatmanli1
+"Katmanlı Zırh I"
+END
+
+CONTROLBAR:UpgradeNWKatmanli1
+"Katman&lı Zırh I"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKatmanli1
+"Bütün tankların, Supply Truck ve Dozer'ın canı toplam yüzde 10 artar \n Bedeli: fiyatları ve üretim süreleri toplam yüzde 5 artar"
+END
+
+UPGRADE:NWKatmanli2
+"Katmanlı Zırh II"
+END
+
+CONTROLBAR:UpgradeNWKatmanli2
+"Katman&lı Zırh II"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKatmanli2
+"Bütün tankların, Supply Truck ve Dozer'ın canı toplam yüzde 15 artar \n Bedeli: fiyatları ve üretim süreleri toplam yüzde 10 artar \n Önceki kademe gerekir"
+END
+
+UPGRADE:NWKatmanli3
+"Katmanlı Zırh III"
+END
+
+CONTROLBAR:UpgradeNWKatmanli3
+"Katman&lı Zırh III"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKatmanli3
+"Bütün tankların, Supply Truck ve Dozer'ın canı toplam yüzde 25 artar \n Bedeli: fiyatları ve üretim süreleri toplam yüzde 15 artar \n Önceki kademe gerekir"
+END
+
+UPGRADE:NWGelismisReaktor
+"Gelişmiş Nükleer Reaktör"
+END
+
+CONTROLBAR:UpgradeNWGelismisReaktor
+"&Gelişmiş Nükleer Reaktör"
+END
+
+CONTROLBAR:ToolTipUpgradeNWGelismisReaktor
+"Bu reaktörü Gelişmiş Nükleer Reaktöre çevirir: enerji 10 yerine 18, aşırı kullanım katkısı 5 yerine 9 olur \n Bedeli: her reaktör için ayrı alınır. Mayın yükseltmesi yeniden gerekir; önce reaktörü geliştirin"
+END
+
+UPGRADE:NWCokluBaslik
+"Çoklu Nükleer Başlıklar"
+END
+
+CONTROLBAR:UpgradeNWCokluBaslik
+"Çoklu Nükleer Ba&şlıklar"
+END
+
+CONTROLBAR:ToolTipUpgradeNWCokluBaslik
+"Nükleer Füze üçlü patlar; hasarı ve yarıçapı yüzde 30 artar \n Bedeli: araştırması çok pahalıdır, yeni Nükleer Füze silosu yüzde 9 pahalanır"
+END
+
+UPGRADE:NWSerpinti
+"Nükleer Serpintili Bombardıman"
+END
+
+CONTROLBAR:UpgradeNWSerpinti
+"Nükleer &Serpintili Bombardıman"
+END
+
+CONTROLBAR:ToolTipUpgradeNWSerpinti
+"Xian Bombardıman Uçağı radyasyon bırakan nükleer bomba atar \n Bedeli: uçağın fiyatı ve üretim süresi yüzde 9 artar. Radyasyon kendi birliklerinize de zarar verir"
+END
+
+UPGRADE:NWKevlar
+"Kevlar Zırh"
+END
+
+CONTROLBAR:UpgradeNWKevlar
+"Kevla&r Zırh"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKevlar
+"Bütün askerlerin canı yüzde 25 artar \n Bedeli: askerler yüzde 10 yavaşlar, fiyatları yüzde 10 artar"
+END
+
+OBJECT:NWH6
+"Xian Bombardıman Uçağı"
+END
+
+CONTROLBAR:ConstructNWH6
+"&Xian Bombardıman Uçağı"
+END
+
+CONTROLBAR:ToolTipConstructNWH6
+"Tek geçişte 10 bombayla halı bombardımanı yapar, sonra üsse dönüp yüklenir. Oyuncu başına en çok 4 \n Pahalı ve yavaştır; kendine ait yükseltmesi yoktur \n \n Güçlü: binalar, kalabalık birlikler \n Zayıf: avcı uçakları, uçaksavar savunmaları"
+END
+
+OBJECT:NWGenisUs
+"Geniş Havalimanı"
+END
+
+CONTROLBAR:ConstructNWGenisUs
+"Geniş Haval&imanı"
+END
+
+CONTROLBAR:ToolTipConstructNWGenisUs
+"Tek geniş pist ve iki büyük hangar. Yalnız Xian Bombardıman Uçağı üretir \n \n Propaganda Merkezi gerekir \n Gereken Enerji: 1"
+END
+
+OBJECT:NWYesil
+"Yeşil Enerji Santrali"
+END
+
+CONTROLBAR:ConstructNWYesil
+"&Yeşil Enerji Santrali"
+END
+
+CONTROLBAR:ToolTipConstructNWYesil
+"Rüzgar gülü, güneş paneli ve jeotermal kuyu. Yıkılınca radyasyon bırakmaz \n \n Sağlanan Enerji: 10"
+END
+
+CONTROLBAR:ToolTipConstructNWReaktor
+"Enerji sağlar. Her reaktör 500 krediyle Gelişmiş Nükleer Reaktör olabilir \n Yıkılınca radyasyonla patlar \n \n Sağlanan Enerji: 10"
+END
+
+CONTROLBAR:NWBatarya
+"&Bataryaları Aşırı Kullan"
+END
+
+CONTROLBAR:ToolTipNWBatarya
+"Acil durumda yüzde 50 fazla enerji verir \n Bedeli: bina her saniye canının yüzde 3'ünü yitirir"
+END
+
+CONTROLBAR:NWHaliBombardimani
+"&Halı Bombardımanı"
+END
+
+CONTROLBAR:ToolTipNWHaliBombardimani
+"Seçilen alana bütün bombaları sırayla bırakır \n Dost birlikler de zarar görür"
+END
+
+CONTROLBAR:NWOzelTufek
+"Tü&fek"
+END
+
+CONTROLBAR:ToolTipNWOzelTufek
+"Tüfeğe geçer"
+END
+
+CONTROLBAR:NWFlashbang
+"Flashban&g"
+END
+
+CONTROLBAR:ToolTipNWFlashbang
+"Flashbang bombasına geçer. Piyadeye ve içi dolu binalara karşı güçlüdür, araçlara işlemez"
+END
+
+CONTROLBAR:ToolTipConstructNWNukeCrawler
+"Nakliye aracı. 4 Kızıl Muhafız ile gelir; ucuz ve hızlıdır ama az asker taşır. Gizli birlikleri tespit eder \n \n Güçlü: piyade, binalar \n Zayıf: tanklar, hava araçları"
+END
+
+OBJECT:NWNisanci
+"Nişancı"
+END
+
+CONTROLBAR:ConstructNWNisanci
+"Nişan&cı"
+END
+
+CONTROLBAR:ToolTipConstructNWNisanci
+"Piyadeye karşı uzun menzilli tüfek. Dururken gizlidir, gizli birlikleri görür \n \n Propaganda Merkezi gerekir \n Güçlü: piyade \n Zayıf: araçlar, binalar"
+END
+
+OBJECT:NWOzelKuvvet
+"Özel Kuvvetler"
+END
+
+CONTROLBAR:ConstructNWOzelKuvvet
+"Özel Kuv&vetler"
+END
+
+CONTROLBAR:ToolTipConstructNWOzelKuvvet
+"Mini-Gunner'dan dayanıklı, hızlı ve güçlüdür; flashbang atar. Daha pahalıdır, uçağa ateş edemez \n \n Propaganda Merkezi gerekir \n Güçlü: piyade \n Zayıf: tanklar, uçaklar"
+END
+
+GUI:OverchargeExhausted
+"Bataryaların aşırı kullanımı bitti"
+END
+
+TOOLTIP:TooltipNukeReactorOverChargeIsOn
+"Bataryaları aşırı kullanım şu anda AÇIK"
+END
+
+TOOLTIP:TooltipNukeReactorOverChargeIsOff
+"Bataryaları aşırı kullanım şu anda KAPALI"
+END
+
+HELP:IsotopeStability-01
+"İPUCU: \n Çoklu Nükleer Başlıklar, Nükleer Füze'nin hasarını \n ve yarıçapını yüzde 30 artırır"
+END
+
+GUI:BioFeatures_Pos2
+"Tanklar Tungsten Başlıklı Mermilerle başlar \n Nükleer Serpintili Bombardıman \n Çoklu Nükleer Başlıklar \n Gelişmiş Nükleer Reaktöre çevrilebilen reaktörler \n Nükleer Bombacı \n Nükleer Toplarla başlar"
+END

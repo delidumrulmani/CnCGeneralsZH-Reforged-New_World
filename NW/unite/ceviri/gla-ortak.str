@@ -1,0 +1,49 @@
+// Unite/gla: Ingilizce -> Data\Patch.str
+
+OBJECT:NWStinger
+"Technical Stinger"
+END
+
+CONTROLBAR:ConstructNWStinger
+"Technical Stin&ger"
+END
+
+CONTROLBAR:ToolTipConstructNWStinger
+"Two Stinger gunners on a Technical: mobile missile defense. A third weaker than a Stinger Site and as fragile as a Technical \n \n Requires a Palace \n \n Strong vs: aircraft \n Weak vs: tanks, infantry"
+END
+
+UPGRADE:GLASalvage1
+"Use Salvage"
+END
+
+CONTROLBAR:UpgradeGLASalvage1
+"&Use Salvage"
+END
+
+CONTROLBAR:ToolTipUpgradeGLASalvage1
+"Gain: Salvage upgrades vehicle weapons to the first level \n Cost: these vehicles cost 3 percent more"
+END
+
+UPGRADE:GLASalvage2
+"Better Salvage"
+END
+
+CONTROLBAR:UpgradeGLASalvage2
+"&Better Salvage"
+END
+
+CONTROLBAR:ToolTipUpgradeGLASalvage2
+"Gain: Salvage upgrades vehicle weapons to the second level \n Cost: these vehicles cost 6 percent more"
+END
+
+UPGRADE:GLASalvage3
+"Master of Salvage"
+END
+
+CONTROLBAR:UpgradeGLASalvage3
+"Master of &Salvage"
+END
+
+CONTROLBAR:ToolTipUpgradeGLASalvage3
+"Gain: Vehicles with full weapons also gain rank from salvage \n Cost: these vehicles cost 9 percent more"
+END

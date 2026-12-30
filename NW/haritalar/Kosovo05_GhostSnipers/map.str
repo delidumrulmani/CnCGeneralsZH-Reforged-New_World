@@ -1,0 +1,92 @@
+MAP:NW_Kosovo05
+"Kosova 05 - Hayalet Keskin Nişancılar"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
+MAP:NW_K05_Kule
+"Saat Kulesi"
+END
+
+MAP:NW_K05_Hikaye1
+"Anlatıcı: Priştine şehir meydanı, dar sokaklar, saat kulesi ve yüksek apartman çatıları; yoğun sis."
+END
+
+MAP:NW_K05_Hikaye2
+"Anlatıcı: Şehrin ana meydanına hâkim saat kulesi ve yedi farklı bina çatısına yerleşen özel eğitimli düşman keskin nişancıları,"
+END
+
+MAP:NW_K05_Hikaye3
+"Anlatıcı: sivil halkı ve yardım görevlilerini hedef almaktadır."
+END
+
+MAP:NW_K05_Hikaye4
+"Anlatıcı: Şehre gizlice sızıp sekiz keskin nişancı noktasını imha etmek gerekmektedir."
+END
+
+MAP:NW_K05_Brifing1
+"Albay Ahmet (telsiz): Mehmet, bu yapılanlar bir insanlık suçudur. O nişancıların yerlerini tek tek tespit edin."
+END
+
+MAP:NW_K05_Brifing2
+"Albay Ahmet (telsiz): Özel avcı timlerinle o binaları temizle ve halkın güvenliğini sağla."
+END
+
+MAP:NW_K05_Ahmet1
+"Albay Ahmet (telsiz): Bu görevde malzeme yok, üretim binası yok. Elindeki birliklerle idare edeceksin."
+END
+
+MAP:NW_K05_Luan1
+"Luan: Ben Luan, gazeteciyim. Saat kulesindeki adam en tehlikelisi. Oradan beş mahalleyi gözetliyor."
+END
+
+MAP:NW_K05_Mehmet1
+"Yüzbaşı Mehmet: Keskin nişancılar her yerde. Başımı kaldırsam..."
+END
+
+MAP:NW_K05_Selim1
+"Astsubay Selim: Yüzbaşım, tek tek avlamamız lazım. Sekiz tane."
+END
+
+MAP:NW_K05_Mehmet2
+"Yüzbaşı Mehmet: Sakin ol. Nefes al. Hedefe odaklan."
+END
+
+MAP:NW_K05_Hedef
+"Görev: 8 keskin nişancıyı etkisiz hâle getir, Mehmet hayatta kalsın."
+END
+
+MAP:NW_K05_Sayi
+"Etkisiz keskin nişancı (hedef 8):"
+END
+
+MAP:NW_K05_Alarm
+"Alarm! Devriyeler ateş sesine geliyor."
+END
+
+MAP:NW_K05_Ahmet2
+"Albay Ahmet (telsiz): Dalgalar da yaklaşıyor, dikkat et!"
+END
+
+MAP:NW_K05_SonDalga
+"Son takviye geliyor! Dikkatli ol, Yüzbaşı."
+END
+
+MAP:NW_K05_Zafer1
+"Yüzbaşı Mehmet: Şehir temiz."
+END
+
+MAP:NW_K05_Zafer2
+"Albay Ahmet (telsiz): Aferin evlat. Ama yol uzun, daha çok iş var."
+END
+
+MAP:NW_K05_Yenilgi
+"Albay Ahmet (telsiz): Birlik düştü, toparlanın, geri çekiliyoruz."
+END
+

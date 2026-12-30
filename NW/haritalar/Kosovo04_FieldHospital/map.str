@@ -1,0 +1,136 @@
+MAP:NW_Kosovo04
+"Kosova 04 - Sahra Hastanesi"
+END
+
+MAP:NW_YuzbasiMehmet
+"Yüzbaşı Mehmet"
+END
+
+MAP:NW_K03_YenilgiMehmet
+"Albay Ahmet (telsiz): Mehmet! Mehmet, cevap ver!"
+END
+
+MAP:NW_K04_Hastane
+"Sahra Hastanesi"
+END
+
+MAP:NW_K04_Obus
+"Roket Bataryası"
+END
+
+MAP:NW_K04_YakitDepo
+"Yakıt Deposu"
+END
+
+MAP:NW_K04_Hikaye1
+"Anlatıcı: Priştine kenar mahalleleri, sisli ve dumanlı harabe bir şehir."
+END
+
+MAP:NW_K04_Hikaye2
+"Anlatıcı: Şehir ağır bombardıman altında kalmış, sadece sahra hastanesinin tek bir kanadı ayakta kalmıştır."
+END
+
+MAP:NW_K04_Hikaye3
+"Anlatıcı: Hastanenin jeneratör yakıtı bitmek üzeredir"
+END
+
+MAP:NW_K04_Hikaye4
+"Anlatıcı: ve elektrik kesilirse onlarca yoğun bakım hastası hayatını kaybedecektir."
+END
+
+MAP:NW_K04_Hikaye5
+"Anlatıcı: Düşman obüs ve Grad roketatarları hastaneyi vurmaya başlamıştır."
+END
+
+MAP:NW_K04_Brifing1
+"Albay Ahmet (telsiz): Mehmet, Doktor Arben ve hastalarının yaşaması sana bağlı."
+END
+
+MAP:NW_K04_Brifing2
+"Albay Ahmet (telsiz): Çevredeki terk edilmiş ikmal araçlarından enerji ve tıbbi kaynak toplayın,"
+END
+
+MAP:NW_K04_Brifing3
+"Albay Ahmet (telsiz): bu sırada hastaneyi hedef alan düşman unsurlarını imha edin."
+END
+
+MAP:NW_K04_Arben1
+"Doktor Arben: Ben Doktor Arben. Jeneratör zor çalışıyor. Yaralılar cihazlara bağlı."
+END
+
+MAP:NW_K04_Mehmet1
+"Yüzbaşı Mehmet: Enerjiyi nasıl sağlarız?"
+END
+
+MAP:NW_K04_Arben2
+"Doktor Arben: Şehirde dört yakıt deposu var. Yakıt biterse içerideki yaralıları kaybederiz."
+END
+
+MAP:NW_K04_Ahmet1
+"Albay Ahmet (telsiz): Hem savunma hem enerji. İkisini birden yürüt Mehmet."
+END
+
+MAP:NW_K04_Selim1
+"Astsubay Selim: İki boş Humvee var yüzbaşım. Ranger'lar binsin."
+END
+
+MAP:NW_K04_Hedef
+"Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 15 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın."
+END
+
+MAP:NW_K04_HedefOrta
+"Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 10 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın."
+END
+
+MAP:NW_K04_Yakit
+"Jeneratör yakıtı:"
+END
+
+MAP:NW_K04_Sayac
+"Sonraki dalga (Boşluk: hemen gönder):"
+END
+
+MAP:NW_K04_DepoAlindi
+"Yakıt alındı: jeneratöre +30."
+END
+
+MAP:NW_K04_BataryaSustu
+"Bir roket bataryası susturuldu."
+END
+
+MAP:NW_K04_Ahmet2
+"Albay Ahmet (telsiz): Roket bataryaları hastaneyi dövüyor. Yerlerini bul ve sustur!"
+END
+
+MAP:NW_K04_Arben3
+"Doktor Arben: Enerji düşüyor! Bir şeyler yapmak lazım, çabuk!"
+END
+
+MAP:NW_K04_SonDalga
+"Son dalga! Hattı tut, Yüzbaşı."
+END
+
+MAP:NW_K04_Zafer1
+"Doktor Arben: Yaralıların hepsi kurtuldu. Size minnettarız."
+END
+
+MAP:NW_K04_Zafer2
+"Albay Ahmet (telsiz): BM birliğinden ses çıkmıyor."
+END
+
+MAP:NW_K04_Zafer3
+"Albay Ahmet (telsiz): Yerel kaynaklardan duyduğumuza göre şehir merkezinde keskin nişancılar sivilleri katlediyorlarmış."
+END
+
+MAP:NW_K04_Zafer4
+"Albay Ahmet (telsiz): Durumlar feci, derhal oraya geçin!"
+END
+
+MAP:NW_K04_YenilgiYakit
+"Doktor Arben: Elektrik kesildi. Yaralıları kaybettik."
+END
+
+MAP:NW_K04_YenilgiHastane
+"Albay Ahmet (telsiz): Hastane düştü Mehmet. Toparlan, yeniden deneyeceğiz."
+END
+

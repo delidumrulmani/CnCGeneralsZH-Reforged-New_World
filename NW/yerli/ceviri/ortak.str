@@ -1,0 +1,81 @@
+// Yerli: Ingilizce -> Data\Patch.str
+
+OBJECT:TurkiyeAirfield
+"Air Base"
+END
+
+CONTROLBAR:ConstructTurkiyeAirfield
+"A&ir Base"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeAirfield
+"Builds, rearms and repairs up to four unmanned aircraft \n \n Requires the War Factory"
+END
+
+OBJECT:TurkiyeJetTB2
+"Bayraktar TB2"
+END
+
+CONTROLBAR:ConstructTurkiyeJetTB2
+"&Bayraktar TB2"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeJetTB2
+"Slow unmanned aircraft with four guided munitions. Stays airborne for a long time, sees far and spots stealth units nearby \n \n Strong vs: light vehicles, artillery \n Weak vs: aircraft, anti-air defenses"
+END
+
+OBJECT:TurkiyeJetKizilelma
+"Bayraktar Kızılelma"
+END
+
+CONTROLBAR:ConstructTurkiyeJetKizilelma
+"Bayraktar &Kızılelma"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeJetKizilelma
+"Fast unmanned fighter. Attacks ground and air targets with four missiles \n \n Requires the Defense Industry Facility and the Kızılelma general's power \n \n Strong vs: aircraft, tanks \n Weak vs: missile infantry, anti-air defenses"
+END
+
+OBJECT:TurkiyeVehicleFirtina
+"T-155 Fırtına"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleFirtina
+"T-155 &Fırtına"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleFirtina
+"Armored howitzer that fires three rounds in a row, over obstacles. Outranges base defenses \n \n Requires the Defense Industry Facility \n \n Strong vs: structures, infantry \n Weak vs: aircraft, tanks at close range"
+END
+
+OBJECT:TurkiyeVehicleKasirga
+"TR-300 Kasırga"
+END
+
+OBJECT:NWKasirgaRocket
+"Rocket"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleKasirga
+"TR-300 K&asırga"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleKasirga
+"Rocket launcher with the longest reach in the army. Four rockets saturate an area, then it needs a long reload. Cannot hit nearby targets \n \n Requires the Defense Industry Facility and the Kasırga general's power \n \n Strong vs: structures, grouped units \n Weak vs: aircraft, fast units"
+END
+
+SCIENCE:TurkiyeKizilelma
+"Bayraktar Kızılelma"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKizilelma
+"Lets the Air Base build the Kızılelma"
+END
+
+SCIENCE:TurkiyeKasirga
+"TR-300 Kasırga"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKasirga
+"Lets the War Factory build the Kasırga"
+END

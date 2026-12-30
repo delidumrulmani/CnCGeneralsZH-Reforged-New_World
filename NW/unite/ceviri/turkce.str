@@ -1,0 +1,525 @@
+// Unite: Turkce -> Data\Turkish\Generals.str
+
+OBJECT:NWF16
+"Viper"
+END
+
+OBJECT:NWCobra
+"Cobra"
+END
+
+OBJECT:NWApache
+"Apache"
+END
+
+CONTROLBAR:ConstructNWF16
+"&Viper"
+END
+
+CONTROLBAR:ConstructNWCobra
+"&Cobra"
+END
+
+CONTROLBAR:ConstructNWApache
+"Apa&che"
+END
+
+CONTROLBAR:ToolTipConstructNWF16
+"Kara ve hava hedeflerine füze atar \n \n Güçlü: hava araçları, tanklar, hafif araçlar \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+CONTROLBAR:ToolTipConstructNWCobra
+"Füze ve top ateşler. Havada yeniden silahlanır \n \n Güçlü: tanklar, hafif araçlar, piyade \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+CONTROLBAR:ToolTipConstructNWApache
+"Sekiz füzeli, ağır ve yavaş taarruz helikopteri. Havada yeniden silahlanır \n \n Güçlü: tanklar, binalar, piyade \n Zayıf: savaş uçakları, uçaksavar savunmaları"
+END
+
+UPGRADE:NWRocketPods
+"Roket Kovanları"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRocketPods
+"Taarruz helikopterleri roket yağdırır"
+END
+
+CONTROLBAR:ToolTipUpgradeNWLaserMissiles
+"Avcı uçaklarının ve Hayalet Avcının füzeleri yüzde 25 daha fazla hasar verir"
+END
+
+CONTROLBAR:ToolTipUSATalent8B
+"Saldırı helikopterleri, avcı uçakları ve Stealth Fighter yüzde 20-25 can kazanır ve çatışma dışında kendini tamir eder."
+END
+
+SCIENCE:USATalent8BShort
+"Uçaklar yüzde 20-25 can + kendi tamir"
+END
+
+OBJECT:TurkiyeTankMBT
+"Main Battle Tank"
+END
+
+CONTROLBAR:ConstructTurkiyeTankMBT
+"Main &Battle Tank"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeTankMBT
+"Savunma Sanayi Tesisi gerektirir \n \n Güçlü: araçlar, binalar \n Zayıf: hava araçları, füzeli piyade"
+END
+
+OBJECT:NWBmp
+"Hafif Tank"
+END
+
+OBJECT:NWType86
+"Hafif Tank"
+END
+
+OBJECT:NWRailgun
+"LRRC"
+END
+
+CONTROLBAR:ConstructNWBmp
+"Hafif Tan&k"
+END
+
+CONTROLBAR:ConstructNWType86
+"Hafif Tan&k"
+END
+
+CONTROLBAR:ToolTipConstructNWBmp
+"Fiyatı ve hızı Scorpion kadar, canı dörtte bir az; aynı geliştirmeleri kullanır. GPS Karıştırıcı ile gizlenebilir \n \n Güçlü: tanklar, araçlar \n Zayıf: hava araçları, piyade"
+END
+
+CONTROLBAR:ToolTipConstructNWType86
+"5 piyade taşır. İçeriden ateş edilemez \n \n Güçlü: tanklar, araçlar \n Zayıf: hava araçları, piyade"
+END
+
+CONTROLBAR:ToolTipConstructNWAvenger
+"Uçak ve helikopterlere sekiz küçük füze atar, gelen füzeleri de havada vurur. Yere ateş edemez \n \n Güçlü: hava araçları, füzeler \n Zayıf: araçlar, piyade"
+END
+
+CONTROLBAR:ToolTipConstructNWTankCrawler
+"Nakliye aracı. 4 Kızıl Muhafız ile gelir; zırhı güçlü ama daha yavaş ve pahalıdır. Gizli birlikleri tespit eder \n \n Güçlü: piyade, binalar \n Zayıf: tanklar, hava araçları"
+END
+
+CONTROLBAR:ToolTipUSABuildPaladin
+"Howitzer: kundağı motorlu obüs topçusu. Tek tek attığı ağır mermiler engellerin üstünden aşıp uzağa düşer \n Dibindeki hedefi vuramaz \n \n Güçlü: binalar, piyade, yavaş araçlar \n Zayıf: hava araçları, yakındaki tanklar"
+END
+
+SCIENCE:USAPaladin
+"Paladin Obüsü"
+END
+
+CONTROLBAR:ToolTipUSASciencePaladin
+"Paladin, düşmanı uzaktan döven kundağı motorlu obüstür; Tomahawk'tan ucuzdur ama menzili daha kısadır \n \n Üretildiği yer: Savaş Fabrikası"
+END
+
+CONTROLBAR:ToolTipUSATalent7A
+"Abrams'ların canı beşte bir artar, 420'den 516'ya. Paladin'lerinki 500'den 600'e."
+END
+
+CONTROLBAR:ToolTipStealthTalent7B
+"Technical ve Rocket Buggy'ler yüzde 20 daha fazla can kazanır ve Silah Tüccarından tecrübeli çıkar. Hafif Tank'ların canı da yüzde 20 artar."
+END
+
+SCIENCE:StealthTalent7BShort
+"Technical, Buggy, Hafif Tank yüzde 20 can"
+END
+
+CONTROLBAR:ToolTipInfantryTalent8B
+"Assault Troop Crawler yüzde 25 can ve yüzde 15 hız, Helix yüzde 30 can, Hafif Tank yüzde 25 can kazanır."
+END
+
+HELP:Avenger-01
+"İPUCU: \n Avenger, gelen füzeleri kendi küçük füzeleriyle havada vurur \n Onu tanklarınızın yakınında tutun"
+END
+
+HELP:Avenger-02
+"İPUCU: \n Stinger füzeli Avenger'lar yalnız hava araçlarına saldırır \n Onları tanklarla koruyun"
+END
+
+OBJECT:Crusader
+"Abrams"
+END
+
+CONTROLBAR:ConstructAmericaTankCrusader
+"Ab&rams"
+END
+
+SCIENCE:USATalent7AShort
+"Abrams, Paladin sağlam"
+END
+
+SCRIPT:TrainingUnits
+"Yeni Savaş Fabrikanızda Abrams tankı gibi araçlar üretilebilir. Üretim emri vermek için bir Abrams tankına sol tıklayın. Birden fazla tank üretmek için birkaç kez sol tıklayabilirsiniz"
+END
+
+SCRIPT:TrainingAbilities
+"Bazı birliklerin özel yetenekleri vardır. Bir birliğin hangi özel güçlere sahip olduğunu görmek için onu seçin. Gücü etkinleştirmek için üzerine sol tıklayın. ABD Abrams tankı örneğinde her tank bir Tamir Dronu üretebilir. Tamir Dronları, düşman ateşiyle hasar gören Abrams tanklarını tamir eden küçük robot yardımcılardır"
+END
+
+OBJECT:NWSr71
+"Blackbird"
+END
+
+OBJECT:Aurora
+"Blackbird"
+END
+
+OBJECT:AirF_Aurora
+"Blackbird"
+END
+
+OBJECT:SupW_Aurora
+"SR-72"
+END
+
+CONTROLBAR:ConstructNWSr71
+"&Blackbird"
+END
+
+CONTROLBAR:ToolTipConstructNWSr71
+"4. general yıldızında açılır, puan harcatmaz. Strateji Merkezi gerektirir \n Süpersonik saldırı sırasında vurulamaz, saldırıdan sonra hızı yarıya düşer \n \n Güçlü: binalar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END
+
+HELP:AuroraAlpha-01
+"İPUCU: \n SR-72 bombası, Blackbird bombasından \n yüzde 15 daha güçlüdür"
+END
+
+CONTROLBAR:ToolTipSuperweaponTalent7A
+"SR-72'lerin canı yüzde 25 artar ve Hava Üssünden tecrübeli çıkarlar."
+END
+
+SCIENCE:SuperweaponTalent7AShort
+"SR-72 yüzde 25 can, tecrübeli"
+END
+
+OBJECT:NWF22
+"Raptor"
+END
+
+OBJECT:KingRaptor
+"Raptor"
+END
+
+CONTROLBAR:ConstructNWF22
+"Ra&ptor"
+END
+
+CONTROLBAR:ConstructAmericaJetKingRaptor
+"Ra&ptor"
+END
+
+CONTROLBAR:ToolTipConstructNWF22
+"Kara ve hava hedeflerine altı füze atar, gizli birlikleri görür \n Radar Emici Kaplama ile kendisi de gizlenir \n \n Güçlü: hava araçları, tanklar, hafif araçlar \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+HELP:KingRaptor-01
+"İPUCU: \n Raptor fazladan füze taşır ve daha sağlamdır"
+END
+
+SCIENCE:AirForceTalent7B
+"Raptor Zırhı"
+END
+
+CONTROLBAR:ToolTipAirForceTalent7B
+"Raptor'ların canı yüzde 20, Blackbird'lerinki yüzde 30 artar."
+END
+
+CONTROLBAR:ToolTipAirForceTalent10A
+"Raptor ve Comanche'lar Hava Üssünden Elit olarak çıkar."
+END
+
+SCIENCE:AirForceTalent7BShort
+"Raptor yüzde 20, Blackbird yüzde 30 can"
+END
+
+SCIENCE:AirForceTalent10AShort
+"Raptor ve Comanche Elit doğar"
+END
+
+CONTROLBAR:AirF_ToolTipUSABuildStealthFighter
+"Hareket hâlindeyken gizlidir \n \n Güçlü: düşman üs savunmaları \n Zayıf: düşman avcı uçakları"
+END
+
+GUI:BioFeatures_Pos0
+"Raptor ve Hornet avcı uçakları \n Baştan gizli Comanche'ler \n Lancer ve Fortress bombardıman uçakları \n Lazer işaretli Tomahawk atışı \n Sheridan hafif tankı \n Yeni Nesil Motorlar \n Daha düşük rütbede Spectre Savaş Uçağı \n Hayalet Avcı ile başlar"
+END
+
+GUI:BioFeatures_Pos3
+"SR-72 hipersonik bombardıman uçağı \n Stryker hafif tankı \n Sentinel roketli dronu \n Özel Kuvvetler \n EMP Patriot Sistemi \n Doğal Gaz Santralleri \n Seyir Füzesi Salvosu daha ucuz \n Araçlar daha pahalı"
+END
+
+UPGRADE:NWFuelTanks
+"Yeni Yakıt Tankları"
+END
+
+CONTROLBAR:UpgradeNWFuelTanks
+"Yeni &Yakıt Tankları"
+END
+
+CONTROLBAR:ToolTipUpgradeNWFuelTanks
+"Viper, Tomcat ve Hornet dörtte bir fazla füze taşır: 4 yerine 5 \n Bedeli: bu uçaklar yüzde 9 yavaşlar ve yüzde 9 pahalanır"
+END
+
+UPGRADE:NWAfterburner
+"Afterburner Motorlar"
+END
+
+CONTROLBAR:UpgradeNWAfterburner
+"Afterburner &Motorlar"
+END
+
+CONTROLBAR:ToolTipUpgradeNWAfterburner
+"Avcı uçakları, Hayalet Avcı ve Blackbird yüzde 10 hızlanır \n Bedeli: bu uçakların canı yüzde 10 azalır"
+END
+
+UPGRADE:NWRadarCoating
+"Radar Emici Kaplama"
+END
+
+CONTROLBAR:UpgradeNWRadarCoating
+"Radar Emici Kapl&ama"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRadarCoating
+"General güçleriyle gelen bombardıman uçakları gizlenir, onları ancak dedektörler görür \n Bedeli: bu uçaklar yüzde 9 yavaşlar"
+END
+
+UPGRADE:NWMoreFlares
+"Daha Fazla Hedef Yanıltma Fişeği"
+END
+
+CONTROLBAR:UpgradeNWMoreFlares
+"Daha Fa&zla Hedef Yanıltma Fişeği"
+END
+
+CONTROLBAR:ToolTipUpgradeNWMoreFlares
+"Uçaklar yaklaşık yüzde 30 fazla hedef yanıltma fişeği taşır. Karşı Tedbirler ile işler; havadaki uçaklar ikmalde alır \n Bedeli: avcı uçakları, Blackbird ve Comanche yüzde 9 pahalanır"
+END
+
+CONTROLBAR:ToolTipConstructNWComancheRadar
+"Baştan beri gizlidir, saldırırken görünür. Havada yeniden silahlanır \n Roket Kovanları gizliliğini kaldırır \n \n Güçlü: tanklar, hafif araçlar, piyade \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRocketPodsRadar
+"Comanche'lere dış kovan takılır; füzelerinin yanında roket yağdırırlar \n Bedeli: gizlilikleri kalkar ve yüzde 9 yavaşlarlar"
+END
+
+OBJECT:NWSheridan
+"Sheridan"
+END
+
+CONTROLBAR:ConstructNWSheridan
+"Sherida&n"
+END
+
+CONTROLBAR:ToolTipConstructNWSheridan
+"Hızlı, hafif tank. Humvee'den sağlam, Abrams'tan hafif \n \n Güçlü: hafif araçlar, binalar \n Zayıf: hava araçları, tanklar, füzeli piyade"
+END
+
+CONTROLBAR:NWLaserDesignate
+"&Lazerle İşaretle"
+END
+
+CONTROLBAR:ToolTipNWLaserDesignate
+"Düşman binasını 5,5 saniye lazerle işaretleyin; ardından harita dışından gelen iki Tomahawk füzesi işaretli noktayı vurur \n Lazer açıkken Burton görünür. 20 saniye sonra yeniden hazır olur"
+END
+
+UPGRADE:NWFirePorts
+"Ateş Mazgalları (Fire Ports)"
+END
+
+CONTROLBAR:UpgradeNWFirePorts
+"Ateş Ma&zgalları (Fire Ports)"
+END
+
+CONTROLBAR:ToolTipUpgradeNWFirePorts
+"Humvee'nin içindeki askerler dışarı ateş eder \n Bedeli: Humvee'ler yüzde 9 yavaşlar ve yüzde 9 pahalanır"
+END
+
+CONTROLBAR:ToolTipUSABuildHumvee
+"Nakliye aracı. İçindeki piyade, Ateş Mazgalları yükseltmesinden sonra dışarı ateş edebilir \n \n Güçlü: piyade \n Zayıf: tanklar"
+END
+
+CONTROLBAR:AirF_TooltipUSAUpgradeLaserMissiles
+"Raptor, Hornet ve Hayalet Avcı füzeleri yüzde 12 daha fazla hasar verir"
+END
+
+TOOLTIP:ProRules
+"Turnuva listesi. Süper Silah Generalinin tek salvosu dışında Seyir Füzesi Salvosu ya da SCUD Fırtınası yok. Nükleer Füze silosu kurulur ama asla ateşlemez. Blackbird yok; patlayıcılı motor, intihar bombası ya da Nötron Mermileri de yok; 3. rütbeden önce Halı Bombardımanı yok. Mikrodalga Tankı hâlâ inşa edilen bir binayı devre dışı bırakamaz, kimse bir düşman binasının 300 birim yakınına bina kuramaz ve kimse bir grup petrol kuyusunun çevresine ikiden fazla Patriot, Gatling Topu ya da Stinger Mevzii koyamaz."
+END
+
+TOOLTIP:LegacySound
+"Özgün oyunun sesi: geçen seslerde perde kayması yok, Blackbird'ün ses patlaması yok, savaş seslerine ve birlik cevaplarına sınır yok, sınırlayıcı yok, harita ambiyansı yok, müzik de çatışmayı izlemez. Ana ses, cihaz ve hoparlörler yine geçerlidir. Hemen etkili olur."
+END
+
+CONTROLBAR:ConstructAmericaJetAurora
+"&Blackbird"
+END
+
+CONTROLBAR:ToolTipUSABuildAurora
+"4. general yıldızında açılır, puan harcatmaz. Strateji Merkezi gerektirir \n Süpersonik saldırı sırasında vurulamaz, saldırıdan sonra hızı yarıya düşer \n \n Güçlü: binalar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END
+
+CONTROLBAR:AirF_ToolTipUSABuildAurora
+"4. general yıldızında açılır, puan harcatmaz. Strateji Merkezi gerektirir \n Süpersonik saldırı sırasında vurulamaz, saldırıdan sonra hızı yarıya düşer \n \n Güçlü: binalar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END
+
+CONTROLBAR:ToolTipUSABuildHyersonicAurora
+"4. general yıldızında açılır, puan harcatmaz. Strateji Merkezi gerektirir \n Süpersonik saldırı sırasında vurulamaz, saldırıdan sonra hızı yarıya düşer \n \n Güçlü: binalar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END
+
+CONTROLBAR:ToolTipUSABuildFuelAirAurora
+"4. general yıldızında açılır, puan harcatmaz. Strateji Merkezi gerektirir \n Blackbird'den yüzde 15 hızlı, bombası yüzde 15 güçlü. Hipersonik saldırı sırasında vurulamaz \n Bedeli: saldırıdan sonra yavaşlar \n \n Güçlü: binalar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END
+
+CONTROLBAR:ConstructAmericaJetFuelAirAurora
+"S&R-72"
+END
+
+OBJECT:NWKomur
+"Kömür Santrali"
+END
+
+OBJECT:NWGaz
+"Doğal Gaz Santrali"
+END
+
+CONTROLBAR:ConstructNWKomur
+"Kömür Santral&i"
+END
+
+CONTROLBAR:ConstructNWGaz
+"Doğal Gaz Santral&i"
+END
+
+CONTROLBAR:ToolTipConstructNWKomur
+"ABD üslerine enerji sağlar \n \n Sağlanan Enerji: 4"
+END
+
+CONTROLBAR:ToolTipConstructNWKomurLazer
+"ABD üslerine enerji sağlar \n \n Sağlanan Enerji: 7"
+END
+
+CONTROLBAR:ToolTipConstructNWGaz
+"ABD üslerine enerji sağlar. Kömür Santralinden daha çok enerji verir \n Bedeli: yıkılırsa üs savunmaları enerjisiz kalabilir \n \n Sağlanan Enerji: 5"
+END
+
+UPGRADE:NWConverters
+"Daha İyi Dönüştürücüler"
+END
+
+CONTROLBAR:UpgradeNWConverters
+"Daha İyi Dön&üştürücüler"
+END
+
+CONTROLBAR:ToolTipUpgradeNWConverters
+"Var olan ve yeni bütün santraller yaklaşık yüzde 25 fazla enerji verir: 4 yerine 5, 7 yerine 9, doğal gazda 5 yerine 6 \n Bedeli: yeni santraller yüzde 9 pahalanır"
+END
+
+SCRIPT:TrainingPower
+"Bir ABD Kömür Santralini kurtardınız. Santraller, Amerikan ve Çin kuvvetlerinin üslerine enerji sağlamak için kullanılır. Enerji çubuğunuz üssünüzün ne kadar enerjisi olduğunu gösterir. Üssünüzün enerjisi azalırsa üs savunmaları devre dışı kalabilir ve radarınız kapanır"
+END
+
+HELP:AdvancedRods-01
+"İPUCU: \n Doğal Gaz Santrali, Kömür Santralinden daha fazla enerji sağlar"
+END
+
+ACADEMY:RanOutOfPower
+"GLA'nın enerjiye ihtiyacı yoktur ama Çin ve ABD enerjiyi çerez gibi tüketir. Bir üssü güçlü tutmak isteyen general, savaş makinesini döndürecek bol enerjiye para harcamalıdır. Kömür ya da Doğal Gaz Santrali, Çin'de Nükleer Reaktör inşa edin. Düşük enerji düşük başarı demek olabilir"
+END
+
+GUI:BioFeatures_Pos5
+"Railgun Tank \n Railgun Savunma Kulesi \n LRRC topçusu \n Avenger'lar daha ucuz \n Daha verimli Kömür Santralleri \n Tomahawk Füze Rampası yok"
+END
+
+OBJECT:BattleDrone
+"Repair Drone"
+END
+
+UPGRADE:BattleDrone
+"Tamir Dronu"
+END
+
+CONTROLBAR:ConstructAmericaVehicleBattleDrone
+"Tam&ir Dronu"
+END
+
+CONTROLBAR:ToolTipUSABuildBattleDrone
+"Bağlı olduğu aracın yanından ayrılmaz ve onu tamir eder. Silahı yoktur \n Bir araç aynı anda tek dron taşır"
+END
+
+OBJECT:NWQuadDrone
+"Avcı"
+END
+
+UPGRADE:NWQuadDrone
+"Avcı"
+END
+
+CONTROLBAR:ConstructNWQuadDrone
+"A&vcı"
+END
+
+CONTROLBAR:ToolTipConstructNWQuadDrone
+"Makineli tüfekli, dört pervaneli dron; aracının saldırdığı hedefe saldırır. Tamir Dronundan yüzde 15 pahalıdır ve tamir etmez \n Bir araç aynı anda tek dron taşır \n \n Güçlü: piyade \n Zayıf: tanklar, füzeli piyade"
+END
+
+OBJECT:NWBomberAirfield
+"Büyük Havalimanı"
+END
+
+CONTROLBAR:ConstructNWBomberAirfield
+"&Büyük Havalimanı"
+END
+
+CONTROLBAR:ToolTipConstructNWBomberAirfield
+"Tek geniş pist ve iki büyük hangar. Yalnız Lancer ve Fortress üretir \n Strateji Merkezi gerektirir \n \n Harcanan Enerji: 1"
+END
+
+OBJECT:NWB1
+"Lancer"
+END
+
+OBJECT:NWB52
+"Fortress"
+END
+
+CONTROLBAR:ConstructNWB1
+"&Lancer"
+END
+
+CONTROLBAR:ConstructNWB52
+"&Fortress"
+END
+
+CONTROLBAR:ToolTipConstructNWB1
+"Hızlı bombardıman uçağı. Tek geçişte hat boyunca 12 bomba bırakır, sonra ikmale döner \n Yalnız Karşı Tedbirler geliştirmesini alır. Lancer ve Fortress toplamı en çok 4 olabilir \n \n Güçlü: binalar, araçlar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END
+
+CONTROLBAR:ToolTipConstructNWB52
+"Yavaş ve sağlam bombardıman uçağı. Tek geçişte geniş bir hatta 24 bomba bırakır, sonra ikmale döner \n Yalnız Karşı Tedbirler geliştirmesini alır. Lancer ve Fortress toplamı en çok 4 olabilir \n \n Güçlü: binalar, araçlar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END
+
+CONTROLBAR:NWCarpetBomb
+"&Halı Bombardımanı"
+END
+
+CONTROLBAR:ToolTipNWCarpetBomb
+"Bütün bombaları, seçilen nokta ortada kalacak biçimde uçuş hattı boyunca bırakır \n Hattın altındaki dost birlikler de zarar görür"
+END
+
+OBJECT:NWSr72
+"SR-72"
+END
+
+CONTROLBAR:ConstructNWSr72
+"S&R-72"
+END
+
+CONTROLBAR:ToolTipConstructNWSr72
+"4. general yıldızında açılır, puan harcatmaz. Strateji Merkezi gerektirir \n Blackbird'den yüzde 15 hızlı, bombası yüzde 15 güçlü. Hipersonik saldırı sırasında vurulamaz \n Bedeli: saldırıdan sonra yavaşlar \n \n Güçlü: binalar \n Zayıf: avcı uçakları, uçaksavar birlikleri"
+END

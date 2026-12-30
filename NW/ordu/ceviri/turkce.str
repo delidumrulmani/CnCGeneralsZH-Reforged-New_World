@@ -1,0 +1,649 @@
+// Ordu: Turkce -> Data\Turkish\Generals.str
+
+OBJECT:TurkiyeM60T
+"M60T"
+END
+
+CONTROLBAR:ConstructTurkiyeM60T
+"&M60T"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeM60T
+"Ucuz ve hızlı ana tank. Fiyatı, hızı ve canı Scorpion kadar, menzili Abrams kadar \n \n Güçlü: tanklar, araçlar \n Zayıf: hava birimleri, füzeli piyade"
+END
+
+OBJECT:TurkiyeKirpi
+"Kirpi"
+END
+
+CONTROLBAR:ConstructTurkiyeKirpi
+"&Kirpi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeKirpi
+"Mayına dayanıklı araç. 5 piyade taşır; içindekiler ateş edebilir \n \n Güçlü: piyade \n Zayıf: tanklar"
+END
+
+OBJECT:TurkiyeKorkut
+"Korkut"
+END
+
+CONTROLBAR:ConstructTurkiyeKorkut
+"K&orkut"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeKorkut
+"Paletli, hızlı atışlı uçaksavar topu \n \n Güçlü: hava birimleri, piyade \n Zayıf: tanklar"
+END
+
+OBJECT:TurkiyeKaplan
+"Kaplan STA"
+END
+
+CONTROLBAR:ConstructTurkiyeKaplan
+"Ka&plan STA"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeKaplan
+"Uzun menzilli tanksavar füzesi atar \n \n Güçlü: tanklar, araçlar \n Zayıf: piyade, hava birimleri"
+END
+
+OBJECT:TurkiyeInfantryKaraok
+"Karaok Gunner"
+END
+
+CONTROLBAR:ConstructTurkiyeInfantryKaraok
+"&Karaok Gunner"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeInfantryKaraok
+"Omuzdan atılan füzeyle araçlara ve hava birimlerine vurur. Lazer güdümüyle daha sık atar \n \n Güçlü: araçlar, hava birimleri \n Zayıf: piyade"
+END
+
+OBJECT:TurkiyeInfantryCommando
+"Maroon Beret"
+END
+
+CONTROLBAR:ConstructTurkiyeInfantryCommando
+"&Maroon Beret"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeInfantryCommando
+"Kahraman. Ateş edene kadar gizlidir; uçurum tırmanır, patlayıcı kurar, bıçakla sessizce öldürür. Aynı anda yalnız bir tane \n \n Savunma Sanayi Tesisi gerektirir \n \n Güçlü: piyade, binalar \n Zayıf: araçlar, gizli birim seziciler"
+END
+
+OBJECT:TurkiyeVehicleCobra
+"Cobra II"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleCobra
+"&Cobra II"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleCobra
+"Hızlı keşif aracı. Uzağı görür, gizli birimleri fark eder, makineli tüfek taşır \n \n Güçlü: piyade, gizli birimler \n Zayıf: tanklar"
+END
+
+OBJECT:TurkiyeVehicleAmbulance
+"Field Ambulance"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleAmbulance
+"Fiel&d Ambulance"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleAmbulance
+"Yakınındaki piyadeyi iyileştirir, araçları onarır, zehir ve radyasyonu temizler. 3 piyade taşır, silahsızdır"
+END
+
+OBJECT:TurkiyeVehicleAtak
+"T129 ATAK"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleAtak
+"T129 &ATAK"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleAtak
+"20 mm toplu, dört tanksavar füzeli taarruz helikopteri \n \n Güçlü: araçlar, piyade \n Zayıf: uçaksavar savunmaları, savaş uçakları"
+END
+
+OBJECT:TurkiyeTayfunBase
+"Tayfun Füze Üssü"
+END
+
+CONTROLBAR:ConstructTurkiyeTayfunBase
+"&Tayfun Füze Üssü"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeTayfunBase
+"Süper silah. Üç hareketli Tayfun fırlatıcısını sırayla çıkarır, kaybedilenin yerine yenisini gönderir. Geri sayımı herkes görür. Üs yıkılırsa fırlatıcılar da yok olur \n \n Savunma Sanayi Tesisi gerektirir"
+END
+
+OBJECT:TurkiyeVehicleTayfun
+"Tayfun Launcher"
+END
+
+OBJECT:NWTayfunMissile
+"Tayfun"
+END
+
+OBJECT:NWAkinciJet
+"Bayraktar Akıncı"
+END
+
+CONTROLBAR:TurkiyeSelectTayfun
+"Fırlatıcıları &Seç"
+END
+
+CONTROLBAR:ToolTipTurkiyeSelectTayfun
+"Haritadaki bütün Tayfun fırlatıcılarını seçer; ortak salvo için hazır olur"
+END
+
+CONTROLBAR:TurkiyeTayfun
+"&Tayfun Salvosu"
+END
+
+CONTROLBAR:ToolTipTurkiyeTayfun
+"Seçili fırlatıcıların her biri hedefe aynı anda bir balistik füze atar. Füzeler havada durdurulamaz. Geri sayım ortaktır: seçilmeyen fırlatıcı sonraki salvoyu bekler"
+END
+
+GUI:SuperweaponTurkiyeTayfun
+"Tayfun"
+END
+
+GUI:SuperweaponTurkiyeTayfun_Short
+"Tayfun"
+END
+
+UPGRADE:TurkiyeReactiveArmor1
+"Reaktif Zırh 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeReactiveArmor1
+"&Reaktif Zırh 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeReactiveArmor1
+"Kazanç: M60T, T-155 Fırtına ve Kaplan STA canı yüzde 5 artar \n Bedel: hızları yüzde 3 düşer"
+END
+
+UPGRADE:TurkiyeReactiveArmor2
+"Reaktif Zırh 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeReactiveArmor2
+"&Reaktif Zırh 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeReactiveArmor2
+"Kazanç: M60T, T-155 Fırtına ve Kaplan STA canı yüzde 10 artar \n Bedel: hızları yüzde 6 düşer"
+END
+
+UPGRADE:TurkiyeReactiveArmor3
+"Reaktif Zırh 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeReactiveArmor3
+"&Reaktif Zırh 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeReactiveArmor3
+"Kazanç: M60T, T-155 Fırtına ve Kaplan STA canı yüzde 15 artar \n Bedel: hızları yüzde 9 düşer"
+END
+
+UPGRADE:TurkiyeSmartMunitions1
+"Akıllı Mühimmat 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeSmartMunitions1
+"Akı&llı Mühimmat 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeSmartMunitions1
+"Kazanç: Bayraktar TB2, Bayraktar Kızılelma ve T129 ATAK hasarı yüzde 5 artar \n Bedel: fiyatları yüzde 3 artar"
+END
+
+UPGRADE:TurkiyeSmartMunitions2
+"Akıllı Mühimmat 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeSmartMunitions2
+"Akı&llı Mühimmat 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeSmartMunitions2
+"Kazanç: Bayraktar TB2, Bayraktar Kızılelma ve T129 ATAK hasarı yüzde 10 artar \n Bedel: fiyatları yüzde 6 artar"
+END
+
+UPGRADE:TurkiyeSmartMunitions3
+"Akıllı Mühimmat 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeSmartMunitions3
+"Akı&llı Mühimmat 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeSmartMunitions3
+"Kazanç: Bayraktar TB2, Bayraktar Kızılelma ve T129 ATAK hasarı yüzde 15 artar \n Bedel: fiyatları yüzde 9 artar"
+END
+
+UPGRADE:TurkiyeAirburstAmmo1
+"Parçacıklı Mühimmat 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeAirburstAmmo1
+"&Parçacıklı Mühimmat 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAirburstAmmo1
+"Kazanç: Korkut hasarı yüzde 5 artar \n Bedel: hızı yüzde 3 düşer"
+END
+
+UPGRADE:TurkiyeAirburstAmmo2
+"Parçacıklı Mühimmat 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeAirburstAmmo2
+"&Parçacıklı Mühimmat 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAirburstAmmo2
+"Kazanç: Korkut hasarı yüzde 10 artar \n Bedel: hızı yüzde 6 düşer"
+END
+
+UPGRADE:TurkiyeAirburstAmmo3
+"Parçacıklı Mühimmat 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeAirburstAmmo3
+"&Parçacıklı Mühimmat 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAirburstAmmo3
+"Kazanç: Korkut hasarı yüzde 15 artar \n Bedel: hızı yüzde 9 düşer"
+END
+
+UPGRADE:TurkiyeGuidedShell1
+"Güdümlü Top Mermisi 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeGuidedShell1
+"Güdümlü &Top Mermisi 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeGuidedShell1
+"Kazanç: T-155 Fırtına hasarı yüzde 5 artar \n Bedel: üretim süresi yüzde 3 uzar"
+END
+
+UPGRADE:TurkiyeGuidedShell2
+"Güdümlü Top Mermisi 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeGuidedShell2
+"Güdümlü &Top Mermisi 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeGuidedShell2
+"Kazanç: T-155 Fırtına hasarı yüzde 10 artar \n Bedel: üretim süresi yüzde 6 uzar"
+END
+
+UPGRADE:TurkiyeGuidedShell3
+"Güdümlü Top Mermisi 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeGuidedShell3
+"Güdümlü &Top Mermisi 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeGuidedShell3
+"Kazanç: T-155 Fırtına hasarı yüzde 15 artar \n Bedel: üretim süresi yüzde 9 uzar"
+END
+
+UPGRADE:TurkiyeMineHull1
+"Mayın Korumalı Gövde 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeMineHull1
+"Mayın Korumalı Gö&vde 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMineHull1
+"Kazanç: Kirpi, Cobra II ve Field Ambulance canı yüzde 5 artar \n Bedel: fiyatları yüzde 3 artar"
+END
+
+UPGRADE:TurkiyeMineHull2
+"Mayın Korumalı Gövde 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeMineHull2
+"Mayın Korumalı Gö&vde 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMineHull2
+"Kazanç: Kirpi, Cobra II ve Field Ambulance canı yüzde 10 artar \n Bedel: fiyatları yüzde 6 artar"
+END
+
+UPGRADE:TurkiyeMineHull3
+"Mayın Korumalı Gövde 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeMineHull3
+"Mayın Korumalı Gö&vde 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMineHull3
+"Kazanç: Kirpi, Cobra II ve Field Ambulance canı yüzde 15 artar \n Bedel: fiyatları yüzde 9 artar"
+END
+
+UPGRADE:TurkiyeAdvancedTargeting1
+"Gelişmiş Hedefleme 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeAdvancedTargeting1
+"&Gelişmiş Hedefleme 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAdvancedTargeting1
+"Kazanç: Kaplan STA menzili yüzde 5 artar \n Bedel: atış hızı yüzde 3 düşer"
+END
+
+UPGRADE:TurkiyeAdvancedTargeting2
+"Gelişmiş Hedefleme 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeAdvancedTargeting2
+"&Gelişmiş Hedefleme 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAdvancedTargeting2
+"Kazanç: Kaplan STA menzili yüzde 10 artar \n Bedel: atış hızı yüzde 6 düşer"
+END
+
+UPGRADE:TurkiyeAdvancedTargeting3
+"Gelişmiş Hedefleme 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeAdvancedTargeting3
+"&Gelişmiş Hedefleme 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAdvancedTargeting3
+"Kazanç: Kaplan STA menzili yüzde 15 artar \n Bedel: atış hızı yüzde 9 düşer"
+END
+
+UPGRADE:TurkiyeDomesticProduction1
+"Yerli Üretim 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeDomesticProduction1
+"&Yerli Üretim 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeDomesticProduction1
+"Kazanç: Piyade, araç ve hava aracı fiyatları yüzde 5 düşer \n Bedel: üretim süreleri yüzde 3 uzar"
+END
+
+UPGRADE:TurkiyeDomesticProduction2
+"Yerli Üretim 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeDomesticProduction2
+"&Yerli Üretim 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeDomesticProduction2
+"Kazanç: Piyade, araç ve hava aracı fiyatları yüzde 10 düşer \n Bedel: üretim süreleri yüzde 6 uzar"
+END
+
+UPGRADE:TurkiyeDomesticProduction3
+"Yerli Üretim 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeDomesticProduction3
+"&Yerli Üretim 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeDomesticProduction3
+"Kazanç: Piyade, araç ve hava aracı fiyatları yüzde 15 düşer \n Bedel: üretim süreleri yüzde 9 uzar"
+END
+
+UPGRADE:TurkiyeCountermeasures
+"Karşı Tedbir"
+END
+
+CONTROLBAR:UpgradeTurkiyeCountermeasures
+"&Karşı Tedbir"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeCountermeasures
+"Kazanç: Bayraktar TB2, Bayraktar Kızılelma ve T129 ATAK ısı fişeği atar, füzelerin üçte birine yakını şaşar \n Bedel: fiyatları yüzde 9 artar"
+END
+
+UPGRADE:TurkiyeMilitaryAcademy
+"Harp Okulu Eğitimi"
+END
+
+CONTROLBAR:UpgradeTurkiyeMilitaryAcademy
+"&Harp Okulu Eğitimi"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMilitaryAcademy
+"Kazanç: Muharip birimler yüzde 30 daha hızlı deneyim kazanır \n Bedel: üretim süreleri yüzde 9 uzar"
+END
+
+SCIENCE:TurkiyeTankEgitimi
+"Tank Eğitimi"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeTankEgitimi
+"M60T tankları kıdemli olarak üretilir"
+END
+
+SCIENCE:TurkiyeTopcuEgitimi
+"Topçu Eğitimi"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeTopcuEgitimi
+"T-155 Fırtına ve TR-300 Kasırga kıdemli olarak üretilir"
+END
+
+SCIENCE:TurkiyeTopcuAtesi
+"Topçu Ateşi"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeTopcuAtesi
+"Harita dışındaki bataryalar hedef bölgeyi döver \n \n Seviye 1: 12 mermi \n Seviye 2: 24 mermi \n Seviye 3: 36 mermi"
+END
+
+CONTROLBAR:TurkiyeTopcuAtesi
+"To&pçu Ateşi"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeTopcuAtesi
+"Topçu Ateşi"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeTopcuAtesi
+"Harita dışındaki bataryalar hedef bölgeyi döver"
+END
+
+SCIENCE:TurkiyeHavaIndirme
+"Hava İndirme"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeHavaIndirme
+"Rifleman birlikleri seçilen noktaya paraşütle iner \n \n Seviye 1: 5 \n Seviye 2: 10 \n Seviye 3: 15"
+END
+
+CONTROLBAR:TurkiyeHavaIndirme
+"&Hava İndirme"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeHavaIndirme
+"Hava İndirme"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeHavaIndirme
+"Rifleman birlikleri seçilen noktaya paraşütle iner"
+END
+
+SCIENCE:TurkiyeElektronikHarp
+"Elektronik Harp Darbesi"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeElektronikHarp
+"Geniş bir alandaki araçları ve binaları bir süre durdurur; hava araçları düşer"
+END
+
+CONTROLBAR:TurkiyeElektronikHarp
+"E&lektronik Harp Darbesi"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeElektronikHarp
+"Elektronik Harp Darbesi"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeElektronikHarp
+"Geniş bir alandaki araçları ve binaları bir süre durdurur; hava araçları düşer"
+END
+
+SCIENCE:TurkiyeAkinci
+"Akıncı Taarruzu"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeAkinci
+"Bir Bayraktar Akıncı hedefe 14 bomba bırakır"
+END
+
+CONTROLBAR:TurkiyeAkinci
+"A&kıncı Taarruzu"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeAkinci
+"Akıncı Taarruzu"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeAkinci
+"Bir Bayraktar Akıncı hedefe 14 bomba bırakır"
+END
+
+SCIENCE:TurkiyeKart6A
+"Seri Üretim"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart6A
+"Araçların ve hava araçlarının maliyeti yüzde 15 düşer."
+END
+
+SCIENCE:TurkiyeKart6AShort
+"Araçlar ucuzlar"
+END
+
+SCIENCE:TurkiyeKart6B
+"Muharebe Tecrübesi"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart6B
+"Muharip birimler yarı yarıya daha hızlı deneyim kazanır."
+END
+
+SCIENCE:TurkiyeKart6BShort
+"Hızlı deneyim"
+END
+
+SCIENCE:TurkiyeKart7A
+"Ağır Tank Zırhı"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart7A
+"M60T tankları beşte bir daha fazla hasar kaldırır, 455'ten 546'ya."
+END
+
+SCIENCE:TurkiyeKart7AShort
+"M60T dayanıklı"
+END
+
+SCIENCE:TurkiyeKart7B
+"Refakat Zırhı"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart7B
+"Korkut ve Kaplan STA dörtte bir daha fazla hasar kaldırır, 300'den 375'e ve 240'tan 300'e."
+END
+
+SCIENCE:TurkiyeKart7BShort
+"Korkut, Kaplan dayanıklı"
+END
+
+SCIENCE:TurkiyeKart8A
+"Sertleştirilmiş Mevziler"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart8A
+"Tank Avcısı Mevzii ve Alçak İrtifa Kulesi dörtte bir daha fazla hasar kaldırır, 1000'den 1250'ye."
+END
+
+SCIENCE:TurkiyeKart8AShort
+"Savunmalar dayanıklı"
+END
+
+SCIENCE:TurkiyeKart8B
+"Hava Koruması"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart8B
+"T129 ATAK ve Bayraktar TB2 beşte bir daha fazla hasar kaldırır, 210'dan 252'ye ve 100'den 120'ye."
+END
+
+SCIENCE:TurkiyeKart8BShort
+"ATAK, TB2 dayanıklı"
+END
+
+SCIENCE:TurkiyeKart9A
+"Çelik Yelek"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart9A
+"Rifleman ve Karaok Gunner dörtte bir daha fazla hasar kaldırır, 180'den 225'e ve 100'den 125'e."
+END
+
+SCIENCE:TurkiyeKart9AShort
+"Piyade dayanıklı"
+END
+
+SCIENCE:TurkiyeKart9B
+"Topçu Zırhı"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart9B
+"T-155 Fırtına ve TR-300 Kasırga dörtte bir daha fazla hasar kaldırır, 260'tan 325'e ve 180'den 225'e."
+END
+
+SCIENCE:TurkiyeKart9BShort
+"Topçu dayanıklı"
+END
+
+SCIENCE:TurkiyeKart10A
+"Seçkin Tank Mürettebatı"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart10A
+"M60T tankları seçkin olarak üretilir."
+END
+
+SCIENCE:TurkiyeKart10AShort
+"M60T seçkin çıkar"
+END
+
+SCIENCE:TurkiyeKart10B
+"Saha Onarımı"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart10B
+"Araçlar 5 saniye hasar almazsa kendini onarır."
+END
+
+SCIENCE:TurkiyeKart10BShort
+"Araçlar kendini onarır"
+END

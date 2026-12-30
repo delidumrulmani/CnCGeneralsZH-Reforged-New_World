@@ -1,0 +1,44 @@
+# Sentinel (SupW_AmericaVehicleSentinel)
+ad = "NWSentinel"
+glb = "sentinel_t25.glb"
+kip = "ada"
+portre = "abd2"
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [16.6, 15.0, 16.6]
+kaydir = [0.0, 0.0, 5.5]
+[butce]
+uzak_ekran = 0.0015
+[kemik]
+TURRET = [-2.2, 0.0, 6.8]
+TURRETEL = [-2.2, 0.0, 9.6, "TURRET"]
+WEAPONA01 = [0.2, 0.53, 10.4, "TURRETEL"]
+WEAPONA02 = [0.2, -0.53, 10.4, "TURRETEL"]
+WEAPONA03 = [0.2, 0.53, 9.3, "TURRETEL"]
+WEAPONA04 = [0.2, -0.53, 9.3, "TURRETEL"]
+SMOKE01 = [-3.0, 0.0, 6.4]
+SMOKE02 = [3.0, 1.0, 6.4]
+[parca.govde]
+[parca.taret]
+mesh = "TURRET"
+kemik = "TURRET"
+kutu = [[-5, 0, -2, 2, 6.9, 9.5]]
+[parca.kutu]                           # yükseltmeyle gelen dörtlü füze kutusu
+uzakta_yok = true
+mesh = "ROKETUP01"
+kemik = "TURRETEL"
+taban = -60
+kutu = [[-5, 0.5, -0.7, 0.7, 8.6, 11.5]]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [0.8, 3.4, 1.2, 2.5]
+[[takim]]
+parca = "kutu"
+yon = "z"
+kutu = [-4.0, -1.0, 0.1, 0.8]
+[renk]
+rgb = [128, 122, 103]                  # eski NWSentinel
+boya = "hepsi"
+karsitlik = 22.0

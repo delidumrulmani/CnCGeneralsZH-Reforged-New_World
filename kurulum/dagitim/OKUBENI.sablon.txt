@@ -1,0 +1,73 @@
+NEWWORLD @SURUM@  (Reforged @TABAN@)
+Command & Conquer Generals - Zero Hour için ücretsiz topluluk modu
+
+GEREKENLER
+  - Windows 10 ya da 11 (64 bit)
+  - Command & Conquer Generals Zero Hour (Steam ya da EA App)
+  - Resmi Reforged @TABAN@@TABANUSTU@: https://zerohour.gg
+
+KURMA
+  1. Oyunu ve başlatıcıyı kapatın. Zip dosyasının tamamını bir klasöre çıkarın.
+  2. KUR.bat'a çift tıklayın, ekrandaki yeri onaylayın.
+  3. Masaüstündeki "Zero Hour NewWorld" kısayoluyla oynayın.
+  Dil: Options > System > Language > Türkçe
+
+  Özgün oyununuz değişmez. NewWorld ayrı bir klasöre kurulur; büyük arşivler aynı
+  sürücüde yeniden yer kaplamaz. Yönetici izni istemez.
+  exe imzasızdır: Windows SmartScreen uyarı gösterebilir, kaynak kodu KAYNAK.txt'deki adrestedir.
+
+GÜNCELLEME VE ONARMA
+  Yeni paketin (ya da aynısının) KUR.bat dosyasını çalıştırın. Kayıtlarınız korunur.
+  Oyunun dosyaları bozulduysa: KUR.bat -Onar
+
+KALDIRMA
+  Kurulum klasöründeki KALDIR.bat. Kayıtlarınız "veri" klasöründe kalır.
+
+ÇEVRİMİÇİ
+  NewWorld ile resmi Reforged odalarına girilmez; onlar için özgün oyunu başlatıcıdan açın.
+  Arkadaşlarla (LAN) oynamak için herkeste aynı NewWorld paketi ve aynı Reforged sürümü olmalı.
+
+SORUN OLURSA
+  Kurulum klasöründeki kurulum-gunlugu.txt dosyasını iletin.
+
+------------------------------------------------------------------------------
+
+NEWWORLD @SURUM@  (Reforged @TABAN@)
+A free community mod for Command & Conquer Generals - Zero Hour
+
+YOU NEED
+  - Windows 10 or 11 (64-bit)
+  - Command & Conquer Generals Zero Hour (Steam or EA App)
+  - The official Reforged @TABAN@@TABANUSTU@: https://zerohour.gg
+
+INSTALL
+  1. Close the game and the launcher. Extract the whole zip into a folder.
+  2. Double-click KUR.bat and confirm the folder it shows.
+  3. Play with the "Zero Hour NewWorld" shortcut on the desktop.
+
+  Your original game is not changed. NewWorld goes into its own folder; the large archives
+  take no extra space on the same drive. No administrator rights needed.
+  The exe is unsigned: Windows SmartScreen may warn you; its source code is at the address in KAYNAK.txt.
+
+UPDATE / REPAIR
+  Run KUR.bat from the new (or the same) package. Your saves are kept.
+  If game files are damaged: KUR.bat -Onar
+
+UNINSTALL
+  Run KALDIR.bat in the install folder. Your saves stay in the "veri" folder.
+
+ONLINE
+  NewWorld cannot join the official Reforged rooms; start the original game from its launcher for those.
+  To play with friends (LAN), everyone needs the same NewWorld package and the same Reforged version.
+
+PROBLEMS
+  Send us kurulum-gunlugu.txt from the install folder.
+
+------------------------------------------------------------------------------
+
+LİSANS / LICENSE
+  GNU GPL v3 + Electronic Arts ek şartları / additional terms: LICENSE.md, NOTICE.md
+  Varlıkların kökeni / asset origins: VARLIKLAR.md      Kaynak kodu / source code: KAYNAK.txt
+  Garanti yoktur / no warranty. Oyunun dosyaları pakette yoktur / no game files included.
+  Electronic Arts ile bağlantılı değildir, onun tarafından onaylanmamıştır.
+  Not affiliated with or endorsed by Electronic Arts.

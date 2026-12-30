@@ -1,0 +1,100 @@
+# Cobra; ABD, ABD Lazer (NWCobra)
+ad = "NWCobra"
+glb = "cobra_t25.glb"
+kip = "ada"
+portre = "unite"
+taban = -40
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [46.584, 47.392, 46.584]
+kaydir = [-1.098, 0.000, 5.925]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.006
+[kemik]
+PROPELLER01 = [4.90, 0.00, 11.80]
+PROPELLER02 = [-20.60, -0.90, 8.20]
+TURRET = [16.20, 0.00, 2.60]
+MUZZLE01 = [20.40, 0.00, 1.80, "TURRET"]
+TURRETFX01 = [20.40, 0.00, 1.80, "TURRET"]
+WEAPONA01 = [6.30, 4.90, 3.73]
+WEAPONA02 = [6.30, -4.90, 3.75]
+WEAPONA03 = [6.30, 4.90, 3.73]
+WEAPONA04 = [6.30, -4.90, 3.75]
+WEAPONB01 = [7.30, 2.90, 3.12]
+WEAPONB02 = [7.30, -2.90, 3.13]
+SMOKE01 = [-3.00, 0.00, 5.38]
+SMOKE02 = [-1.80, 0.60, 7.57]
+SMOKE03 = [-12.00, 0.00, 5.35]
+FLARE01 = [-10.00, 1.20, 6.40]
+FLARE02 = [-10.00, -1.20, 6.40]
+ENGINE01 = [-7.00, 2.20, 10.20]
+ENGINE02 = [-7.00, -2.20, 10.20]
+[parca.govde]
+[parca.taret]
+mesh = "TURRET"
+kemik = "TURRET"
+taban = -60
+kutu = [[16.294, 16.334, -0.043, -0.003, 1.788, 1.828], [17.921, 17.961, -0.136, -0.096, 1.697, 1.737], [17.887, 17.927, -0.089, -0.049, 1.834, 1.874], [17.887, 17.927, 0.003, 0.043, 1.834, 1.874], [17.887, 17.927, 0.061, 0.101, 1.697, 1.737], [18.558, 18.598, -0.020, 0.020, 1.766, 1.806], [18.853, 18.893, -0.020, 0.020, 1.709, 1.749]]
+[parca.rotor1]
+mesh = "PROPELLER01"
+kemik = "PROPELLER01"
+eski = "PROPELLER01"
+eski_klasor = "unite"
+kaydir = [3.7, 0.0, -3.6]
+uzakta = true
+[parca.rotor2]
+mesh = "PROPELLER02"
+kemik = "PROPELLER02"
+eski = "PROPELLER02"
+eski_klasor = "unite"
+kaydir = [1.0, 0.05, -5.1]
+uzakta = true
+[parca.f1]
+mesh = "WEAPONA01"
+kemik = "WEAPONA01"
+eski = "WEAPONA01"
+eski_klasor = "unite"
+kaydir = [3.32, -0.2, -1.08]
+yogunluk = 0.6
+[parca.f2]
+mesh = "WEAPONA02"
+kemik = "WEAPONA02"
+eski = "WEAPONA02"
+eski_klasor = "unite"
+kaydir = [3.32, 0.2, -1.06]
+yogunluk = 0.6
+[parca.f3]
+mesh = "WEAPONA03"
+kemik = "WEAPONA03"
+eski = "WEAPONA03"
+eski_klasor = "unite"
+kaydir = [3.32, -0.2, -1.1]
+yogunluk = 0.6
+[parca.f4]
+mesh = "WEAPONA04"
+kemik = "WEAPONA04"
+eski = "WEAPONA04"
+eski_klasor = "unite"
+kaydir = [3.32, 0.2, -1.08]
+yogunluk = 0.6
+[parca.ek]
+mesh = "MISSILEUPGRADE"
+eski = "MISSILEUPGRADE"
+eski_klasor = "unite"
+kaydir = [3.45, 0.0, -1.49]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [4.85, 7.85, 5.05, 6.45]
+[renk]
+rgb = [100, 102, 77]
+boya = "hepsi"
+karsitlik = 22.0
+[canlandirma]
+duz = true
+kare = 60
+[canlandirma.kemik]
+PROPELLER01 = ["Z", 0, 1800]
+PROPELLER02 = ["Y", 0, 2160]

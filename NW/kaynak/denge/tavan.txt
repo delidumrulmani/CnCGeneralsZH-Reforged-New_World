@@ -1,0 +1,38 @@
+{
+ "Upgrade_ChinaBlackNapalm": {
+  "ChinaJetMIG": 1.574,
+  "ChinaTankDragon": 1.25,
+  "Tank_ChinaJetMIG": 1.574,
+  "Tank_ChinaTankDragon": 1.25,
+  "Infa_ChinaTankDragon": 1.25,
+  "Infa_ChinaJetMIG": 1.574,
+  "Nuke_ChinaTankDragon": 1.25
+ },
+ "Upgrade_NWIkinciSilah": {
+  "ChinaGattlingCannon": 1.672,
+  "Tank_ChinaGattlingCannon": 1.672,
+  "Infa_ChinaGattlingCannon": 1.672,
+  "Nuke_ChinaGattlingCannon": 1.672
+ },
+ "Upgrade_GLAArmTheMob": {
+  "GLAInfantryAngryMobPistol01": 4.74,
+  "GLAInfantryAngryMobRock02": 1.948,
+  "GLAInfantryAngryMobPistol03": 4.74,
+  "GLAInfantryAngryMobRock04": 1.948,
+  "GLAInfantryAngryMobPistol05": 4.74
+ },
+ "Upgrade_GLABuggyAmmo": {
+  "GLAVehicleRocketBuggy": 1.707,
+  "Chem_GLAVehicleRocketBuggy": 1.707,
+  "Demo_GLAVehicleRocketBuggy": 1.707,
+  "Slth_GLAVehicleRocketBuggy": 1.707
+ },
+ "Chem_Upgrade_GLAAnthraxGamma": {
+  "Chem_GLAInfantryRebel": 1.25,
+  "Chem_GLATunnelNetwork": 1.25,
+  "Chem_GLAInfantryTunnelDefender": 1.298,
+  "Chem_GLAVehicleToxinTruck": 1.639,
+  "Chem_GLAInfantryStingerSoldier": 1.931,
+  "Chem_GLAVehicleStinger": 1.931
+ }
+}

@@ -1,0 +1,109 @@
+// v2-abd1: kaynak/abd1/metin.py uretti
+
+OBJECT:NWTomcat
+"Tomcat"
+END
+
+CONTROLBAR:ConstructNWTomcat
+"&Tomcat"
+END
+
+CONTROLBAR:ToolTipConstructNWTomcat
+"Kanatları geriye açılan önleme uçağı. Dört füzesi, Amerikan avcı uçakları içinde en uzun menzillisidir \n \n Güçlü: tanklar, binalar, hava araçları \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+OBJECT:NWBlackWidow
+"BlackWidow"
+END
+
+CONTROLBAR:ConstructNWBlackWidow
+"&BlackWidow"
+END
+
+CONTROLBAR:ToolTipConstructNWBlackWidow
+"Dört füzesini gövdesinin içinde taşıyan ağır avcı uçağı \n Radar Emici Kaplama ile gizlenir \n \n Güçlü: tanklar, binalar, hava araçları \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+OBJECT:NWHornet
+"Hornet"
+END
+
+CONTROLBAR:ConstructNWHornet
+"&Hornet"
+END
+
+CONTROLBAR:ToolTipConstructNWHornet
+"Raptor'un yarı fiyatına dört füze taşır \n Buna karşılık yükü ve canı yüzde 30 azdır \n \n Güçlü: tanklar, binalar, hava araçları \n Zayıf: füzeli piyade, uçaksavar savunmaları"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRadarCoatingRaptor
+"Raptor'lar ve general güçleriyle gelen bombardıman uçakları gizlenir. Raptor, ateş ederken görünür \n Bedeli: bu uçaklar yüzde 9 yavaşlar, Raptor'lar yüzde 9 pahalanır"
+END
+
+CONTROLBAR:ToolTipUpgradeNWRadarCoatingWidow
+"BlackWidow'lar ve general güçleriyle gelen bombardıman uçakları gizlenir. BlackWidow, ateş ederken görünür \n Bedeli: bu uçaklar yüzde 9 yavaşlar, BlackWidow'lar yüzde 9 pahalanır"
+END
+
+UPGRADE:NWEngines1
+"Yeni Nesil Motorlar 1"
+END
+
+CONTROLBAR:UpgradeNWEngines1
+"Yeni Nesil &Motorlar 1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEngines1
+"3 kademenin 1. kademesi. Avcı uçakları, Blackbird ve Comanche başlangıca göre yüzde 5 hızlanır \n Bedeli: başlangıca göre yüzde 3 pahalanırlar"
+END
+
+UPGRADE:NWEngines2
+"Yeni Nesil Motorlar 2"
+END
+
+CONTROLBAR:UpgradeNWEngines2
+"Yeni Nesil &Motorlar 2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEngines2
+"3 kademenin 2. kademesi. Avcı uçakları, Blackbird ve Comanche başlangıca göre yüzde 10 hızlanır \n Bedeli: başlangıca göre yüzde 6 pahalanırlar"
+END
+
+UPGRADE:NWEngines3
+"Yeni Nesil Motorlar 3"
+END
+
+CONTROLBAR:UpgradeNWEngines3
+"Yeni Nesil &Motorlar 3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEngines3
+"3 kademenin 3. kademesi. Avcı uçakları, Blackbird ve Comanche başlangıca göre yüzde 15 hızlanır \n Bedeli: başlangıca göre yüzde 9 pahalanırlar"
+END
+
+OBJECT:B52
+"Bombardıman Uçağı"
+END
+
+CONTROLBAR:ToolTipUSABuildMedic
+"Çevresindeki ve içindeki askerleri iyileştirir. Zehri ve radyasyonu temizler \n Araç tamir etmez, o iş Hercules'indir \n \n Silahsız"
+END
+
+OBJECT:NWHercules
+"Hercules"
+END
+
+CONTROLBAR:ConstructNWHercules
+"&Hercules"
+END
+
+CONTROLBAR:ToolTipConstructNWHercules
+"Zırhlı kurtarma aracı. Durup vincini kaldırır ve çevresindeki bütün kara araçlarını tamir eder \n Yürürken tamir edemez, asker iyileştirmez. Üç asker taşır \n \n Silahsız"
+END
+
+CONTROLBAR:NWFieldRepair
+"Saha &Tamiri"
+END
+
+CONTROLBAR:ToolTipNWFieldRepair
+"Olduğu yerde durur, 2 saniyede açılır ve yeni emir alana kadar çevresindeki kara araçlarını tamir eder \n Yola çıkmadan önce 2 saniyede toplanır"
+END

@@ -1,0 +1,441 @@
+// NW/denge: kaynak/denge/uret_bedel.py uretti; elle duzenlemeyin
+
+CONTROLBAR:ToolTipNWDengeAmericaCompositeArmor1
+"More tank health \n Gain: health up 5 percent \n Drawback: speed down 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaCompositeArmor2
+"More tank health \n Gain: health up 10 percent \n Drawback: speed down 6 percent"
+END
+
+UPGRADE:NWDengeAmericaCompositeArmor2
+"Composite Armor 2"
+END
+
+CONTROLBAR:NWDengeAmericaCompositeArmor2
+"Composite Armor 2"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaCompositeArmor3
+"More tank health \n Gain: health up 15 percent \n Drawback: speed down 9 percent"
+END
+
+UPGRADE:NWDengeAmericaCompositeArmor3
+"Composite Armor 3"
+END
+
+CONTROLBAR:NWDengeAmericaCompositeArmor3
+"Composite Armor 3"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaDroneArmor1
+"More drone health \n Gain: health up 5 percent \n Drawback: speed down 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaDroneArmor2
+"More drone health \n Gain: health up 10 percent \n Drawback: speed down 6 percent"
+END
+
+UPGRADE:NWDengeAmericaDroneArmor2
+"Drone Armor 2"
+END
+
+CONTROLBAR:NWDengeAmericaDroneArmor2
+"Drone Armor 2"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaDroneArmor3
+"More drone health \n Gain: health up 15 percent \n Drawback: speed down 9 percent"
+END
+
+UPGRADE:NWDengeAmericaDroneArmor3
+"Drone Armor 3"
+END
+
+CONTROLBAR:NWDengeAmericaDroneArmor3
+"Drone Armor 3"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaAircraftArmor1
+"More MiG health \n Gain: health up 5 percent \n Drawback: speed down 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaAircraftArmor2
+"More MiG health \n Gain: health up 10 percent \n Drawback: speed down 6 percent"
+END
+
+UPGRADE:NWDengeChinaAircraftArmor2
+"MiG Armor 2"
+END
+
+CONTROLBAR:NWDengeChinaAircraftArmor2
+"MiG Armor 2"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaAircraftArmor3
+"More MiG health \n Gain: health up 15 percent \n Drawback: speed down 9 percent"
+END
+
+UPGRADE:NWDengeChinaAircraftArmor3
+"MiG Armor 3"
+END
+
+CONTROLBAR:NWDengeChinaAircraftArmor3
+"MiG Armor 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAFortifiedStructure1
+"More building health \n Gain: health up 5 percent \n Drawback: cost up 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAFortifiedStructure2
+"More building health \n Gain: health up 10 percent \n Drawback: cost up 6 percent"
+END
+
+UPGRADE:NWDengeGLAFortifiedStructure2
+"Fortified Structure 2"
+END
+
+CONTROLBAR:NWDengeGLAFortifiedStructure2
+"Fortified Structure 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAFortifiedStructure3
+"More building health \n Gain: health up 15 percent \n Drawback: cost up 9 percent"
+END
+
+UPGRADE:NWDengeGLAFortifiedStructure3
+"Fortified Structure 3"
+END
+
+CONTROLBAR:NWDengeGLAFortifiedStructure3
+"Fortified Structure 3"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaChainGuns1
+"More Gattling damage \n Gain: damage up 5 percent \n Drawback: cost up 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaChainGuns2
+"More Gattling damage \n Gain: damage up 10 percent \n Drawback: cost up 6 percent"
+END
+
+UPGRADE:NWDengeChinaChainGuns2
+"Chain Guns 2"
+END
+
+CONTROLBAR:NWDengeChinaChainGuns2
+"Chain Guns 2"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaChainGuns3
+"More Gattling damage \n Gain: damage up 15 percent \n Drawback: cost up 9 percent"
+END
+
+UPGRADE:NWDengeChinaChainGuns3
+"Chain Guns 3"
+END
+
+CONTROLBAR:NWDengeChinaChainGuns3
+"Chain Guns 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPBullets1
+"More bullet damage \n Gain: damage up 5 percent \n Drawback: cost up 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPBullets2
+"More bullet damage \n Gain: damage up 10 percent \n Drawback: cost up 6 percent"
+END
+
+UPGRADE:NWDengeGLAAPBullets2
+"AP Bullets 2"
+END
+
+CONTROLBAR:NWDengeGLAAPBullets2
+"AP Bullets 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPBullets3
+"More bullet damage \n Gain: damage up 15 percent \n Drawback: cost up 9 percent"
+END
+
+UPGRADE:NWDengeGLAAPBullets3
+"AP Bullets 3"
+END
+
+CONTROLBAR:NWDengeGLAAPBullets3
+"AP Bullets 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPRockets1
+"More rocket damage \n Gain: damage up 5 percent \n Drawback: cost up 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPRockets2
+"More rocket damage \n Gain: damage up 10 percent \n Drawback: cost up 6 percent"
+END
+
+UPGRADE:NWDengeGLAAPRockets2
+"AP Rockets 2"
+END
+
+CONTROLBAR:NWDengeGLAAPRockets2
+"AP Rockets 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAPRockets3
+"More rocket damage \n Gain: damage up 15 percent \n Drawback: cost up 9 percent"
+END
+
+UPGRADE:NWDengeGLAAPRockets3
+"AP Rockets 3"
+END
+
+CONTROLBAR:NWDengeGLAAPRockets3
+"AP Rockets 3"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaLaserMissiles1
+"More jet missile damage \n Gain: damage up 5 percent \n Drawback: cost up 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaLaserMissiles2
+"More jet missile damage \n Gain: damage up 10 percent \n Drawback: cost up 6 percent"
+END
+
+UPGRADE:NWDengeAmericaLaserMissiles2
+"Laser Missiles 2"
+END
+
+CONTROLBAR:NWDengeAmericaLaserMissiles2
+"Laser Missiles 2"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaLaserMissiles3
+"More jet missile damage \n Gain: damage up 15 percent \n Drawback: cost up 9 percent"
+END
+
+UPGRADE:NWDengeAmericaLaserMissiles3
+"Laser Missiles 3"
+END
+
+CONTROLBAR:NWDengeAmericaLaserMissiles3
+"Laser Missiles 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAWorkerShoes1
+"Faster Workers \n Gain: speed up 5 percent \n Drawback: cost up 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAWorkerShoes2
+"Faster Workers \n Gain: speed up 10 percent \n Drawback: cost up 6 percent"
+END
+
+UPGRADE:NWDengeGLAWorkerShoes2
+"Worker Shoes 2"
+END
+
+CONTROLBAR:NWDengeGLAWorkerShoes2
+"Worker Shoes 2"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAWorkerShoes3
+"Faster Workers \n Gain: speed up 15 percent \n Drawback: cost up 9 percent"
+END
+
+UPGRADE:NWDengeGLAWorkerShoes3
+"Worker Shoes 3"
+END
+
+CONTROLBAR:NWDengeGLAWorkerShoes3
+"Worker Shoes 3"
+END
+
+CONTROLBAR:ToolTipNWDengeGLABuggyAmmo1
+"Rocket Buggy carries 30 percent more rockets \n Gain: ammo up 30 percent \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaAdvancedTraining1
+"Units gain experience 30 percent faster \n Drawback: build time up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeInfantryCaptureBuilding1
+"Basic infantry can capture buildings \n Drawback: cost up 3 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaBunkerBusters1
+"Stealth Fighter hits garrisoned infantry \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaChemicalSuits1
+"Infantry resists toxins and radiation \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaCountermeasures1
+"Aircraft launch missile decoys \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaMOAB1
+"Fuel air bomb becomes the MOAB \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaRangerFlashBangGrenade1
+"Rangers can throw flash-bangs \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaSentryDroneGun1
+"Sentry Drone gains a machine gun \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaSupplyLines1
+"Chinooks bring 10 percent more supplies \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaTOWMissile1
+"Humvees gain a missile against ground and air \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeNWCinEleGecir1
+"Basic infantry can capture buildings \n Drawback: this infantry costs 3 percent more"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaBlackNapalm1
+"Flame weapons deal 25 percent more damage \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaNeutronShells1
+"Nuke Cannon can fire crew-killing shells \n Drawback: rate of fire down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaSatelliteHackOne1
+"Reveals enemy Command Centers \n Drawback: health down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaSatelliteHackTwo1
+"Periodically reveals the enemy \n Drawback: health down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaSubliminalMessaging1
+"Stronger speaker towers \n Drawback: health down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeNationalism1
+"Hordes fire 25 percent faster \n Drawback: build time up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeFanaticism1
+"Hordes fire 25 percent faster \n Drawback: build time up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAArmTheMob1
+"Angry Mob uses AK-47s; damage gain capped at 30 percent \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAJunkRepair1
+"Vehicles repair themselves \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLARadarVanScan1
+"Radar Van can scan an area \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAScorpionRocket1
+"Scorpion gains a rocket; gain capped at 30 percent \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAAnthraxBeta1
+"Toxins deal 25 percent more damage \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChemGLAAnthraxGamma1
+"Toxins deal more damage, capped at 30 percent \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLACamouflage1
+"Rebels are stealthed while not firing \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAInfantryRebelBoobyTrapAttack1
+"Rebels can booby-trap buildings \n Drawback: cost up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLAToxinShells1
+"Scorpion and Marauder shells leave toxin \n Drawback: rate of fire down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeDemoSuicideBomb1
+"Units can blow themselves up \n Drawback: build time up 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaScoutDrone1
+"Adds a scout drone \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaHellfireDrone1
+"Adds a missile drone \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaOverlordGattlingCannon1
+"Adds a Gattling turret \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaOverlordBattleBunker1
+"Adds an infantry bunker \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaOverlordPropagandaTower1
+"Adds a speaker tower \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaHelixGattlingCannon1
+"Adds a Gattling gun \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaHelixBattleBunker1
+"Adds an infantry bunker \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeInfaChinaHelixBattleBunker1
+"Adds an infantry bunker \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaHelixPropagandaTower1
+"Adds a speaker tower \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeHelixNapalmBomb1
+"Adds a napalm bomb \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeNukeHelixNukeBomb1
+"Adds a nuclear bomb \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLABombTruckBioBomb1
+"Bomb Truck spreads toxin \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLABombTruckHighExplosiveBomb1
+"Stronger Bomb Truck blast \n Drawback: speed down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaMines1
+"Surrounds the building with mines \n Drawback: health down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaEMPMines1
+"Mines disable vehicles \n Drawback: health down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeChinaRadar1
+"Enables the radar \n Drawback: health down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeGLACamoNetting1
+"Hides the structure \n Drawback: health down 9 percent"
+END
+
+CONTROLBAR:ToolTipNWDengeAmericaAdvancedControlRods1
+"More power output \n Drawback: health down 9 percent"
+END

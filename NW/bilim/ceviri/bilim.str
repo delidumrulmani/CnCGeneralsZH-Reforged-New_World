@@ -1,0 +1,585 @@
+// Geliştirme merkezi -> Data\Patch.str (her dilde bulunur); uret.py üretti
+
+UPGRADE:NWZirh1
+"Zırh Yükseltmesi-1"
+END
+
+CONTROLBAR:UpgradeNWZirh1
+"Zırh Yükseltmesi-1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWZirh1
+"Kara araçlarının canı yüzde 5 artar (hızlı ateşli araçlarda yüzde 3, 4 ve 5)"
+END
+
+UPGRADE:NWZirh2
+"Zırh Yükseltmesi-2"
+END
+
+CONTROLBAR:UpgradeNWZirh2
+"Zırh Yükseltmesi-2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWZirh2
+"Kara araçlarının canı yüzde 5 artar (hızlı ateşli araçlarda yüzde 3, 4 ve 5) \n Önce Zırh Yükseltmesi-1 tamamlanmalı"
+END
+
+UPGRADE:NWZirh3
+"Zırh Yükseltmesi-3"
+END
+
+CONTROLBAR:UpgradeNWZirh3
+"Zırh Yükseltmesi-3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWZirh3
+"Kara araçlarının canı yüzde 5 artar (hızlı ateşli araçlarda yüzde 3, 4 ve 5) \n Önce Zırh Yükseltmesi-2 tamamlanmalı"
+END
+
+UPGRADE:NWPiyade1
+"Piyade Koruması-1"
+END
+
+CONTROLBAR:UpgradeNWPiyade1
+"Piyade Koruması-1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWPiyade1
+"Piyadelerin canı yüzde 5 artar"
+END
+
+UPGRADE:NWPiyade2
+"Piyade Koruması-2"
+END
+
+CONTROLBAR:UpgradeNWPiyade2
+"Piyade Koruması-2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWPiyade2
+"Piyadelerin canı yüzde 5 artar \n Önce Piyade Koruması-1 tamamlanmalı"
+END
+
+UPGRADE:NWPiyade3
+"Piyade Koruması-3"
+END
+
+CONTROLBAR:UpgradeNWPiyade3
+"Piyade Koruması-3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWPiyade3
+"Piyadelerin canı yüzde 5 artar \n Önce Piyade Koruması-2 tamamlanmalı"
+END
+
+UPGRADE:NWMevzi1
+"Mevzi Tahkimatı-1"
+END
+
+CONTROLBAR:UpgradeNWMevzi1
+"Mevzi Tahkimatı-1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWMevzi1
+"Savunma yapılarının canı yüzde 5 artar"
+END
+
+UPGRADE:NWMevzi2
+"Mevzi Tahkimatı-2"
+END
+
+CONTROLBAR:UpgradeNWMevzi2
+"Mevzi Tahkimatı-2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWMevzi2
+"Savunma yapılarının canı yüzde 5 artar \n Önce Mevzi Tahkimatı-1 tamamlanmalı"
+END
+
+UPGRADE:NWMevzi3
+"Mevzi Tahkimatı-3"
+END
+
+CONTROLBAR:UpgradeNWMevzi3
+"Mevzi Tahkimatı-3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWMevzi3
+"Savunma yapılarının canı yüzde 5 artar \n Önce Mevzi Tahkimatı-2 tamamlanmalı"
+END
+
+UPGRADE:NWEgitim1
+"İleri Eğitim-1"
+END
+
+CONTROLBAR:UpgradeNWEgitim1
+"İleri Eğitim-1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEgitim1
+"Kara birliklerinin deneyim kazancı yüzde 5 artar"
+END
+
+UPGRADE:NWEgitim2
+"İleri Eğitim-2"
+END
+
+CONTROLBAR:UpgradeNWEgitim2
+"İleri Eğitim-2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEgitim2
+"Kara birliklerinin deneyim kazancı yüzde 5 artar \n Önce İleri Eğitim-1 tamamlanmalı"
+END
+
+UPGRADE:NWEgitim3
+"İleri Eğitim-3"
+END
+
+CONTROLBAR:UpgradeNWEgitim3
+"İleri Eğitim-3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWEgitim3
+"Kara birliklerinin deneyim kazancı yüzde 5 artar \n Önce İleri Eğitim-2 tamamlanmalı"
+END
+
+UPGRADE:NWUcak1
+"Uçak Zırhı-1"
+END
+
+CONTROLBAR:UpgradeNWUcak1
+"Uçak Zırhı-1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWUcak1
+"MiG canı yüzde 5 artar"
+END
+
+UPGRADE:NWUcak2
+"Uçak Zırhı-2"
+END
+
+CONTROLBAR:UpgradeNWUcak2
+"Uçak Zırhı-2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWUcak2
+"MiG canı yüzde 5 artar \n Önce Uçak Zırhı-1 tamamlanmalı"
+END
+
+UPGRADE:NWUcak3
+"Uçak Zırhı-3"
+END
+
+CONTROLBAR:UpgradeNWUcak3
+"Uçak Zırhı-3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWUcak3
+"MiG canı yüzde 5 artar \n Önce Uçak Zırhı-2 tamamlanmalı"
+END
+
+UPGRADE:NWKaraborsa1
+"Karaborsa Ağı-1"
+END
+
+CONTROLBAR:UpgradeNWKaraborsa1
+"Karaborsa Ağı-1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKaraborsa1
+"Karaborsa geliri yüzde 5 artar"
+END
+
+UPGRADE:NWKaraborsa2
+"Karaborsa Ağı-2"
+END
+
+CONTROLBAR:UpgradeNWKaraborsa2
+"Karaborsa Ağı-2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKaraborsa2
+"Karaborsa geliri yüzde 5 artar \n Önce Karaborsa Ağı-1 tamamlanmalı"
+END
+
+UPGRADE:NWKaraborsa3
+"Karaborsa Ağı-3"
+END
+
+CONTROLBAR:UpgradeNWKaraborsa3
+"Karaborsa Ağı-3"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKaraborsa3
+"Karaborsa geliri yüzde 5 artar \n Önce Karaborsa Ağı-2 tamamlanmalı"
+END
+
+UPGRADE:NWUretim1
+"Yerli Üretim-1"
+END
+
+CONTROLBAR:UpgradeNWUretim1
+"Yerli Üretim-1"
+END
+
+CONTROLBAR:ToolTipUpgradeNWUretim1
+"Piyade ve araç maliyeti yüzde 5 azalır"
+END
+
+UPGRADE:NWUretim2
+"Yerli Üretim-2"
+END
+
+CONTROLBAR:UpgradeNWUretim2
+"Yerli Üretim-2"
+END
+
+CONTROLBAR:ToolTipUpgradeNWUretim2
+"Piyade ve araç maliyeti yüzde 5 azalır \n Önce Yerli Üretim-1 tamamlanmalı"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeNWRadarCoating
+"Radar Emici Kaplama"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaChemicalSuits
+"Kimyasal Koruma Giysileri"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaMOAB
+"Bombaların Anası"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaSupplyLines
+"İkmal Hatları"
+END
+
+CONTROLBAR:ToolTipNWUpgradeAmericaSupplyLines
+"Chinook sefer başına yüzde 5 fazla kaynak getirir"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeComancheRocketPods
+"Roket Kovanları"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaLaserMissiles
+"Lazer Füzeleri"
+END
+
+CONTROLBAR:ToolTipNWUpgradeAmericaLaserMissiles
+"Uçak füzelerinin hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaCountermeasures
+"Karşı Tedbirler"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaBunkerBusters
+"Sığınak Deliciler"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeNWFuelTanks
+"Yeni Yakıt Tankları"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaRangerFlashBangGrenade
+"Şok Bombaları"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaRangerCaptureBuilding
+"Binayı Ele Geçir"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeNWConverters
+"Daha İyi Dönüştürücüler"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaSentryDroneGun
+"Nöbetçi Dronu Silahı"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeNWFirePorts
+"Ateş Mazgalları (Fire Ports)"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeAmericaTOWMissile
+"TOW Füzesi"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaNationalism
+"Milliyetçilik"
+END
+
+CONTROLBAR:ToolTipNWUpgradeNationalism
+"Kalabalık birliklerin hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaSubliminalMessaging
+"Bilinçaltı Mesajlar"
+END
+
+CONTROLBAR:NWMerkezNWCommandUpgradeMakineli
+"Makineli Tüfek Kulesi"
+END
+
+CONTROLBAR:NWMerkezNWCommandUpgradeHelixZirhi
+"Helix Zırhı"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaRedguardCaptureBuilding
+"Binayı Ele Geçir"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaUraniumShells
+"Tungsten Başlıklı Mermiler"
+END
+
+CONTROLBAR:ToolTipNWUpgradeChinaUraniumShells
+"Tank mermilerinin hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaNuclearTanks
+"Hibrit Motorlar"
+END
+
+CONTROLBAR:ToolTipNWUpgradeChinaNuclearTanks
+"Tankların hızı yüzde 5 artar \n Bedeli: fiyatları ve üretim süreleri yüzde 10 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaNeutronShells
+"Nötron Mermileri"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaChainGuns
+"Zincirli Makineliler"
+END
+
+CONTROLBAR:ToolTipNWUpgradeChinaChainGuns
+"Gatling ve makineli tüfek hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaBlackNapalm
+"Kara Napalm"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaSatelliteHackOne
+"Uydu Hackleme I"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaSatelliteHackTwo
+"Uydu Hackleme II"
+END
+
+CONTROLBAR:ToolTipNWUpgradeChinaSatelliteHackTwo
+"Düşman binalarının görüşünü açar \n Önce Uydu Hackleme I tamamlanmalı"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLAInfantryRebelBoobyTrapAttack
+"Bubi Tuzağı"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLARebelCaptureBuilding
+"Binayı Ele Geçir"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLAAPBullets
+"Zırh Delici Mermiler"
+END
+
+CONTROLBAR:ToolTipNWUpgradeGLAAPBullets
+"Mermili silahların hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLAAPRockets
+"Zırh Delici Roketler"
+END
+
+CONTROLBAR:ToolTipNWUpgradeGLAAPRockets
+"Roketli silahların hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLAJunkRepair
+"Hurda Tamiri"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLABuggyAmmo
+"Cip Cephanesi"
+END
+
+CONTROLBAR:ToolTipNWUpgradeGLABuggyAmmo
+"Rocket Buggy hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLARadarVanScan
+"Radar Taraması"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLAWorkerShoes
+"İşçi Ayakkabıları"
+END
+
+CONTROLBAR:ToolTipNWUpgradeGLAWorkerShoes
+"Worker hızı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLASalvageL1
+"Hurdaları Kullan"
+END
+
+CONTROLBAR:NWMerkezSupWCommandUpgradeNWRadarCoating
+"Radar Emici Kaplama"
+END
+
+CONTROLBAR:NWMerkezAirFCommandUpgradeNWRadarCoating
+"Radar Emici Kaplama"
+END
+
+CONTROLBAR:NWMerkezAirFCommandUpgradeNWMoreFlares
+"Daha Fazla Hedef Yanıltma Fişeği"
+END
+
+CONTROLBAR:NWMerkezAirFCommandUpgradeComancheRocketPods
+"Roket Kovanları"
+END
+
+CONTROLBAR:NWMerkezAirFCommandUpgradeAmericaLaserMissiles
+"Lazer Füzeleri"
+END
+
+CONTROLBAR:NWMerkezAirFCommandUpgradeNWEngines1
+"Yeni Nesil Motorlar 1"
+END
+
+CONTROLBAR:NWMerkezTankCommandUpgradeChinaAutoLoader
+"Otomatik Doldurucu"
+END
+
+CONTROLBAR:ToolTipNWTankUpgradeChinaTankAutoLoader
+"BattleMaster menzili yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezTankCommandUpgradeChinaUraniumShells
+"Tungsten Başlıklı Mermiler"
+END
+
+CONTROLBAR:NWMerkezTankCommandUpgradeChinaNuclearTanks
+"Hibrit Motorlar"
+END
+
+CONTROLBAR:NWMerkezTankCommandUpgradeNWKatmanli1
+"Katmanlı Zırh I"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeChinaFanaticism
+"Vatanseverlik"
+END
+
+CONTROLBAR:ToolTipNWUpgradeFanaticism
+"Kalabalık birliklerin hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezInfaCommandUpgradeNWKevlar
+"Kevlar Zırh"
+END
+
+CONTROLBAR:NWMerkezInfaCommandUpgradeChinaRedguardCaptureBuilding
+"Binayı Ele Geçir"
+END
+
+CONTROLBAR:NWMerkezNukeCommandUpgradeNWCokluBaslik
+"Çoklu Nükleer Başlıklar"
+END
+
+CONTROLBAR:NWMerkezNukeCommandUpgradeNWSerpinti
+"Nükleer Serpintili Bombardıman"
+END
+
+CONTROLBAR:NWMerkezChemCommandUpgradeGLAAPBullets
+"Zırh Delici Mermiler"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeGLAScorpionRocket
+"Scorpion Roketi"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeTurkiyeInfantryRifle
+"MPT Tüfeği"
+END
+
+CONTROLBAR:ToolTipNWUpgradeTurkiyeInfantryRifle
+"Rifleman silahının hasarı yüzde 5 artar"
+END
+
+CONTROLBAR:NWMerkezCommandUpgradeTurkiyeAdvancedTargeting
+"Gelişmiş Hedefleme"
+END
+
+CONTROLBAR:ToolTipNWUpgradeTurkiyeAdvancedTargeting
+"Kaplan STA menzili yüzde 5 artar"
+END
+
+UPGRADE:NWSayfa1
+"Sayfa 1"
+END
+
+CONTROLBAR:NWSayfa1
+"Sayfa 1"
+END
+
+UPGRADE:NWSayfa2
+"Sayfa 2"
+END
+
+CONTROLBAR:NWSayfa2
+"Sayfa 2"
+END
+
+UPGRADE:NWSayfa3
+"Sayfa 3"
+END
+
+CONTROLBAR:NWSayfa3
+"Sayfa 3"
+END
+
+CONTROLBAR:ToolTipNWSayfa
+"Sonraki düğme sayfasını açar \n Araştırma sürerken sıranın bitmesini bekler"
+END
+
+OBJECT:NWScientist
+"Scientist"
+END
+
+CONTROLBAR:ConstructNWScientist
+"Scientist"
+END
+
+CONTROLBAR:ToolTipConstructNWScientist
+"Geliştirme merkezinde düzenli gelir üretir; bir merkeze en fazla 10 Scientist girer"
+END
+
+OBJECT:NWGLAResearchLab
+"Gizli Araştırma Laboratuvarı"
+END
+
+CONTROLBAR:ConstructNWGLAResearchLab
+"Gizli Araştırma Laboratuvarı"
+END
+
+CONTROLBAR:ToolTipConstructNWGLAResearchLab
+"10 Scientist alır ve geliştirme araştırır \n En fazla 3 laboratuvar"
+END
+
+OBJECT:NWStrategyAnnex
+"Strateji Merkezi Ek Binası"
+END
+
+CONTROLBAR:ConstructNWStrategyAnnex
+"Strateji Merkezi Ek Binası"
+END
+
+CONTROLBAR:ToolTipConstructNWStrategyAnnex
+"10 Scientist alır ve geliştirme araştırır; savaş planı yürütmez \n En fazla 2 ek bina"
+END

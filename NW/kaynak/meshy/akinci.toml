@@ -1,0 +1,51 @@
+# Bayraktar Akıncı; Türkiye (NWAkinci)
+ad = "NWAkinci"
+glb = "akinci_t25.glb"
+kip = "ada"
+portre = "ordu"
+taban = -30
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [40.180, 50.542, 40.180]
+kaydir = [-0.837, 0.000, 6.624]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.006
+[kemik]
+PROPELLER01 = [3.70, 6.50, 6.00]
+PROPELLER02 = [3.70, -6.70, 6.00]
+WEAPONA01 = [0.00, 0.00, 3.93]
+ENGINE01 = [-3.80, 6.60, 6.20]
+ENGINE02 = [-3.80, -6.60, 6.20]
+SMOKE01 = [-3.00, 0.00, 7.19]
+SMOKE02 = [2.00, 1.00, 7.00]
+[parca.govde]
+[parca.pervane1]
+mesh = "PROPELLER01"
+kemik = "PROPELLER01"
+eski = "PROPELLER01"
+eski_klasor = "ordu"
+kaydir = [-2.35, -0.1, -1.25]
+uzakta = true
+[parca.pervane2]
+mesh = "PROPELLER02"
+kemik = "PROPELLER02"
+eski = "PROPELLER02"
+eski_klasor = "ordu"
+kaydir = [-2.35, -0.1, -1.25]
+uzakta = true
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-1.60, 0.60, 10.00, 11.60]
+[renk]
+rgb = [151, 157, 161]
+boya = "hepsi"
+karsitlik = 20.0
+[canlandirma]
+duz = true
+kare = 60
+[canlandirma.kemik]
+PROPELLER01 = ["X", 0, 2160]
+PROPELLER02 = ["X", 0, -2160]

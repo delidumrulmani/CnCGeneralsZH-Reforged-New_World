@@ -1,0 +1,41 @@
+// Unite/cin: Ingilizce -> Data\Patch.str
+
+UPGRADE:NWCinEleGecir
+"Capture Building"
+END
+
+UPGRADE:NWIkinciSilah
+"2nd Gun"
+END
+
+CONTROLBAR:UpgradeNWIkinciSilah
+"&2nd Gun"
+END
+
+CONTROLBAR:ToolTipUpgradeNWIkinciSilah
+"Fits the second barrel to this cannon \n Damage goes from 60 percent back to full, against ground and air \n Works together with Chain Guns \n \n Bought for each cannon separately"
+END
+
+UPGRADE:NWHoparlor
+"Speaker Tower"
+END
+
+CONTROLBAR:UpgradeNWHoparlor
+"&Speaker Tower"
+END
+
+CONTROLBAR:ToolTipUpgradeNWHoparlor
+"Adds a Speaker Tower to this building: heals nearby units and raises their rate of fire \n Needs no power; bonuses of several towers do not add up \n \n The tower is lost with the building"
+END
+
+CONTROLBAR:ToolTipChinaBuildGattlingCannon
+"Base defense against infantry and aircraft, with a single barrel \n The 2nd Gun upgrade (500) brings it to full power \n \n Required Power: 3"
+END
+
+CONTROLBAR:ToolTipChinaBuildPropagandaCenter
+"Researches important Chinese technologies \n Works as a Speaker Tower after Subliminal Messaging \n \n Required Power: 2"
+END
+
+CONTROLBAR:TooltipUpgradeChinaSubliminal
+"Adds 25 percent to Speaker Tower bonuses \n Propaganda Centers start to work as Speaker Towers"
+END

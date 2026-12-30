@@ -1,0 +1,41 @@
+# Xian (NWH6; Çin, Piyade, Nükleer, Tank)
+ad = "NWH6"
+glb = "xian_t25.glb"
+kip = "ada"
+portre = "cin2"
+taban = -30
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [58.0, 52.0, 54.0]
+kaydir = [0.0, 0.0, 7.32]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [0.0, 0.0, 2.6]
+ENGINE01 = [-3.8, 7.2, 5.3]
+ENGINE02 = [-3.8, -7.2, 5.3]
+WINGTIP01 = [0.0, 24.9, 5.9]
+WINGTIP02 = [0.0, -24.9, 5.9]
+SMOKE01 = [-6.0, 0.0, 8.2]
+SMOKE02 = [0.0, 7.2, 7.0]
+SMOKE03 = [0.0, -7.2, 7.0]
+COCKPIT01 = [21.0, 0.0, 6.5]
+[parca.govde]
+[parca.takimi]
+mesh = "LANDINGGEAR"
+uzakta_yok = true
+kutu = [[2, 6.5, -8, -6.4, -1, 3.4], [2, 6.5, 6.4, 8, -1, 3.4], [14.5, 18.5, -1.5, 1.5, -1, 2.0]]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [0.0, 3.8, 9.1, 11.0]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-21.6, -20.2, 10.1, 12.3]
+[renk]
+rgb = [153, 157, 155]                  # eski NWH6
+boya = "hepsi"
+karsitlik = 26.0

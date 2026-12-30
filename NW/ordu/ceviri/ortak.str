@@ -1,0 +1,649 @@
+// Ordu: Ingilizce -> Data\Patch.str
+
+OBJECT:TurkiyeM60T
+"M60T"
+END
+
+CONTROLBAR:ConstructTurkiyeM60T
+"&M60T"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeM60T
+"Light and fast main tank. As cheap, quick and tough as a Scorpion, with the range of an Abrams \n \n Strong vs: tanks, vehicles \n Weak vs: aircraft, missile infantry"
+END
+
+OBJECT:TurkiyeKirpi
+"Kirpi"
+END
+
+CONTROLBAR:ConstructTurkiyeKirpi
+"&Kirpi"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeKirpi
+"Mine-resistant carrier for 5 infantry, who can fire from inside \n \n Strong vs: infantry \n Weak vs: tanks"
+END
+
+OBJECT:TurkiyeKorkut
+"Korkut"
+END
+
+CONTROLBAR:ConstructTurkiyeKorkut
+"K&orkut"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeKorkut
+"Rapid-fire anti-air gun on tracks \n \n Strong vs: aircraft, infantry \n Weak vs: tanks"
+END
+
+OBJECT:TurkiyeKaplan
+"Kaplan STA"
+END
+
+CONTROLBAR:ConstructTurkiyeKaplan
+"Ka&plan STA"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeKaplan
+"Fires long-range anti-tank missiles \n \n Strong vs: tanks, vehicles \n Weak vs: infantry, aircraft"
+END
+
+OBJECT:TurkiyeInfantryKaraok
+"Karaok Gunner"
+END
+
+CONTROLBAR:ConstructTurkiyeInfantryKaraok
+"&Karaok Gunner"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeInfantryKaraok
+"Shoulder-fired missile against vehicles and aircraft. Laser guidance needs a clear line and hits faster \n \n Strong vs: vehicles, aircraft \n Weak vs: infantry"
+END
+
+OBJECT:TurkiyeInfantryCommando
+"Maroon Beret"
+END
+
+CONTROLBAR:ConstructTurkiyeInfantryCommando
+"&Maroon Beret"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeInfantryCommando
+"Hero. Stays hidden until he fires, climbs cliffs, plants explosives and kills with a knife. Only one at a time \n \n Requires the Defense Industry Facility \n \n Strong vs: infantry, structures \n Weak vs: vehicles, stealth detectors"
+END
+
+OBJECT:TurkiyeVehicleCobra
+"Cobra II"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleCobra
+"&Cobra II"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleCobra
+"Fast recon vehicle. Sees far, detects stealth units and carries a machine gun \n \n Strong vs: infantry, stealth units \n Weak vs: tanks"
+END
+
+OBJECT:TurkiyeVehicleAmbulance
+"Field Ambulance"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleAmbulance
+"Fiel&d Ambulance"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleAmbulance
+"Heals infantry and repairs vehicles nearby, clears toxins and radiation. Carries 3 infantry, unarmed"
+END
+
+OBJECT:TurkiyeVehicleAtak
+"T129 ATAK"
+END
+
+CONTROLBAR:ConstructTurkiyeVehicleAtak
+"T129 &ATAK"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeVehicleAtak
+"Attack helicopter with a 20 mm cannon and four anti-tank missiles \n \n Strong vs: vehicles, infantry \n Weak vs: anti-air defenses, fighters"
+END
+
+OBJECT:TurkiyeTayfunBase
+"Tayfun Missile Base"
+END
+
+CONTROLBAR:ConstructTurkiyeTayfunBase
+"&Tayfun Missile Base"
+END
+
+CONTROLBAR:ToolTipConstructTurkiyeTayfunBase
+"Superweapon. Sends out three mobile Tayfun launchers one after another; lost launchers are replaced. The countdown is visible to everyone. If the base is destroyed, the launchers are lost too \n \n Requires the Defense Industry Facility"
+END
+
+OBJECT:TurkiyeVehicleTayfun
+"Tayfun Launcher"
+END
+
+OBJECT:NWTayfunMissile
+"Tayfun"
+END
+
+OBJECT:NWAkinciJet
+"Bayraktar Akıncı"
+END
+
+CONTROLBAR:TurkiyeSelectTayfun
+"&Select Launchers"
+END
+
+CONTROLBAR:ToolTipTurkiyeSelectTayfun
+"Selects every Tayfun launcher on the map, ready for a joint salvo"
+END
+
+CONTROLBAR:TurkiyeTayfun
+"&Tayfun Salvo"
+END
+
+CONTROLBAR:ToolTipTurkiyeTayfun
+"Every selected launcher fires one ballistic missile at the target together. The missiles cannot be shot down. They share one countdown: a launcher left out waits for the next salvo"
+END
+
+GUI:SuperweaponTurkiyeTayfun
+"Tayfun"
+END
+
+GUI:SuperweaponTurkiyeTayfun_Short
+"Tayfun"
+END
+
+UPGRADE:TurkiyeReactiveArmor1
+"Reactive Armor 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeReactiveArmor1
+"&Reactive Armor 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeReactiveArmor1
+"Gain: M60T, T-155 Fırtına and Kaplan STA have 5 percent more health \n Cost: they are 3 percent slower"
+END
+
+UPGRADE:TurkiyeReactiveArmor2
+"Reactive Armor 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeReactiveArmor2
+"&Reactive Armor 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeReactiveArmor2
+"Gain: M60T, T-155 Fırtına and Kaplan STA have 10 percent more health \n Cost: they are 6 percent slower"
+END
+
+UPGRADE:TurkiyeReactiveArmor3
+"Reactive Armor 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeReactiveArmor3
+"&Reactive Armor 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeReactiveArmor3
+"Gain: M60T, T-155 Fırtına and Kaplan STA have 15 percent more health \n Cost: they are 9 percent slower"
+END
+
+UPGRADE:TurkiyeSmartMunitions1
+"Smart Munitions 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeSmartMunitions1
+"&Smart Munitions 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeSmartMunitions1
+"Gain: Bayraktar TB2, Bayraktar Kızılelma and T129 ATAK do 5 percent more damage \n Cost: they cost 3 percent more"
+END
+
+UPGRADE:TurkiyeSmartMunitions2
+"Smart Munitions 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeSmartMunitions2
+"&Smart Munitions 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeSmartMunitions2
+"Gain: Bayraktar TB2, Bayraktar Kızılelma and T129 ATAK do 10 percent more damage \n Cost: they cost 6 percent more"
+END
+
+UPGRADE:TurkiyeSmartMunitions3
+"Smart Munitions 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeSmartMunitions3
+"&Smart Munitions 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeSmartMunitions3
+"Gain: Bayraktar TB2, Bayraktar Kızılelma and T129 ATAK do 15 percent more damage \n Cost: they cost 9 percent more"
+END
+
+UPGRADE:TurkiyeAirburstAmmo1
+"Airburst Ammunition 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeAirburstAmmo1
+"&Airburst Ammunition 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAirburstAmmo1
+"Gain: Korkut does 5 percent more damage \n Cost: it is 3 percent slower"
+END
+
+UPGRADE:TurkiyeAirburstAmmo2
+"Airburst Ammunition 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeAirburstAmmo2
+"&Airburst Ammunition 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAirburstAmmo2
+"Gain: Korkut does 10 percent more damage \n Cost: it is 6 percent slower"
+END
+
+UPGRADE:TurkiyeAirburstAmmo3
+"Airburst Ammunition 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeAirburstAmmo3
+"&Airburst Ammunition 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAirburstAmmo3
+"Gain: Korkut does 15 percent more damage \n Cost: it is 9 percent slower"
+END
+
+UPGRADE:TurkiyeGuidedShell1
+"Guided Shell 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeGuidedShell1
+"&Guided Shell 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeGuidedShell1
+"Gain: T-155 Fırtına does 5 percent more damage \n Cost: it takes 3 percent longer to build"
+END
+
+UPGRADE:TurkiyeGuidedShell2
+"Guided Shell 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeGuidedShell2
+"&Guided Shell 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeGuidedShell2
+"Gain: T-155 Fırtına does 10 percent more damage \n Cost: it takes 6 percent longer to build"
+END
+
+UPGRADE:TurkiyeGuidedShell3
+"Guided Shell 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeGuidedShell3
+"&Guided Shell 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeGuidedShell3
+"Gain: T-155 Fırtına does 15 percent more damage \n Cost: it takes 9 percent longer to build"
+END
+
+UPGRADE:TurkiyeMineHull1
+"Mine-Resistant Hull 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeMineHull1
+"&Mine-Resistant Hull 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMineHull1
+"Gain: Kirpi, Cobra II and Field Ambulance have 5 percent more health \n Cost: they cost 3 percent more"
+END
+
+UPGRADE:TurkiyeMineHull2
+"Mine-Resistant Hull 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeMineHull2
+"&Mine-Resistant Hull 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMineHull2
+"Gain: Kirpi, Cobra II and Field Ambulance have 10 percent more health \n Cost: they cost 6 percent more"
+END
+
+UPGRADE:TurkiyeMineHull3
+"Mine-Resistant Hull 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeMineHull3
+"&Mine-Resistant Hull 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMineHull3
+"Gain: Kirpi, Cobra II and Field Ambulance have 15 percent more health \n Cost: they cost 9 percent more"
+END
+
+UPGRADE:TurkiyeAdvancedTargeting1
+"Advanced Targeting 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeAdvancedTargeting1
+"Advanced &Targeting 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAdvancedTargeting1
+"Gain: Kaplan STA shoots 5 percent farther \n Cost: it fires 3 percent slower"
+END
+
+UPGRADE:TurkiyeAdvancedTargeting2
+"Advanced Targeting 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeAdvancedTargeting2
+"Advanced &Targeting 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAdvancedTargeting2
+"Gain: Kaplan STA shoots 10 percent farther \n Cost: it fires 6 percent slower"
+END
+
+UPGRADE:TurkiyeAdvancedTargeting3
+"Advanced Targeting 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeAdvancedTargeting3
+"Advanced &Targeting 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeAdvancedTargeting3
+"Gain: Kaplan STA shoots 15 percent farther \n Cost: it fires 9 percent slower"
+END
+
+UPGRADE:TurkiyeDomesticProduction1
+"Domestic Production 1"
+END
+
+CONTROLBAR:UpgradeTurkiyeDomesticProduction1
+"&Domestic Production 1"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeDomesticProduction1
+"Gain: Infantry, vehicles and aircraft cost 5 percent less \n Cost: they take 3 percent longer to build"
+END
+
+UPGRADE:TurkiyeDomesticProduction2
+"Domestic Production 2"
+END
+
+CONTROLBAR:UpgradeTurkiyeDomesticProduction2
+"&Domestic Production 2"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeDomesticProduction2
+"Gain: Infantry, vehicles and aircraft cost 10 percent less \n Cost: they take 6 percent longer to build"
+END
+
+UPGRADE:TurkiyeDomesticProduction3
+"Domestic Production 3"
+END
+
+CONTROLBAR:UpgradeTurkiyeDomesticProduction3
+"&Domestic Production 3"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeDomesticProduction3
+"Gain: Infantry, vehicles and aircraft cost 15 percent less \n Cost: they take 9 percent longer to build"
+END
+
+UPGRADE:TurkiyeCountermeasures
+"Countermeasures"
+END
+
+CONTROLBAR:UpgradeTurkiyeCountermeasures
+"&Countermeasures"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeCountermeasures
+"Gain: Bayraktar TB2, Bayraktar Kızılelma and T129 ATAK release flares that draw off about a third of the missiles \n Cost: they cost 9 percent more"
+END
+
+UPGRADE:TurkiyeMilitaryAcademy
+"Military Academy"
+END
+
+CONTROLBAR:UpgradeTurkiyeMilitaryAcademy
+"Military Academ&y"
+END
+
+CONTROLBAR:ToolTipUpgradeTurkiyeMilitaryAcademy
+"Gain: combat units gain experience 30 percent faster \n Cost: they take 9 percent longer to build"
+END
+
+SCIENCE:TurkiyeTankEgitimi
+"Tank Training"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeTankEgitimi
+"M60T tanks are built as veterans"
+END
+
+SCIENCE:TurkiyeTopcuEgitimi
+"Artillery Training"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeTopcuEgitimi
+"T-155 Fırtına and TR-300 Kasırga are built as veterans"
+END
+
+SCIENCE:TurkiyeTopcuAtesi
+"Artillery Strike"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeTopcuAtesi
+"Off-map batteries shell the target area \n \n Level 1: 12 shells \n Level 2: 24 shells \n Level 3: 36 shells"
+END
+
+CONTROLBAR:TurkiyeTopcuAtesi
+"&Artillery Strike"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeTopcuAtesi
+"Artillery Strike"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeTopcuAtesi
+"Off-map batteries shell the target area"
+END
+
+SCIENCE:TurkiyeHavaIndirme
+"Airborne Drop"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeHavaIndirme
+"Riflemen parachute onto the chosen spot \n \n Level 1: 5 \n Level 2: 10 \n Level 3: 15"
+END
+
+CONTROLBAR:TurkiyeHavaIndirme
+"Airborne &Drop"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeHavaIndirme
+"Airborne Drop"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeHavaIndirme
+"Riflemen parachute onto the chosen spot"
+END
+
+SCIENCE:TurkiyeElektronikHarp
+"Electronic Warfare Pulse"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeElektronikHarp
+"Shuts down vehicles and structures in a wide area for a while; aircraft crash"
+END
+
+CONTROLBAR:TurkiyeElektronikHarp
+"&Electronic Warfare Pulse"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeElektronikHarp
+"Electronic Warfare Pulse"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeElektronikHarp
+"Shuts down vehicles and structures in a wide area for a while; aircraft crash"
+END
+
+SCIENCE:TurkiyeAkinci
+"Akıncı Strike"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeAkinci
+"A Bayraktar Akıncı drops a line of 14 bombs on the target"
+END
+
+CONTROLBAR:TurkiyeAkinci
+"A&kıncı Strike"
+END
+
+CONTROLBAR:NoHotKeyTurkiyeAkinci
+"Akıncı Strike"
+END
+
+CONTROLBAR:ToolTipFireTurkiyeAkinci
+"A Bayraktar Akıncı drops a line of 14 bombs on the target"
+END
+
+SCIENCE:TurkiyeKart6A
+"Serial Production"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart6A
+"Vehicles and aircraft cost 15 percent less."
+END
+
+SCIENCE:TurkiyeKart6AShort
+"Vehicles cheaper"
+END
+
+SCIENCE:TurkiyeKart6B
+"Combat Experience"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart6B
+"Combat units gain experience half again as fast."
+END
+
+SCIENCE:TurkiyeKart6BShort
+"Faster experience"
+END
+
+SCIENCE:TurkiyeKart7A
+"Heavy Tank Armor"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart7A
+"M60T tanks take a fifth more damage before they die, 455 to 546."
+END
+
+SCIENCE:TurkiyeKart7AShort
+"M60T tougher"
+END
+
+SCIENCE:TurkiyeKart7B
+"Escort Armor"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart7B
+"Korkut and Kaplan STA take a quarter more damage, 300 to 375 and 240 to 300."
+END
+
+SCIENCE:TurkiyeKart7BShort
+"Korkut, Kaplan tougher"
+END
+
+SCIENCE:TurkiyeKart8A
+"Hardened Emplacements"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart8A
+"The Anti-Tank Emplacement and the Low-Altitude Tower take a quarter more damage, 1000 to 1250."
+END
+
+SCIENCE:TurkiyeKart8AShort
+"Defenses tougher"
+END
+
+SCIENCE:TurkiyeKart8B
+"Air Protection"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart8B
+"T129 ATAK and Bayraktar TB2 take a fifth more damage, 210 to 252 and 100 to 120."
+END
+
+SCIENCE:TurkiyeKart8BShort
+"ATAK, TB2 tougher"
+END
+
+SCIENCE:TurkiyeKart9A
+"Body Armor"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart9A
+"Riflemen and Karaok Gunners take a quarter more damage, 180 to 225 and 100 to 125."
+END
+
+SCIENCE:TurkiyeKart9AShort
+"Infantry tougher"
+END
+
+SCIENCE:TurkiyeKart9B
+"Artillery Armor"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart9B
+"T-155 Fırtına and TR-300 Kasırga take a quarter more damage, 260 to 325 and 180 to 225."
+END
+
+SCIENCE:TurkiyeKart9BShort
+"Artillery tougher"
+END
+
+SCIENCE:TurkiyeKart10A
+"Elite Tank Crews"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart10A
+"M60T tanks are built as elites."
+END
+
+SCIENCE:TurkiyeKart10AShort
+"M60T built elite"
+END
+
+SCIENCE:TurkiyeKart10B
+"Field Repair"
+END
+
+CONTROLBAR:ToolTipScienceTurkiyeKart10B
+"Vehicles repair themselves when nothing has hit them for 5 seconds."
+END
+
+SCIENCE:TurkiyeKart10BShort
+"Vehicles self-repair"
+END

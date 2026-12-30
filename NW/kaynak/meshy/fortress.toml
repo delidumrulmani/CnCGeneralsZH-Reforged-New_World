@@ -1,0 +1,46 @@
+# Fortress (AirF_NWB52)
+ad = "NWB52"
+glb = "fortress_t25.glb"
+kip = "ada"
+portre = "abd"
+taban = -30                            # uçan birim: yatınca altı görünür
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [61.0, 61.0, 61.0]
+kaydir = [0.0, 0.0, 7.17]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [0.0, 0.0, 3.0]
+ENGINE01 = [4.5, 10.6, 3.1]
+ENGINE02 = [4.5, -10.6, 3.1]
+ENGINE03 = [-0.7, 18.9, 3.0]
+ENGINE04 = [-0.7, -18.9, 3.0]
+WINGTIP01 = [-8.8, 29.0, 4.1]
+WINGTIP02 = [-8.8, -29.0, 4.1]
+SMOKE01 = [-6.0, 0.0, 6.9]
+SMOKE02 = [3.0, 10.6, 4.8]
+SMOKE03 = [3.0, -10.6, 4.8]
+FLARE01 = [-20.0, 1.2, 4.6]
+FLARE02 = [-20.0, -1.2, 4.6]
+COCKPIT01 = [23.5, 0.0, 5.6]
+[parca.govde]
+[parca.takimi]                         # GLB'nin kendi iniş takımı (ayrı ada): havada INI gizler
+mesh = "LANDINGGEAR"
+uzakta_yok = true
+kutu = [[-6.5, -4, -3, 3, -1, 2.2], [11.5, 14.5, -3, 3, -1, 2.2], [-7, -5.2, -26, 26, -1, 2.6]]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-2.0, 1.4, 12.9, 15.8]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-23.0, -21.0, 10.6, 12.6]
+[renk]
+rgb = [91, 97, 91]                     # eski NWB52
+pay = 0.5                              # tasarımın mavi grisi yarı yarıya korunur
+boya = "hepsi"
+karsitlik = 20.0

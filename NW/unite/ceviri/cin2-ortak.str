@@ -1,0 +1,265 @@
+// Unite/cin2: Ingilizce -> Data\Patch.str
+
+UPGRADE:NWHibrit
+"Hybrid Engines"
+END
+
+CONTROLBAR:UpgradeNWHibrit
+"&Hybrid Engines"
+END
+
+CONTROLBAR:ToolTipUpgradeNWHibrit
+"Battlemasters, Overlords, Emperors and Dozers move 30 percent faster; destroyed tanks leave no radiation \n Cost: these vehicles cost 10 percent more and take 10 percent longer to build"
+END
+
+UPGRADE:NWTungsten
+"Tungsten Tipped Shells"
+END
+
+CONTROLBAR:UpgradeNWTungsten
+"&Tungsten Tipped Shells"
+END
+
+CONTROLBAR:ToolTipUpgradeNWTungsten
+"Battlemaster, Overlord and Emperor shells do 25 percent more damage and leave no radiation \n Cost: these tanks cost 10 percent more and take 10 percent longer to build"
+END
+
+UPGRADE:NWMakineli
+"Machine Gun Turret"
+END
+
+CONTROLBAR:UpgradeNWMakineli
+"&Machine Gun Turret"
+END
+
+CONTROLBAR:ToolTipUpgradeNWMakineli
+"Battlemasters and Light Tanks fire a machine gun at infantry; vehicles and buildings still get the main gun \n Cost: these tanks cost 10 percent more and take 10 percent longer to build. Range against infantry drops to 100"
+END
+
+UPGRADE:NWHelixZirhi
+"Helix Armor"
+END
+
+CONTROLBAR:UpgradeNWHelixZirhi
+"Heli&x Armor"
+END
+
+CONTROLBAR:ToolTipUpgradeNWHelixZirhi
+"Helix health rises by 15 percent \n Cost: the Helix is 15 percent slower and costs 15 percent more"
+END
+
+UPGRADE:NWDoldurucu
+"Autoloader"
+END
+
+CONTROLBAR:UpgradeNWDoldurucu
+"&Autoloader"
+END
+
+CONTROLBAR:ToolTipUpgradeNWDoldurucu
+"Battlemasters fire 17 percent faster \n Cost: they move 15 percent slower and cost 15 percent more"
+END
+
+UPGRADE:NWKatmanli1
+"Layered Armor I"
+END
+
+CONTROLBAR:UpgradeNWKatmanli1
+"&Layered Armor I"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKatmanli1
+"Total health bonus of all tanks, Supply Trucks and Dozers: 10 percent \n Cost: they cost 5 percent more and take 5 percent longer to build in total"
+END
+
+UPGRADE:NWKatmanli2
+"Layered Armor II"
+END
+
+CONTROLBAR:UpgradeNWKatmanli2
+"&Layered Armor II"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKatmanli2
+"Total health bonus of all tanks, Supply Trucks and Dozers: 15 percent \n Cost: they cost 10 percent more and take 10 percent longer to build in total \n Requires the previous level"
+END
+
+UPGRADE:NWKatmanli3
+"Layered Armor III"
+END
+
+CONTROLBAR:UpgradeNWKatmanli3
+"&Layered Armor III"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKatmanli3
+"Total health bonus of all tanks, Supply Trucks and Dozers: 25 percent \n Cost: they cost 15 percent more and take 15 percent longer to build in total \n Requires the previous level"
+END
+
+UPGRADE:NWGelismisReaktor
+"Advanced Nuclear Reactor"
+END
+
+CONTROLBAR:UpgradeNWGelismisReaktor
+"&Advanced Nuclear Reactor"
+END
+
+CONTROLBAR:ToolTipUpgradeNWGelismisReaktor
+"Turns this reactor into an Advanced Nuclear Reactor: power goes from 10 to 18, overcharge from 5 to 9 \n Cost: bought for each reactor. Mines around it must be bought again, so upgrade first"
+END
+
+UPGRADE:NWCokluBaslik
+"Multiple Nuclear Warheads"
+END
+
+CONTROLBAR:UpgradeNWCokluBaslik
+"&Multiple Nuclear Warheads"
+END
+
+CONTROLBAR:ToolTipUpgradeNWCokluBaslik
+"The Nuclear Missile explodes three times; its damage and radius rise by 30 percent \n Cost: expensive research, and new Nuclear Missile silos cost 9 percent more"
+END
+
+UPGRADE:NWSerpinti
+"Nuclear Fallout Bombing"
+END
+
+CONTROLBAR:UpgradeNWSerpinti
+"Nuclear &Fallout Bombing"
+END
+
+CONTROLBAR:ToolTipUpgradeNWSerpinti
+"Xian Bombers drop nuclear bombs that leave radiation \n Cost: the bomber costs 9 percent more and takes 9 percent longer to build. Radiation hurts your own troops too"
+END
+
+UPGRADE:NWKevlar
+"Kevlar Armor"
+END
+
+CONTROLBAR:UpgradeNWKevlar
+"&Kevlar Armor"
+END
+
+CONTROLBAR:ToolTipUpgradeNWKevlar
+"Health of all infantry rises by 25 percent \n Cost: infantry move 10 percent slower and cost 10 percent more"
+END
+
+OBJECT:NWH6
+"Xian Bomber"
+END
+
+CONTROLBAR:ConstructNWH6
+"&Xian Bomber"
+END
+
+CONTROLBAR:ToolTipConstructNWH6
+"Drops 10 carpet bombs in one pass, then returns to reload. At most 4 per player \n Expensive and slow; takes no upgrades of its own \n \n Strong vs: structures, groups \n Weak vs: fighters, anti-air defenses"
+END
+
+OBJECT:NWGenisUs
+"Wide Airfield"
+END
+
+CONTROLBAR:ConstructNWGenisUs
+"Wide A&irfield"
+END
+
+CONTROLBAR:ToolTipConstructNWGenisUs
+"One wide runway and two large hangars. Builds only the Xian Bomber \n \n Requires the Propaganda Center \n Required Power: 1"
+END
+
+OBJECT:NWYesil
+"Green Energy Plant"
+END
+
+CONTROLBAR:ConstructNWYesil
+"Green E&nergy Plant"
+END
+
+CONTROLBAR:ToolTipConstructNWYesil
+"Wind turbine, solar panels and geothermal well. Leaves no radiation when destroyed \n \n Power provided: 10"
+END
+
+CONTROLBAR:ToolTipConstructNWReaktor
+"Provides power. Each reactor can become an Advanced Nuclear Reactor for 500 \n Explodes with radiation when destroyed \n \n Power provided: 10"
+END
+
+CONTROLBAR:NWBatarya
+"&Overuse Batteries"
+END
+
+CONTROLBAR:ToolTipNWBatarya
+"Gives 50 percent more power in an emergency \n Cost: the building loses 3 percent of its health every second"
+END
+
+CONTROLBAR:NWHaliBombardimani
+"&Carpet Bombing"
+END
+
+CONTROLBAR:ToolTipNWHaliBombardimani
+"Drops all bombs along a line over the chosen area \n Friendly units are hurt too"
+END
+
+CONTROLBAR:NWOzelTufek
+"Ri&fle"
+END
+
+CONTROLBAR:ToolTipNWOzelTufek
+"Switch to the rifle"
+END
+
+CONTROLBAR:NWFlashbang
+"Flash&bang"
+END
+
+CONTROLBAR:ToolTipNWFlashbang
+"Switch to flashbangs. Strong against infantry and garrisoned buildings, useless against vehicles"
+END
+
+CONTROLBAR:ToolTipConstructNWNukeCrawler
+"Transport. Comes with 4 Red Guards; cheaper and faster, but carries fewer men. Detects stealth units \n \n Strong vs: infantry, structures \n Weak vs: tanks, aircraft"
+END
+
+OBJECT:NWNisanci
+"Sniper"
+END
+
+CONTROLBAR:ConstructNWNisanci
+"S&niper"
+END
+
+CONTROLBAR:ToolTipConstructNWNisanci
+"Long range rifle against infantry. Hidden while standing still, detects hidden units \n \n Requires the Propaganda Center \n Strong vs: infantry \n Weak vs: vehicles, structures"
+END
+
+OBJECT:NWOzelKuvvet
+"Special Forces"
+END
+
+CONTROLBAR:ConstructNWOzelKuvvet
+"Special &Forces"
+END
+
+CONTROLBAR:ToolTipConstructNWOzelKuvvet
+"Tougher, faster and stronger than the Mini-Gunner, with flashbangs. Costs more and cannot shoot aircraft \n \n Requires the Propaganda Center \n Strong vs: infantry \n Weak vs: tanks, aircraft"
+END
+
+GUI:OverchargeExhausted
+"Battery overuse has ended"
+END
+
+TOOLTIP:TooltipNukeReactorOverChargeIsOn
+"Battery overuse is ON"
+END
+
+TOOLTIP:TooltipNukeReactorOverChargeIsOff
+"Battery overuse is OFF"
+END
+
+HELP:IsotopeStability-01
+"TIP: \n Multiple Nuclear Warheads raise the damage and radius \n of the Nuclear Missile by 30 percent"
+END
+
+GUI:BioFeatures_Pos2
+"Tanks start with Tungsten-Tipped Shells \n Nuclear Fallout Bombing \n Multiple Nuclear Warheads \n Reactors can become Advanced Nuclear Reactors \n Nuclear Bomber \n Starts with Nuke Cannons"
+END

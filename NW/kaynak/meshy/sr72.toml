@@ -1,0 +1,59 @@
+# SR-72; ABD Süper Silah (NWSr72)
+ad = "NWSr72"
+glb = "sr72_t25.glb"
+kip = "ada"
+portre = "abd"
+taban = -30
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [48.274, 47.246, 48.274]
+kaydir = [1.312, 0.000, 6.803]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [-1.00, 0.00, 2.60]
+ENGINE01 = [-20.80, 1.10, 4.30]
+ENGINE02 = [-20.80, -1.10, 4.30]
+BURNERFX01 = [-20.80, 1.10, 4.30]
+BURNERFX02 = [-20.80, -1.10, 4.30]
+WINGTIP01 = [-17.13, 11.80, 4.13]
+WINGTIP02 = [-14.63, -11.80, 4.13]
+SMOKE01 = [-8.00, 0.00, 6.81]
+SMOKE02 = [-12.00, 3.00, 4.73]
+SMOKE03 = [-12.00, -3.00, 4.71]
+FLARE01 = [-19.00, 0.80, 4.20]
+FLARE02 = [-19.00, -0.80, 4.20]
+COCKPIT01 = [15.60, 0.00, 5.65]
+[parca.govde]
+[parca.takimi]
+mesh = "LANDINGGEAR"
+eski = "LANDINGGEAR"
+eski_klasor = "abd"
+kaydir = [0.0, 0.0, 0.0]
+[parca.alev1]
+mesh = "BURNERFX01"
+kemik = "BURNERFX01"
+eski = "BURNERFX01"
+eski_klasor = "abd"
+kaydir = [0.4, -1.9, 1.0]
+[parca.alev2]
+mesh = "BURNERFX02"
+kemik = "BURNERFX02"
+eski = "BURNERFX02"
+eski_klasor = "abd"
+kaydir = [0.4, 1.9, 1.0]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-13.15, -10.15, 3.00, 4.80]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-18.20, -16.00, 8.00, 9.50]
+[renk]
+rgb = [48, 50, 57]
+pay = 0.6
+boya = "hepsi"
+karsitlik = 16.0
