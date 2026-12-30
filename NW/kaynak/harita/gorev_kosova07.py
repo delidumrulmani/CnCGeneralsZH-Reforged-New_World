@@ -110,6 +110,10 @@ def uret(yol, test=False, dekor=None, olcum=None):
     takilma_onlemi(b, dalga_takim, 'Us_Alani')
     if test: test_kopyasi(b, dalga_takim, TEST_SURE)
     if dekor: dekor(h)
+    # kolay ve orta: 9 dalga + Silo Milo (10.); NATO sayacı da kısalır
+    orta_dalga(b, ON, n=ORTA_DALGA - 1, kalan=(DALGA_SAYISI,), hedef=False); nato_orta = ILK + (ORTA_DALGA - 1) * ARA
+    sure_orta = lambda x: sayac('Dalga15', nato_orta) if x[1] == 'SET_MILLISECOND_TIMER' and sayac_eylemi(x, 'Dalga15') else sayac('Yaklasti', nato_orta - 45) if sayac_eylemi(x, 'Yaklasti') else x
+    zorluk_ayir(b, next(s['name'] for s in b if any(sayac_eylemi(a, 'Dalga15') for a in s['act'])), lambda a, o: ([sure_orta(x) for x in a], o))
     h.yaz(yol, ETIKET_AD, sides, teams, [[], [], b, []], [('Us_Alani', 0, 19, 22, 39)])
     h.yol_ciftleri = [(ad, d[ad], (400, 435)) for ad in YOLLAR]
     return h

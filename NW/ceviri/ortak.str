@@ -10,6 +10,10 @@ MAP:NW_K01_Hedef
 "Görev: Ranger'larınla harabe binaları ele geçir ve 15 düşman dalgasını püskürt."
 END
 
+MAP:NW_K01_HedefOrta
+"Görev: Ranger'larınla harabe binaları ele geçir ve 10 düşman dalgasını püskürt."
+END
+
 MAP:NW_K01_UsAlindi
 "Karargâh ele geçirildi. Nakit Ödülü etkin: öldürdüğün her düşman para kazandırır."
 END
@@ -155,7 +159,7 @@ LOAD:NW_K01_1
 END
 
 LOAD:NW_K01_2
-"- Üç yoldan gelen 15 dalgayı durdur."
+"- Üç yoldan gelen bütün dalgaları durdur."
 END
 
 LOAD:NW_K01_3
@@ -238,6 +242,10 @@ MAP:NW_K02_Hedef
 "Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 15 dalgayı püskürt."
 END
 
+MAP:NW_K02_HedefOrta
+"Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 10 dalgayı püskürt."
+END
+
 MAP:NW_K02_Sayac
 "Sonraki dalga (Boşluk: hemen gönder):"
 END
@@ -267,7 +275,7 @@ LOAD:NW_K02_1
 END
 
 LOAD:NW_K02_2
-"- Kuzey ve doğu yolundan gelen 15 dalgayı durdur."
+"- Kuzey ve doğu yolundan gelen bütün dalgaları durdur."
 END
 
 LOAD:NW_K02_3
@@ -448,6 +456,10 @@ END
 
 MAP:NW_K04_Hedef
 "Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 15 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın."
+END
+
+MAP:NW_K04_HedefOrta
+"Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 10 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın."
 END
 
 MAP:NW_K04_Yakit
@@ -684,6 +696,10 @@ END
 
 MAP:NW_K06_Hedef
 "Görev: On tepenin her birine Patriot kur, onunu da 15 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."
+END
+
+MAP:NW_K06_HedefOrta
+"Görev: On tepenin her birine Patriot kur, onunu da 10 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."
 END
 
 MAP:NW_K06_Sayac

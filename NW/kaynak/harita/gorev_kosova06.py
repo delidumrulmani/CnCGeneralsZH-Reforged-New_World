@@ -143,6 +143,7 @@ def uret(yol, test=False, dekor=None, olcum=None):
                             ([sayac('TestTepe%02d' % (i + 1), TEST_TEPE)] if i < 10 else []), comment='yalniz test kopyasi'))
         next(s for s in b if s['name'] == 'Acilis8')['act'].append(sayac('TestTepe01', TEST_TEPE))
     if dekor: dekor(h)
+    orta_dalga(b, ON)
     h.yaz(yol, ETIKET_AD, sides, teams, [[], [], b, []], [('Savunma_Alani', 0, 19, 0, 33), ('Harita_Ici', 0, 19, 0, 39)] + alan)
     h.yol_ciftleri = [('tepe %d' % i, (350, 895), dxy((t[0] + t[1]) / 2, (t[2] + t[3]) / 2)) for i, t in enumerate(TEPE, 1)]
     h.yol_ciftleri.append(('Guney', dxy(10, 38), (400, 895)))

@@ -1,10 +1,11 @@
 # Varlıklar
 
-Paketteki her model, doku ve harita bu proje için kodla üretildi; üreticileri `kaynak/` altındadır. Çizgi roman kareleri ve konuşma sesleri yapay zekâ ile üretildi.
+Paketteki her model, doku ve harita bu proje için üretildi; üreticileri `kaynak/` altındadır. Birim ve bina gövdelerinin çoğu Meshy (meshy.ai, ücretli plan) ile, bizim yazdığımız tariflerden üretildi; `kaynak/meshy/` onları oyun modeline çevirir (parçalar, kemikler, general rengi, hasarlı hâl, 500 üçgen altı uzak model). Çizgi roman kareleri ve konuşma sesleri yapay zekâ ile üretildi.
 Lisans: GPL-3.0-or-later. Yazar: Delidumrul. **Dış varlık yok:** EA modeli ya da dokusu, gerçek ürün modeli, marka ve logo kullanılmadı. F-16, AH-1 Cobra, AH-64 Apache, Bayraktar TB2, Bayraktar Kızılelma, T-155 Fırtına, TR-300 Kasırga, M60T, Korkut, Kaplan STA, Cobra II, T129 ATAK, Akıncı ve Tayfun yalnız genel biçim olarak çizildi; adlar tanım içindir, üreticilerle ilişki yoktur.
 
 | Dosya | Üretici |
 |:--|:--|
+| LRRC, Railgun Tank, Railgun Savunma Kulesi, Lancer, Fortress, Xian, Hercules, Stryker, Sentinel, Technical Stinger, Seyir Füzesi Salvosu, Paladin, Avenger, Sheridan, BMP, Type 86, F-14, F-16, F-18, YF-23, SR-71, SR-72, Cobra, Apache, Helix, Avcı, santraller ve Türkiye birimleriyle binaları: `NW*.w3d`, `NW*.tga` | **Meshy** gövdesi + `kaynak/meshy/cevir.py` ve aynı klasördeki `.toml`. Rotor, iniş takımı, füze gibi parçalar aşağıdaki eski üreticilerden gelir |
 | `turkiye/model/NWArGe.w3d`, `turkiye/doku/NWArGe.tga` | `kaynak/model/uret_arge.py`, `NWArGe.blend` |
 | `turkiye/model/NWArGe_D.w3d`, `NWArGe_E.w3d`, `turkiye/doku/NWArGe_D.tga` (ortak doku) | `kaynak/model/uret_hasar.py`, `NWArGe_D.blend`, `NWArGe_E.blend` |
 | `turkiye/model/NWMrap.w3d`, `turkiye/doku/NWMrap.tga` (kurgusal araç) | `kaynak/model/uret_mrap.py`, `NWMrap.blend` |
@@ -22,7 +23,7 @@ Lisans: GPL-3.0-or-later. Yazar: Delidumrul. **Dış varlık yok:** EA modeli ya
 | `ordu/model/NWAtak*.w3d`, `NWAkinci.w3d` ve dokuları | `kaynak/ordu/uret_atak.py`, `uret_akinci.py`, `.blend` |
 | `ordu/model/NWTayfunUs*.w3d` ve dokuları | `kaynak/ordu/uret_us.py`, `NWTayfunUs*.blend` |
 | `ordu/doku/*Resim.tga` | `kaynak/unite/gorsel.py`: yalnız bu modellerin görüntüsü |
-| `kareler/model/NWK*.w3d`, `kareler/doku/NWK*.dds` | Yapay zekâ ile çizildi (Qwen-Image-Edit, Apache-2.0), karakterler kurgusaldır; `kaynak/kare/kareler.py` doku ve levhaya çevirir |
+| `kareler/model/NWK*.w3d`, `kareler/doku/NWK*.dds` | Yapay zekâ ile çizildi (Qwen-Image-Edit, Apache-2.0; bir bölümü Google Gemini), karakterler kurgusaldır; `kaynak/kare/kareler.py` doku ve levhaya çevirir |
 | `haritalar/*/*.map` | `kaynak/harita/` |
 | `haritalar/*/*.tga` (menü önizlemesi, 128×128) | `kaynak/harita/`: arazi verisinden çizilir, ekran görüntüsü değildir |
 

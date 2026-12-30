@@ -118,6 +118,10 @@ MAP:NW_K01_Hedef
 "Görev: Ranger'larınla harabe binaları ele geçir ve 15 düşman dalgasını püskürt."
 END
 
+MAP:NW_K01_HedefOrta
+"Görev: Ranger'larınla harabe binaları ele geçir ve 10 düşman dalgasını püskürt."
+END
+
 MAP:NW_K01_UsAlindi
 "Karargâh ele geçirildi. Nakit Ödülü etkin: öldürdüğün her düşman para kazandırır."
 END

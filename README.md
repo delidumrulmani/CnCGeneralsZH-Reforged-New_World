@@ -20,7 +20,7 @@ Kendi oyununuza dokunulmaz; ayrı bir NewWorld kopyası kurulur, `KALDIR.bat` si
 
 ## Bu depoda ne var · What is here
 
-**Yalnız bizim dosyalarımız.** Reforged'dan değiştirmeden aldığımız dosyalar bu görünümden çıkarıldı; eksiksiz kaynak [`newworld-0.3.0-source`](../../tree/newworld-0.3.0-source) etiketindedir. · ***Only our files.** Files taken unchanged from Reforged were removed from this view; the complete source is at the tag [`newworld-0.3.0-source`](../../tree/newworld-0.3.0-source).*
+**Yalnız bizim dosyalarımız.** Reforged'dan değiştirmeden aldığımız dosyalar bu görünümden çıkarıldı; eksiksiz kaynak [`newworld-0.4.0-source`](../../tree/newworld-0.4.0-source) dalındadır. · ***Only our files.** Files taken unchanged from Reforged were removed from this view; the complete source is on the branch [`newworld-0.4.0-source`](../../tree/newworld-0.4.0-source).*
 
 | Yol · Path | İçerik · Content |
 |:--|:--|
@@ -36,7 +36,7 @@ Taban · *base*: Reforged [`959203c06`](https://github.com/olcayseygan/CnCGenera
 Windows x64, Visual Studio 2022+ (C++ masaüstü + ATL):
 
 ```
-git clone --branch newworld-0.3.0-source --depth 1 https://github.com/delidumrulmani/CnCGeneralsZH-Reforged-New_World
+git clone --branch newworld-0.4.0-source --depth 1 https://github.com/delidumrulmani/CnCGeneralsZH-Reforged-New_World
 ```
 
 `.big` dosyalarınızı `GeneralsMD\Run\` altına kopyalayın, `build.bat Release` çalıştırın, sonra paketi kurun · *copy your `.big` files, build, then install the pack*:
@@ -56,7 +56,8 @@ Hata, çeviri, harita ve denge önerileri için issue ya da PR açın. Yalnız k
 - macOS/Linux: İlyas Akın, Andreas Berger
 - Electronic Arts: 2025'te yayımlanan özgün kaynak kodu · *the original source release*
 - [TheSuperHackers/GeneralsGameCode](https://github.com/TheSuperHackers/GeneralsGameCode): topluluk düzeltmeleri · *community fixes*
-- Kareler ve sesler yapay zekâ ile · *panels and voices are AI-generated*: Qwen-Image-Edit (Apache-2.0), [Chatterbox](https://github.com/resemble-ai/chatterbox) (MIT)
+- Kareler ve sesler yapay zekâ ile · *panels and voices are AI-generated*: Qwen-Image-Edit (Apache-2.0), Google Gemini, [Chatterbox](https://github.com/resemble-ai/chatterbox) (MIT)
+- Birim ve bina gövdeleri · *unit and building bodies*: [Meshy](https://www.meshy.ai), bizim tariflerimizden · *from our own prompts*
 - Model araçları · *model tools*: [Blender](https://www.blender.org), [OpenSAGE.BlenderPlugin](https://github.com/OpenSAGE/OpenSAGE.BlenderPlugin)
 
 ## Lisans · License

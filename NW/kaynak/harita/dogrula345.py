@@ -15,6 +15,7 @@ DURUM = set(re.findall(r'"(\w+)"', open(KOD + '/GameEngine/Source/Common/System/
 
 def benzet(betikler, son=60000):
     """dogrula.zaman_cizelgesi'nin sayaç, bayrak, NAMED_KILL ve yinelenen betik bilen hâli. Mühendis kapıda, oyuncu birimi depoda değil sayılır."""
+    betikler = __import__('mapfmt').zorlukta(betikler)
     say, geri, bay, olu, olay, yazi = {}, set(), {}, set(), [], []; durum = {b['name']: [bool(b['active']), 0] for b in betikler}; ph = 0
     for f in range(son):
         adim = (ph + 150 + 99) // 100 - (ph + 99) // 100; ph = (ph + 150) % 100
@@ -48,6 +49,7 @@ def benzet(betikler, son=60000):
 def kapi_benzet(betikler, senaryo, son=60000):
     """Görev 3'ün mühendis döngüsü: her mühendis 'kapi' | 'uzak' | 'olu'. senaryo: {kare: [(ad, durum)]}; betiğin yarattığı ya da
     yürüttüğü mühendis YOL karede kapıya varır. Dönen: (zafer karesi ya da None, olaylar)"""
+    betikler = __import__('mapfmt').zorlukta(betikler)
     YOL, say, geri, bay, olay, ph = 900, {}, set(), {}, [], 0
     m = {'Muhendis_1': 'kapi', 'Muhendis_2': 'kapi'}; varis = {}; durum = {b['name']: [bool(b['active']) and not b['name'].startswith('Test_'), 0] for b in betikler}
     for f in range(son):

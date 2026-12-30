@@ -23,6 +23,7 @@ WAVES = [
 ]
 DALGA = onbes([w for w, _ in WAVES]); WAVES = [(d, WAVES[j][1]) for d, j in DALGA]      # 15 dalga
 ADIM, ILK_ADIM = 10.0, 30.0                             # %1 = 10 sn: kesintisiz 100 = 17 dk; 15. dalga 880. sn'de
+ADIM_ORTA = 6.5                                        # kolay ve orta: 10. dalga 580. sn'de, kapı 680. sn'de açılır
 ILK_DALGA = 40.0                                        # dalgalar öteki görevlerdeki gibi sayaçla gelir (Boşluk ile erken çağrılır); kapı kendi hızında açılır
 YENI_MUH = 45.0
 UZAK_MUH, YEDEK_MUH, KALAN_ARA = 20.0, 60.0, 60.0      # kapıda mühendis yokken geri çağırma · tek ölenin yenilenmesi · takımsız düşmanın avı
@@ -112,5 +113,7 @@ def uret(yol, test=False, dekor=None, olcum=None):
             if s['name'].startswith('Test_Yok_Et_'): s['act'].append(sayac('Test_Kalan', 2.0))
         b.append(script('Test_Kalan', [sayac_doldu('Test_Kalan')], [act('TEAM_KILL', p('TEAM', SAHIPSIZ)), act('STOP_TIMER', p('COUNTER', 'Test_Kalan'))], oneshot=0, comment='yalniz test kopyasi'))
     h.dalga_hedef = {a: (dx, dy - 90) for a in YOLLAR}
+    orta_dalga(b, E, hedef=False)
+    zorluk_ayir(b, 'Kapi_Ilerleme', lambda a, o: ([sayac('Kapi_Adim', ADIM_ORTA) if sayac_eylemi(x, 'Kapi_Adim') else x for x in a], o))
     h.yaz(yol, ETIKET_AD, sides, teams, [[], [], b, []], [('Kapi_Alani', 9.0, 11.0, 18.3, 19.9), ('Depo_Alani', 4, 15, 14, 26)])
     return h

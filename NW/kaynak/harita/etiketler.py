@@ -33,6 +33,7 @@ K01 = [
  ('MAP:NW_K01_Mehmet2', 'Yüzbaşı Mehmet: Elimde ne var komutanım?'),                                                                              # K1_M1_P03_L02
  ('MAP:NW_K01_Ahmet3',  'Albay Ahmet (telsiz): Üssün kalıntıları, biraz kaynak ve sen.'),                                                         # K1_M1_P03_L03
  ('MAP:NW_K01_Hedef',   "Görev: Ranger'larınla harabe binaları ele geçir ve 15 düşman dalgasını püskürt."),
+ ('MAP:NW_K01_HedefOrta',   "Görev: Ranger'larınla harabe binaları ele geçir ve 10 düşman dalgasını püskürt."),
  ('MAP:NW_K01_UsAlindi', 'Karargâh ele geçirildi. Nakit Ödülü etkin: öldürdüğün her düşman para kazandırır.'),
  ('MAP:NW_K01_Dalga1',  'Astsubay Selim: Yüzbaşım, ufukta toz bulutu! Geliyorlar.'),                                                               # K1_M1_P04_L01 (uyarlandı)
  ('MAP:NW_K01_Selim2',  'Astsubay Selim: Yüzbaşım, bu kez motor sesi var! Araçlar geliyor.'),                                                   # K1_M1_P04_L01
@@ -64,6 +65,7 @@ K02 = [
  ('MAP:NW_K02_Drita3',   'Öğretmen Drita: Okulda tüm köyün çocukları var, zarar görmesine izin verme, bizi bu canilerden koruyun!'),   # kullanıcının sözü (2. tur)
  ('MAP:NW_K02_Selim1',   'Astsubay Selim: Hedefleri okul olacak yüzbaşım. Savunmayı yola dizelim.'),                                # P04_L02 (teğmenim -> yüzbaşım)
  ('MAP:NW_K02_Hedef',    'Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 15 dalgayı püskürt.'),
+ ('MAP:NW_K02_HedefOrta',    'Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 10 dalgayı püskürt.'),
  ('MAP:NW_K02_Sayac',    'Sonraki dalga (Boşluk: hemen gönder):'),
  ('MAP:NW_K02_SonDalga', 'Son dalga! Hattı tut, Yüzbaşı.'),
  ('MAP:NW_K02_Zafer1',   'Öğretmen Drita: Hepimiz sağız. Kurtardınız bizi. Minnettarız.'),                                          # kullanıcının sözü (2. tur)
@@ -74,7 +76,7 @@ K02 = [
 # yükleme ekranı (yalnız ortak.str)
 K02_YUKLEME = [
  ('LOAD:NW_K02_1', "- Prekaz İlkokulu'nu ayakta tut."),
- ('LOAD:NW_K02_2', '- Kuzey ve doğu yolundan gelen 15 dalgayı durdur.'),
+ ('LOAD:NW_K02_2', '- Kuzey ve doğu yolundan gelen bütün dalgaları durdur.'),
  ('LOAD:NW_K02_3', '- Savunmayı yola diz: Patriot ve Fire Base.'),
 ]
 METIN = dict(K01 + K02 + K02_YUKLEME)

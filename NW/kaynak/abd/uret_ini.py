@@ -58,7 +58,7 @@ s='; ---- Santraller: komur (ABD, Ucak, Lazer), dogal gaz (Super Silah). Fiyat v
 for p,(o,c,b,kr) in SAN.items():
     gaz=p=='SupW_';m='NWGaz' if gaz else 'NWKomur';assert int(float(dict((x[0],x[1]) for x in O[o].mod['ModuleTag_06'][1])['MaxHealth']))==HP*10
     s+=nesne(o,(alan(SelectPortrait=m+'_L',ButtonImage=m+'_B') if MODEL else '')+alan(DisplayName='OBJECT:'+m,EnergyProduction=c,EnergyBonus=b,UpgradeCameo1=YUK)
-     +(ciz('ModuleTag_01',santral_ciz(m,('ChimneySmokeSmall',) if gaz else ('ChimneySmoke','ChimneySmoke')))+kaldir('ModuleTag_Fracture') if MODEL else '')
+     +(ciz('ModuleTag_01',santral_ciz(m,('ChimneySmokeSmall',) if gaz else ('ChimneySmoke','ChimneySmoke')))+kaldir('ModuleTag_05','ModuleTag_Fracture') if MODEL else '')
      +degis('ModuleTag_07','PowerPlantUpgrade','ModuleTag_07_Taarruz',['TriggeredBy = '+YUK])+can('ModuleTag_DonusturucuCan_Taarruz',YUK,-HP))
 yaz(T,s)
 yaz(C,dugme('Command_UpgradeNWConverters','OBJECT_UPGRADE',Upgrade=YUK,TextLabel='CONTROLBAR:UpgradeNWConverters',ButtonImage=M('NWSimgeDonusturucu','SSControlRods'),ButtonBorderType='UPGRADE',DescriptLabel='CONTROLBAR:ToolTipUpgradeNWConverters')

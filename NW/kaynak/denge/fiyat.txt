@@ -1,16 +1,13 @@
 {
- "AmericaJetRaptor": 1125,
- "AmericaSupplyDropZone": 2150,
+ "AmericaSupplyDropZone": 2300,
+ "AirF_AmericaInfantryMissileDefender": 325,
+ "AirF_AmericaTankSheridan": 725,
+ "AirF_AmericaVehicleComanche": 1375,
+ "AirF_AmericaFireBase": 1150,
+ "AirF_AmericaPatriotBattery": 1150,
  "AirF_AmericaSupplyDropZone": 2850,
- "Lazr_AmericaSupplyDropZone": 2200,
- "SupW_AmericaJetRaptor": 1375,
- "SupW_AmericaFireBase": 900,
+ "SupW_AmericaJetRaptor": 1550,
  "SupW_AmericaSupplyDropZone": 2150,
- "Infa_ChinaJetMIG": 1375,
  "Infa_ChinaVehicleListeningOutpost": 1150,
- "Chem_GLABlackMarket": 2850,
- "TurkiyeInfantryEngineer": 425,
- "TurkiyeJetKizilelma": 1200,
- "TurkiyeVehicleAirDefense": 700,
- "TurkiyeAntiTankEmplacement": 850
+ "TurkiyeInfantryEngineer": 425
 }

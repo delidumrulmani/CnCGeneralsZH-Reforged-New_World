@@ -219,9 +219,10 @@ BROSUR, PARASUT = 'SCIENCE_LeafletDrop', 'SCIENCE_Paradrop1'
 GELISTIRME = [('Command_UpgradeAmericaRangerFlashBangGrenade', 'AmericaBarracks'), ('Command_UpgradeAmericaAdvancedControlRods', 'AmericaPowerPlant')]
 def zorluk_notr():
     """Kurgu her zorlukta aynı: motorun kampanya çarpanları (GameData.ini: insan canı %150/100/80, düşman atış hızı %80/100/120)
-    kapanır, düşmanın hedef seçimi hep 'orta' olur. Zorluğa bağlı tek şey: kredi()."""
+    kapanır, düşmanın hedef seçimi hep 'orta' olur. Zorluğa bağlı olan: kredi() ve orta_dalga()
+    (kolay ve orta 10 dalga, zor 15 dalga)."""
     return [act('OBJECT_ALLOW_BONUSES', P(8, 0)), act('CHOOSE_VICTIM_ALWAYS_USES_NORMAL', P(8, 1))]
-KREDI = (4000, 2000, 1000)                # kolay, orta, zor
+KREDI = (4000, 2000, 2000)                # kolay, orta, zor
 def kredi(carpan=1.0):
     """Başlangıç kredisi: üç betik, her biri yalnız kendi zorluğunda çalışır (ScriptEngine::executeScript)."""
     r = []
@@ -231,7 +232,8 @@ def kredi(carpan=1.0):
     return r
 ARA = 60.0                                # dalgalar arası: görev hızı 1x iken 60 gerçek sn = ekrandaki sayaçta 1:00 (1,5x hızda 40 sn)
 KAT = 1.5                                 # bütün dalgalarda düşman sayısı katı
-DALGA_SAYISI = 15
+DALGA_SAYISI = 15                         # zor; kolay ve orta ORTA_DALGA'da biter
+ORTA_DALGA = 10
 DEGER = {'GLAInfantryRebel': 150, 'GLAInfantryTunnelDefender': 300, 'AmericaInfantryPathfinder': 600, 'GLAVehicleTechnical': 500, 'AmericaVehicleHumvee': 700, 'GLAVehicleRocketBuggy': 900,
          'AmericaTankCrusader': 900, 'ChinaTankBattleMaster': 800, 'ChinaVehicleTroopCrawler': 1400, 'GLAVehicleScudLauncher': 1200, 'AmericaVehicleComanche': 1500, 'ChinaJetMIG': 1200}      # EA BuildCost
 def deger(d): return sum(DEGER[u] * k for l in d.values() for u, k in l)
@@ -683,6 +685,30 @@ def santral_kalmadi(n_):
 def sahipsiz(ad):
     """Boş araç: sürücüsüz ve tarafsız; yanına giden ilk piyade (Ranger) biner ve araç oyuncunun olur (PhysicsUpdate.cpp)."""
     return act('NAMED_SET_UNMANNED_STATUS', P(14, s=ad))
+
+# ------------------------------------------------------------------ zorluk: kolay ve orta kısa, zor tam
+def zorluk_ayir(b, ad, degis):
+    """`ad` betiği yalnız zorda kalır; degis(eylemler, koşul grupları) ile kurulan `ad`_Orta kopyası kolay ve ortada çalışır."""
+    i = next(i for i, s in enumerate(b) if s['name'] == ad); z = b[i]; o = dict(z); o['name'] = ad + '_Orta'
+    o['act'], o['ors'] = degis(list(z['act']), [list(g) for g in z['ors']]); z.update(easy=0, normal=0, hard=1); o.update(easy=1, normal=1, hard=0); b.insert(i + 1, o)
+def etiket_degis(acts, eski, yeni):
+    f = lambda s: yeni if s == eski else yeni.partition(':')[2] if s == eski.partition(':')[2] else s
+    return sesle([(e, n, [(t, (i, r, f(s))) for t, (i, r, s) in ps]) for e, n, ps in acts if n != 'SPEECH_PLAY'])
+def sayac_eylemi(a, ad): return a[1] in ('SET_MILLISECOND_TIMER', 'DISPLAY_COUNTDOWN_TIMER') and any(q[1][2] == ad for q in a[2])
+def orta_dalga(b, on, n=ORTA_DALGA, son=DALGA_SAYISI, kalan=(), hedef=True):
+    """Kolay ve ortada n. dalga sondur: sayaç zinciri orada durur, son dalganın bayrağı ve duyurusu oraya geçer, zafer çıkmayan takımları
+    beklemez. kalan: ortada da gelen yüksek numaralı dalgalar (görev 7: Silo Milo). hedef: görev yazısının 10 dalgalı kopyası gösterilir."""
+    bitis = [] if kalan else [a for a in next(s for s in b if s['name'] == 'Dalga%02d' % son)['act'] if a[1] in ('SET_FLAG', 'SHOW_MILITARY_CAPTION', 'DISPLAY_TEXT', 'SPEECH_PLAY')]
+    sonra = 'Dalga%02d' % (n + 1)
+    def dalga(a, o): r = [x for x in a if not sayac_eylemi(x, sonra)]; assert len(r) == len(a) - 2, (on, len(a), len(r)); return r + bitis, o
+    zorluk_ayir(b, 'Dalga%02d' % n, dalga)
+    def zafer(a, o):
+        yok = lambda c: c[1] == 'TEAM_DESTROYED' and re.match(r'Dalga(\d\d)_', c[2][0][1][2]) and n < int(c[2][0][1][2][5:7]) and int(c[2][0][1][2][5:7]) not in kalan
+        return a, [[c for c in g if not yok(c)] for g in o]
+    zorluk_ayir(b, 'Victory_Condition', zafer)
+    if hedef:
+        ad = next(s['name'] for s in b if any(a[1] == 'ENABLE_INPUT' for a in s['act']))
+        zorluk_ayir(b, ad, lambda a, o: (etiket_degis(a, on + 'Hedef', on + 'HedefOrta'), o))
 
 # ------------------------------------------------------------------ test kopyası (paket dışı)
 def test_kopyasi(betikler, dalga_takimlari, sure):

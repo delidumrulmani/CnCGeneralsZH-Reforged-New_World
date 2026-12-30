@@ -21,6 +21,7 @@ K06 = [
  ('MAP:NW_K06_Milorad2',  'Milorad: Helikopterler de jetler de kuzeyden gelecek. Güney yolundan da karadan sızacaklar.'),           # (*)
  ('MAP:NW_K06_Mehmet2', 'Yüzbaşı Mehmet: Bir daha olmayacak. Kimse bir daha buradan geçmeyecek.'),                                   # P04_L02
  ('MAP:NW_K06_Hedef',     "Görev: On tepenin her birine Patriot kur, onunu da 15 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."),
+ ('MAP:NW_K06_HedefOrta',     "Görev: On tepenin her birine Patriot kur, onunu da 10 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."),
  ('MAP:NW_K06_Sayac',     'Patriot kurulan tepe (hedef 10):'),                                                                         # P05_L01 (uyarlandı)
  ('MAP:NW_K06_IlkTepe',   'Milorad: Bataryayı gördüler. Kurdukça daha kalabalık gelecekler, inşaat ekiplerini koruyun!'),              # (*)
  ('MAP:NW_K06_Kara',      'Astsubay Selim: Yüzbaşım, güney yolunda hareket var. Tepelere sızmaya çalışıyorlar.'),                      # (*)

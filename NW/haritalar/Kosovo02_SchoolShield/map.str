@@ -78,6 +78,10 @@ MAP:NW_K02_Hedef
 "Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 15 dalgayı püskürt."
 END
 
+MAP:NW_K02_HedefOrta
+"Görev: Prekaz İlkokulu ayakta kalsın. Kuzeyden ve doğudan gelen 10 dalgayı püskürt."
+END
+
 MAP:NW_K02_Sayac
 "Sonraki dalga (Boşluk: hemen gönder):"
 END

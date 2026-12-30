@@ -1,0 +1,36 @@
+# Doğal Gaz Santrali; ABD Süper Silah (NWGaz)
+ad = "NWGaz"
+glb = "gaz_t25.glb"
+kip = "ada"
+portre = "abd"
+doku = 1024
+enkaz_var = "bina"
+ao_uzak = 12.0
+[yerlesim]
+donus = 0
+olcek = [59.362, 63.145, 71.220]
+kaydir = [0.072, -0.015, 20.500]
+[butce]
+uzak = 0.45
+uzak_ekran = 0.01
+[hasar]
+boy = 2.5
+ezik = 9
+taban = 4.0
+[kemik]
+DUMAN01 = [2.80, 5.70, 41.60]
+SMOKE01 = [-9.00, 9.00, 2.94]
+SMOKE02 = [4.00, 22.00, 22.23]
+FIRE01 = [12.00, -6.00, 9.02]
+FIRE02 = [4.50, -21.50, 19.94]
+SPARK01 = [12.00, 22.00, 22.25]
+[parca.govde]
+[[takim]]
+parca = "govde"
+yon = "z"
+tek = true
+kutu = [-3.00, 5.00, 10.70, 15.70]
+[renk]
+rgb = [103, 98, 94]
+boya = "hepsi"
+karsitlik = 24.0

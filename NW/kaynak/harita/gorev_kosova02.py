@@ -157,5 +157,6 @@ def uret(yol, test=False, olcum=None):
     if olcum == 'albay': olcum_albay(b)
     takilma_onlemi(b, dalga_takim, 'Okul_Alani')
     if test: test_kopyasi(b, dalga_takim, TEST_SURE)
+    orta_dalga(b, 'MAP:NW_K02_')
     h.yaz(yol, ETIKET_AD, sides, teams, [[], [], b, []], [('Okul_Alani', *INSA)])
     return h

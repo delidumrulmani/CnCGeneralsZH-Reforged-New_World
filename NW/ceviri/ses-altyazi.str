@@ -50,6 +50,10 @@ DIALOGEVENT:NW_K01_HedefSubtitle
 "*"
 END
 
+DIALOGEVENT:NW_K01_HedefOrtaSubtitle
+"*"
+END
+
 DIALOGEVENT:NW_K01_Mehmet1Subtitle
 "*"
 END
@@ -119,6 +123,10 @@ DIALOGEVENT:NW_K02_Elena1Subtitle
 END
 
 DIALOGEVENT:NW_K02_HedefSubtitle
+"*"
+END
+
+DIALOGEVENT:NW_K02_HedefOrtaSubtitle
 "*"
 END
 
@@ -266,6 +274,10 @@ DIALOGEVENT:NW_K04_HedefSubtitle
 "*"
 END
 
+DIALOGEVENT:NW_K04_HedefOrtaSubtitle
+"*"
+END
+
 DIALOGEVENT:NW_K04_Mehmet1Subtitle
 "*"
 END
@@ -363,6 +375,10 @@ DIALOGEVENT:NW_K06_Brifing2Subtitle
 END
 
 DIALOGEVENT:NW_K06_HedefSubtitle
+"*"
+END
+
+DIALOGEVENT:NW_K06_HedefOrtaSubtitle
 "*"
 END
 

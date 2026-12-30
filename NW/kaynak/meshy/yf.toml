@@ -1,0 +1,59 @@
+# BlackWidow; ABD Süper Silah (NWYf)
+ad = "NWYf"
+glb = "yf_t25.glb"
+kip = "ada"
+portre = "abd1"
+taban = -30
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [40.750, 38.041, 40.750]
+kaydir = [1.950, 0.000, 7.449]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [1.20, 0.90, 3.47]
+WEAPONA02 = [1.20, -0.90, 3.47]
+WEAPONA03 = [-2.20, 0.90, 3.41]
+WEAPONA04 = [-2.20, -0.90, 3.42]
+BURNERFX01 = [-13.40, 2.00, 5.70]
+BURNERFX02 = [-13.40, -2.00, 5.70]
+ENGINE01 = [-13.40, 2.00, 5.70]
+ENGINE02 = [-13.40, -2.00, 5.70]
+WINGTIP01 = [-4.43, 12.90, 5.85]
+WINGTIP02 = [-4.43, -12.90, 5.85]
+SMOKE01 = [-9.00, 0.00, 6.75]
+SMOKE02 = [-3.00, 2.40, 7.08]
+SMOKE03 = [-9.00, -2.40, 6.95]
+FLARE01 = [-16.60, 0.00, 4.80]
+FLARE02 = [-15.60, 1.60, 4.60]
+FLARE03 = [-15.60, -1.60, 4.60]
+COCKPIT01 = [9.60, 0.00, 8.26]
+[parca.govde]
+[parca.takimi]
+mesh = "LANDINGGEAR"
+eski = "LANDINGGEAR"
+eski_klasor = "abd1"
+kaydir = [0.0, 0.0, 0.0]
+[parca.alev1]
+mesh = "BURNERFX01"
+kemik = "BURNERFX01"
+eski = "BURNERFX01"
+eski_klasor = "abd1"
+kaydir = [2.8, 0.0, 0.5]
+[parca.alev2]
+mesh = "BURNERFX02"
+kemik = "BURNERFX02"
+eski = "BURNERFX02"
+eski_klasor = "abd1"
+kaydir = [2.8, 0.0, 0.5]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-4.20, -1.60, 4.50, 6.30]
+[renk]
+rgb = [56, 60, 68]
+pay = 0.6
+boya = "hepsi"
+karsitlik = 16.0

@@ -31,8 +31,8 @@
   "Chem_GLAInfantryRebel": 1.25,
   "Chem_GLATunnelNetwork": 1.25,
   "Chem_GLAInfantryTunnelDefender": 1.298,
-  "Chem_GLAVehicleStinger": 1.931,
   "Chem_GLAVehicleToxinTruck": 1.639,
-  "Chem_GLAInfantryStingerSoldier": 1.931
+  "Chem_GLAInfantryStingerSoldier": 1.931,
+  "Chem_GLAVehicleStinger": 1.931
  }
 }

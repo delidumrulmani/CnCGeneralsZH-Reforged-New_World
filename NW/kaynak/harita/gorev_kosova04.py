@@ -116,5 +116,6 @@ def uret(yol, test=False, dekor=None, olcum=None):
     if test: test_kopyasi(b, dt, TEST_SURE)
     h.dalga_hedef = {a: (ox + 55, oy) for a in ('Kuzey', 'Dogu')}
     h.oyuncu_hedef = {'Depo_%d' % i: dxy(*c) for i, (c, _) in enumerate(DEPOLAR, 1)} | {'Batarya_%d' % i: dxy(*c) for i, (c, _) in enumerate(BATARYALAR, 1)}
+    orta_dalga(b, E)
     h.yaz(yol, ETIKET_AD, sides, teams, [[], [], b, []], alanlar)
     return h

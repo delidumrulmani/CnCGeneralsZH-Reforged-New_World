@@ -1,0 +1,95 @@
+# Viper; ABD (NWF16)
+ad = "NWF16"
+glb = "f16_t25.glb"
+kip = "ada"
+portre = "unite"
+taban = -30
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [39.199, 41.649, 39.199]
+kaydir = [0.633, 0.000, 8.021]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [-5.40, 5.00, 4.75]
+WEAPONA02 = [-5.40, -5.00, 4.72]
+WEAPONA03 = [-7.00, 7.90, 4.82]
+WEAPONA04 = [-7.00, -7.90, 4.79]
+WEAPONA05 = [-4.60, 0.00, 2.73]
+ENGINE01 = [-16.40, 0.00, 5.75]
+BURNERFX01 = [-16.40, 0.00, 5.75]
+WINGTIP01 = [-6.55, 12.70, 5.39]
+WINGTIP02 = [-5.31, -12.70, 5.70]
+SMOKE01 = [-9.00, 0.00, 8.85]
+SMOKE02 = [-2.00, 1.60, 6.95]
+SMOKE03 = [-13.00, -1.00, 7.17]
+FLARE01 = [-15.00, 0.00, 4.00]
+FLARE02 = [-15.00, 1.60, 5.20]
+FLARE03 = [-15.00, -1.60, 5.20]
+COCKPIT01 = [8.00, 0.00, 8.57]
+[parca.govde]
+[parca.takimi]
+mesh = "LANDINGGEAR"
+eski = "LANDINGGEAR"
+eski_klasor = "unite"
+kaydir = [0.0, 0.0, 0.0]
+[parca.f1]
+mesh = "WEAPONA01"
+kemik = "WEAPONA01"
+eski = "WEAPONA01"
+eski_klasor = "unite"
+kaydir = [0.0, 0.0, 0.45]
+yogunluk = 0.6
+[parca.f2]
+mesh = "WEAPONA02"
+kemik = "WEAPONA02"
+eski = "WEAPONA02"
+eski_klasor = "unite"
+kaydir = [0.0, 0.0, 0.42]
+yogunluk = 0.6
+[parca.f3]
+mesh = "WEAPONA03"
+kemik = "WEAPONA03"
+eski = "WEAPONA03"
+eski_klasor = "unite"
+kaydir = [0.0, 0.0, 0.52]
+yogunluk = 0.6
+[parca.f4]
+mesh = "WEAPONA04"
+kemik = "WEAPONA04"
+eski = "WEAPONA04"
+eski_klasor = "unite"
+kaydir = [0.0, 0.0, 0.49]
+yogunluk = 0.6
+[parca.f5]
+mesh = "WEAPONA05"
+kemik = "WEAPONA05"
+eski = "WEAPONA05"
+eski_klasor = "unite"
+kaydir = [0.0, 0.0, 0.78]
+yogunluk = 0.6
+[parca.alev1]
+mesh = "BURNERFX01"
+kemik = "BURNERFX01"
+eski = "BURNERFX01"
+eski_klasor = "unite"
+kaydir = [0.8, 0.0, 0.35]
+[parca.tank]
+mesh = "TANKUP01"
+eski = "TANKUP01"
+eski_klasor = "unite"
+kaydir = [0.0, 0.0, 1.39]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-6.25, -3.65, 5.00, 6.80]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-13.85, -11.65, 9.40, 10.90]
+[renk]
+rgb = [124, 132, 138]
+boya = "hepsi"
+karsitlik = 20.0

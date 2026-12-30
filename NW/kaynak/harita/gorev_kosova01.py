@@ -235,6 +235,7 @@ def uret(yol, test=False, mod='gorev', yeni=True, olcum=None):
         if olcum == 'albay': olcum_albay(hepsi)
         if yeni: takilma_onlemi(hepsi, wave_teams, 'Us_Alani')
         if test: test_kopyasi(hepsi, wave_teams, TEST_SURE)
+        orta_dalga(hepsi, 'MAP:NW_K01_')
         listeler = [[], [], hepsi, []]               # neutral, PlyrCivilian, The_Player, Sirp_Kuvvetleri
     h.yaz(yol, ETIKET_AD, sides, teams, listeler, [('Us_Alani', *INSA)])
     return h

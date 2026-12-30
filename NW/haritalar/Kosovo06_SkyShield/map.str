@@ -74,6 +74,10 @@ MAP:NW_K06_Hedef
 "Görev: On tepenin her birine Patriot kur, onunu da 15 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."
 END
 
+MAP:NW_K06_HedefOrta
+"Görev: On tepenin her birine Patriot kur, onunu da 10 dalga boyunca ayakta tut. Komuta Merkezi'ni koru."
+END
+
 MAP:NW_K06_Sayac
 "Patriot kurulan tepe (hedef 10):"
 END

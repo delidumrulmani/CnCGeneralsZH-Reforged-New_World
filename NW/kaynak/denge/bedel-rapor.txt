@@ -2122,12 +2122,12 @@
      ]
     ],
     "kisma": {
+     "-20.7": [
+      "Chem_GLAVehicleToxinTruck"
+     ],
      "-32.7": [
       "Chem_GLAInfantryStingerSoldier",
       "Chem_GLAVehicleStinger"
-     ],
-     "-20.7": [
-      "Chem_GLAVehicleToxinTruck"
      ]
     }
    }

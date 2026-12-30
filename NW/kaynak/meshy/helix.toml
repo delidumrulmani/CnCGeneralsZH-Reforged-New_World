@@ -1,0 +1,79 @@
+# Helix; Çin (NWHelix)
+ad = "NWHelix"
+glb = "helix_t25.glb"
+kip = "ada"
+portre = "cin2"
+taban = -40
+enkaz_var = false
+doku = 1024
+[yerlesim]
+donus = 180
+olcek = [77.064, 67.816, 50.862]
+kaydir = [-6.855, 0.000, 12.182]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.012
+[kemik]
+PROPELLER01 = [0.70, 0.00, 19.60]
+PROPELLER02 = [0.70, 0.00, 24.00]
+CHASSISBONE = [0.00, 0.00, 0.00]
+MINIGUN = [23.60, 0.00, 2.80]
+MUZZLE03 = [28.20, 0.00, 2.60, "MINIGUN"]
+TURRETFX03 = [28.20, 0.00, 2.60, "MINIGUN"]
+BOMBWING = [-7.20, 0.00, 8.60]
+WEAPONA01 = [-6.50, -13.00, 7.40]
+WEAPONA02 = [-6.50, 13.00, 7.40]
+SMOKE01 = [-9.20, 3.40, 15.19]
+SMOKE02 = [-9.20, -3.40, 15.18]
+SMOKE03 = [-31.00, 0.00, 14.32]
+SMOKE04 = [12.00, -3.00, 14.36]
+ENGINE01 = [-6.00, 5.00, 14.80]
+ENGINE02 = [-6.00, -5.00, 14.80]
+[parca.govde]
+mesh = "CHASSIS"
+[parca.rotor1]
+mesh = "PROPELLER01"
+kemik = "PROPELLER01"
+eski = "PROPELLER01"
+eski_klasor = "cin2"
+kaydir = [1.4, 0.0, -0.5]
+uzakta = true
+[parca.rotor2]
+mesh = "PROPELLER02"
+kemik = "PROPELLER02"
+eski = "PROPELLER02"
+eski_klasor = "cin2"
+kaydir = [1.4, 0.0, 0.1]
+uzakta = true
+[parca.top_]
+mesh = "MINIGUN"
+kemik = "MINIGUN"
+eski = "MINIGUN"
+eski_klasor = "cin2"
+kaydir = [-1.0, 0.0, 0.2]
+[parca.alev3]
+mesh = "TURRETFX03"
+kemik = "TURRETFX03"
+eski = "TURRETFX03"
+eski_klasor = "cin2"
+kaydir = [-1.0, 0.0, 0.2]
+[parca.kanat]
+mesh = "BOMBWING"
+kemik = "BOMBWING"
+eski = "BOMBWING"
+eski_klasor = "cin2"
+kaydir = [0.0, 0.0, 0.0]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-4.55, 2.45, 7.10, 10.10]
+[renk]
+rgb = [92, 102, 74]
+boya = "hepsi"
+karsitlik = 22.0
+[canlandirma]
+duz = true
+kare = 60
+[canlandirma.kemik]
+PROPELLER01 = ["Z", 0, 1440]
+PROPELLER02 = ["Z", 0, -1440]

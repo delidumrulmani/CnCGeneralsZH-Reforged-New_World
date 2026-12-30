@@ -1,0 +1,83 @@
+# Avcı; ABD dronu (NWQuad)
+ad = "NWQuad"
+glb = "quad_t25.glb"
+kip = "ada"
+portre = "abd"
+taban = -40
+enkaz_var = false
+doku = 256
+alev = [1.7, 0.4]
+[yerlesim]
+donus = 180
+olcek = [8.475, 7.847, 8.475]
+kaydir = [-0.038, 0.000, 0.198]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.0006
+[kemik]
+ROTOR01 = [2.30, 2.50, 0.75]
+ROTOR02 = [-2.40, 2.50, 0.75]
+ROTOR03 = [-2.40, -2.50, 0.75]
+ROTOR04 = [2.30, -2.50, 0.75]
+TURRET01 = [2.00, 0.00, -0.20]
+TURRETEL01 = [2.00, 0.00, -0.60, "TURRET01"]
+MUZZLE01 = [3.40, 0.00, -0.55, "TURRETEL01"]
+TURRETFX01 = [3.40, 0.00, -0.55, "TURRETEL01"]
+SMOKE01 = [0.00, 0.00, 1.62]
+SMOKE02 = [-1.40, 0.00, 1.52]
+[parca.govde]
+[parca.taret]
+mesh = "TURRETEL01"
+kemik = "TURRETEL01"
+taban = -60
+kutu = [[2.224, 2.264, -0.035, 0.005, -0.637, -0.597]]
+[parca.rotor1]
+mesh = "ROTOR01"
+kemik = "ROTOR01"
+eski = "ROTOR01"
+eski_klasor = "abd"
+kaydir = [-1.0, -0.8, -1.0]
+olcek = 0.45
+[parca.rotor2]
+mesh = "ROTOR02"
+kemik = "ROTOR02"
+eski = "ROTOR02"
+eski_klasor = "abd"
+kaydir = [0.9, -0.8, -1.0]
+olcek = 0.45
+[parca.rotor3]
+mesh = "ROTOR03"
+kemik = "ROTOR03"
+eski = "ROTOR03"
+eski_klasor = "abd"
+kaydir = [0.9, 0.8, -1.0]
+olcek = 0.45
+[parca.rotor4]
+mesh = "ROTOR04"
+kemik = "ROTOR04"
+eski = "ROTOR04"
+eski_klasor = "abd"
+kaydir = [-1.0, 0.8, -1.0]
+olcek = 0.45
+[parca.zirh]
+mesh = "DRNARMR01"
+eski = "DRNARMR01"
+eski_klasor = "abd"
+kaydir = [0.0, 0.0, 0.3]
+[[takim]]
+parca = "govde"
+yon = "z"
+tek = true
+kutu = [-0.83, 0.77, -0.67, 0.33]
+[renk]
+rgb = [64, 68, 71]
+boya = "hepsi"
+karsitlik = 16.0
+[canlandirma]
+duz = true
+kare = 9
+[canlandirma.kemik]
+ROTOR01 = ["Z", 0, -360]
+ROTOR02 = ["Z", 0, 360]
+ROTOR03 = ["Z", 0, -360]
+ROTOR04 = ["Z", 0, 360]

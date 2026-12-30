@@ -24,6 +24,7 @@ YARICAP = {'GLAInfantryRebel': 10, 'GLAInfantryTunnelDefender': 10, 'AmericaVehi
 
 def zaman_cizelgesi(betikler, son=40000):
     """ScriptEngine: %150 hızda kare başına 1 ya da 2 (ort. 1,5) 30 Hz adımı; sayaç < 1 olunca dolar."""
+    betikler = __import__('mapfmt').zorlukta(betikler)
     sayac, bayrak, dolu, olay = {}, set(), set(), []
     durum = {b['name']: dict(aktif=bool(b['active']), deger=0) for b in betikler}; phase = 0
     for f in range(son):

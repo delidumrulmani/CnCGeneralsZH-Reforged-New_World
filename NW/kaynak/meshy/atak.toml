@@ -1,0 +1,68 @@
+# T129 ATAK; Türkiye (NWAtak)
+ad = "NWAtak"
+glb = "atak_t25.glb"
+kip = "ada"
+portre = "ordu"
+taban = -40
+enkaz_var = false
+[yerlesim]
+donus = 180
+olcek = [47.569, 41.861, 47.569]
+kaydir = [-1.612, 0.000, 7.096]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.006
+[kemik]
+PROPELLER01 = [2.70, 0.00, 13.90]
+PROPELLER02 = [-21.60, -0.70, 9.60]
+TURRET = [15.80, 0.00, 2.80]
+MUZZLE01 = [20.20, 0.00, 2.10, "TURRET"]
+TURRETFX01 = [20.20, 0.00, 2.10, "TURRET"]
+WEAPONA01 = [3.50, 6.00, 5.23]
+WEAPONA02 = [3.50, -6.00, 5.23]
+WEAPONA03 = [3.50, 6.00, 5.23]
+WEAPONA04 = [3.50, -6.00, 5.23]
+SMOKE01 = [-3.00, 0.00, 9.72]
+SMOKE02 = [-4.80, 1.28, 8.61]
+SMOKE03 = [-12.00, 0.00, 6.79]
+FLARE01 = [-10.00, 1.20, 6.40]
+FLARE02 = [-10.00, -1.20, 6.40]
+[parca.govde]
+[parca.taret]
+mesh = "TURRET"
+kemik = "TURRET"
+taban = -60
+kutu = [[15.847, 15.887, -0.092, -0.052, 2.484, 2.524], [17.647, 17.687, -0.184, -0.144, 2.140, 2.180], [17.484, 17.524, -0.245, -0.205, 2.094, 2.134], [19.191, 19.231, -0.184, -0.144, 2.175, 2.215], [18.413, 18.453, -0.184, -0.144, 2.152, 2.192]]
+[parca.rotor1]
+mesh = "PROPELLER01"
+kemik = "PROPELLER01"
+eski = "PROPELLER01"
+eski_klasor = "ordu"
+kaydir = [1.7, 0.0, -1.7]
+uzakta = true
+[parca.rotor2]
+mesh = "PROPELLER02"
+kemik = "PROPELLER02"
+eski = "PROPELLER02"
+eski_klasor = "ordu"
+kaydir = [0.4, 0.4, -3.8]
+uzakta = true
+[parca.ek]
+mesh = "FUZELER"
+eski = "FUZELER"
+eski_klasor = "ordu"
+kaydir = [0.38, 0.0, -0.48]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-7.40, -4.40, 4.00, 5.40]
+[renk]
+rgb = [87, 94, 65]
+boya = "hepsi"
+karsitlik = 22.0
+[canlandirma]
+duz = true
+kare = 60
+[canlandirma.kemik]
+PROPELLER01 = ["Z", 0, 1440]
+PROPELLER02 = ["Y", 0, 2160]

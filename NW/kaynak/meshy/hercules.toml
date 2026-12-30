@@ -1,0 +1,58 @@
+# Hercules (AmericaVehicleHercules ve üç general)
+ad = "NWHercules"
+glb = "hercules_t25.glb"
+kip = "ada"
+portre = "abd1"
+[yerlesim]
+donus = 180
+olcek = [34.0, 34.0, 34.0]
+kaydir = [0.0, 0.0, 6.6]
+[butce]
+uzak_en = 355
+uzak = 0.42
+uzak_ekran = 0.005
+[kemik]
+DIREK = [-13.0, 0.0, 11.0]
+HALAT = [12.4, 0.0, 11.3, "DIREK"]
+BICAK = [11.9, 0.0, 4.0]
+KAYNAK01 = [17.0, 3.0, 5.0]
+KAYNAK02 = [15.0, -4.0, 6.0]
+SMOKE01 = [-9.0, 1.5, 9.0]
+SMOKE02 = [6.0, 1.0, 11.5]
+SMOKE03 = [-3.0, -1.5, 11.5]
+MUZZLE01 = [17.0, 0.0, 4.0]
+[canlandirma]                          # 0. kare: yolda (vinç yatık, bıçak yukarıda); son kare: onarımda
+kare = 60
+kemik = { DIREK = ["Y", 0, -42], HALAT = ["Y", 0, 42], BICAK = ["Y", -32, 0] }
+[parca.govde]
+[parca.direk]
+mesh = "DIREK"
+kemik = "DIREK"
+taban = -60
+kutu = [[-11, 13.5, -1.5, 1.5, 10.55, 13]]
+[parca.halat]
+mesh = "HALAT"
+kemik = "HALAT"
+taban = -60
+kutu = [[11.5, 13.3, -0.5, 0.5, 9.4, 11.0]]
+[parca.bicak]
+mesh = "BICAK"
+kemik = "BICAK"
+taban = -60
+kutu = [[14, 17, -8, 8, 0, 6], [12.05, 13.4, -3, 3, 1.5, 4.7]]
+[palet]
+sil = [-20, 20, 5.0, 8.0, -1, 4.4]
+en = [1.95, 2.6]
+kalin = 0.42
+boy = 15.0
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [-6.0, -2.6, 4.7, 6.2]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-2.4, 0.2, 2.2, 4.4]
+[renk]
+rgb = [133, 121, 93]                   # ABD kara araçları: eski NWPaladin, NWAvenger, NWHercules
+karsitlik = 24.0

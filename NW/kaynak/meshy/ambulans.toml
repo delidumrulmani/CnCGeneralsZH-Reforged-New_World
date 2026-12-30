@@ -1,0 +1,60 @@
+# Sahra Ambulansı; Türkiye (NWAmbulans)
+ad = "NWAmbulans"
+glb = "ambulans_t25.glb"
+kip = "ada"
+portre = "ordu"
+[yerlesim]
+donus = 180
+olcek = [29.179, 27.029, 27.029]
+kaydir = [0.643, 0.000, 7.186]
+[butce]
+uzak = 0.5
+uzak_ekran = 0.005
+[kemik]
+TURRET = [-2.00, 0.00, 13.79]
+MUZZLE01 = [1.90, 0.00, 15.29, "TURRET"]
+TIRE01 = [8.94, 5.35, 2.73]
+TIRE02 = [8.94, -5.35, 2.74]
+TIRE03 = [-7.37, 5.35, 2.75]
+TIRE04 = [-7.37, -5.36, 2.74]
+SMOKE01 = [8.00, 0.00, 12.91]
+SMOKE02 = [-6.00, 0.00, 14.00]
+SMOKE03 = [2.00, 2.00, 13.99]
+[parca.govde]
+[parca.t1]
+mesh = "TIRE01"
+kemik = "TIRE01"
+taban = -60
+kutu = [[8.922, 8.962, 5.332, 5.372, 2.712, 2.752], [8.950, 8.990, 5.252, 5.292, 2.712, 2.752]]
+[parca.t2]
+mesh = "TIRE02"
+kemik = "TIRE02"
+taban = -60
+kopya = "t1"
+kutu = [[8.922, 8.962, -5.372, -5.332, 2.718, 2.758], [8.986, 9.026, -5.319, -5.279, 2.712, 2.752]]
+[parca.t3]
+mesh = "TIRE03"
+kemik = "TIRE03"
+taban = -60
+kopya = "t1"
+kutu = [[-7.391, -7.351, 5.332, 5.372, 2.725, 2.765], [-7.420, -7.380, 5.279, 5.319, 2.725, 2.765]]
+[parca.t4]
+mesh = "TIRE04"
+kemik = "TIRE04"
+taban = -60
+kopya = "t1"
+kutu = [[-7.391, -7.351, -5.378, -5.338, 2.719, 2.759], [-7.363, -7.323, -5.319, -5.279, 2.712, 2.752]]
+[parca.kule]
+mesh = "TURRET"
+kemik = "TURRET"
+eski = "TURRET"
+eski_klasor = "ordu"
+kaydir = [0.0, 0.0, 0.69]
+[[takim]]
+parca = "govde"
+yon = "y"
+kutu = [0.80, 3.40, 5.00, 6.60]
+[renk]
+rgb = [186, 187, 179]
+boya = "hepsi"
+karsitlik = 24.0

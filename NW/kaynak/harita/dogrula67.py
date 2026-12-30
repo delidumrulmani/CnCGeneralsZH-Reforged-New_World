@@ -8,6 +8,7 @@ dekor.EK_OLCU.update(AmericaPatriotBattery=(12, 12), AmericaFireBase=(26, 26))
 KIY = [lambda a, b: a < b, lambda a, b: a <= b, lambda a, b: a == b, lambda a, b: a >= b, lambda a, b: a > b, lambda a, b: a != b]
 def benzet(betikler, wp, alanlar, son=60000, olenler=(), yikim=None, insaat=(0, 0)):
     """Betik motorunun kaba benzetimi. insaat: [ilk, son) kareleri arasında yarım yapı var. olenler: {kare: ad}; yikim: {kare: tepe wp adı} (Patriot kaybı)"""
+    betikler = __import__('mapfmt').zorlukta(betikler)
     say, zam, bay, dolu, olu, pat, olay, para = {}, set(), set(), set(), set(), set(), [], 0; faz = 0; canli = set()
     durum = {b['name']: [bool(b['active']), 0] for b in betikler}; olenler = dict(olenler); yikim = dict(yikim or {}); var = {'SiloMilo': 0}
     ic = lambda al: sum(1 for w in pat if al[0] <= wp[w][0] <= al[1] and al[2] <= wp[w][1] <= al[3])

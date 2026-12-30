@@ -1,0 +1,49 @@
+# Bayraktar Kızılelma; Türkiye (NWKizilelma)
+ad = "NWKizilelma"
+glb = "kizilelma_t25.glb"
+kip = "ada"
+portre = "yerli"
+taban = -30
+enkaz_var = true
+[yerlesim]
+donus = 180
+olcek = [38.315, 31.731, 38.315]
+kaydir = [1.087, 0.000, 7.128]
+[butce]
+uzak = 0.42
+uzak_ekran = 0.007
+[kemik]
+WEAPONA01 = [1.00, 1.10, 3.69]
+WEAPONA02 = [1.00, -1.10, 3.69]
+WEAPONA03 = [-4.60, 1.10, 3.68]
+WEAPONA04 = [-4.60, -1.10, 3.67]
+ENGINE01 = [-17.00, 0.00, 5.72]
+BURNERFX01 = [-17.00, 0.00, 5.72]
+WINGTIP01 = [-7.64, 12.00, 5.81]
+WINGTIP02 = [-8.46, -12.00, 5.73]
+SMOKE01 = [-8.00, 0.00, 8.35]
+SMOKE02 = [0.00, 1.40, 7.82]
+SMOKE03 = [-12.00, -0.80, 7.84]
+FLARE01 = [-13.00, 0.00, 3.90]
+FLARE02 = [-13.00, 1.50, 4.60]
+FLARE03 = [-13.00, -1.50, 4.60]
+[parca.govde]
+[parca.takimi]
+mesh = "LANDINGGEAR"
+eski = "LANDINGGEAR"
+eski_klasor = "yerli"
+kaydir = [0.0, 0.0, 0.0]
+[parca.alev1]
+mesh = "BURNERFX01"
+kemik = "BURNERFX01"
+eski = "BURNERFX01"
+eski_klasor = "yerli"
+kaydir = [-0.4, 0.0, 0.52]
+[[takim]]
+parca = "govde"
+yon = "z"
+kutu = [-7.15, -4.55, 4.00, 5.80]
+[renk]
+rgb = [95, 101, 109]
+boya = "hepsi"
+karsitlik = 20.0

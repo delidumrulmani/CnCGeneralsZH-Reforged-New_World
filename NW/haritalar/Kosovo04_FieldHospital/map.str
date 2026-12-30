@@ -78,6 +78,10 @@ MAP:NW_K04_Hedef
 "Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 15 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın."
 END
 
+MAP:NW_K04_HedefOrta
+"Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 10 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın."
+END
+
 MAP:NW_K04_Yakit
 "Jeneratör yakıtı:"
 END

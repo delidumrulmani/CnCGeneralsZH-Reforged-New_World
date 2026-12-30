@@ -11,6 +11,7 @@ NW_K01_BrifingYanit1
 NW_K01_BrifingYanit2
 NW_K01_Dalga1
 NW_K01_Hedef
+NW_K01_HedefOrta
 NW_K01_Mehmet1
 NW_K01_Mehmet2
 NW_K01_Mehmet3
@@ -29,6 +30,7 @@ NW_K02_Drita2
 NW_K02_Drita3
 NW_K02_Elena1
 NW_K02_Hedef
+NW_K02_HedefOrta
 NW_K02_Mehmet1
 NW_K02_Mehmet2
 NW_K02_Selim1
@@ -65,6 +67,7 @@ NW_K04_Brifing2
 NW_K04_Brifing3
 NW_K04_DepoAlindi
 NW_K04_Hedef
+NW_K04_HedefOrta
 NW_K04_Mehmet1
 NW_K04_Selim1
 NW_K04_SonDalga
@@ -90,6 +93,7 @@ NW_K06_Ahmet1
 NW_K06_Brifing1
 NW_K06_Brifing2
 NW_K06_Hedef
+NW_K06_HedefOrta
 NW_K06_IlkTepe
 NW_K06_Kalkan
 NW_K06_Kara

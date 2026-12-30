@@ -24,6 +24,7 @@ Kosova 1–7 haritaları (`.map`, önizleme `.tga`, `map.ini`, `map.str`) burada
 ## 2. oynayış turu (kalıcı kurallar)
 - Söz aralığı = ses süresi (`ses_sure.py`) + 0,5 gerçek sn. Ara sahnede 1 oyun sn = 1 gerçek sn, oyunda 2/3 (`nwharita.yazi_araligi`). Yeni ses kaydından sonra `ses_sure.py`'ye satır eklenir.
 - Yazı hızı ve sayaç yeri `paket.ps1` ile gelir (`Language.ini`, `InGameUI.ini`); `map.ini` bu blokları kabul etmez.
-- 15 dalga: `onbes(kalıp)`; ara `ARA = 135` oyun sn (ekranda 1:30). Görev 5'te uygulanmaz.
+- Zor 15 dalga (`onbes(kalıp)`), kolay ve orta 10 dalga (`orta_dalga`); ara `ARA = 60` oyun sn (ekranda 1:00). Görev 5'te uygulanmaz.
+- Denetim zorluğu: `NW_ZORLUK=easy|normal|hard` (varsayılan hard).
 - Açılışta harita açılmaz: `brifing_basla` yalnız kendi birliğinin çevresini açar, içinde hedef varsa üretim durur.
 - Tek başına `DISPLAY_TEXT` kullanılmaz: `duyuru()`. Karlı modeli olmayan yapı: `KARSIZ`.

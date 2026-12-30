@@ -48,6 +48,7 @@ K04 = [
  ('MAP:NW_K04_Ahmet1', 'Albay Ahmet (telsiz): Hem savunma hem enerji. İkisini birden yürüt Mehmet.'),           # P03_L01
  ('MAP:NW_K04_Selim1', "Astsubay Selim: İki boş Humvee var yüzbaşım. Ranger'lar binsin."),  # (y)
  ('MAP:NW_K04_Hedef', 'Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 15 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın.'),  # (y)
+ ('MAP:NW_K04_HedefOrta', 'Görev: 4 yakıt deposuna ulaş, 2 roket bataryasını yok et ve 10 dalgayı püskürt. Hastane ayakta, jeneratör çalışır kalsın.'),  # (y)
  ('MAP:NW_K04_Yakit', 'Jeneratör yakıtı:'), ('MAP:NW_K04_Sayac', 'Sonraki dalga (Boşluk: hemen gönder):'),
  ('MAP:NW_K04_DepoAlindi', 'Yakıt alındı: jeneratöre +30.'),                                                    # (y)
  ('MAP:NW_K04_BataryaSustu', 'Bir roket bataryası susturuldu.'),                                                # (y)

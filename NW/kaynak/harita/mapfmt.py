@@ -204,3 +204,7 @@ def write_map(m):
         else: w.raw(d)
         w.close()
     return w.finish()
+
+def zorlukta(betikler, z=None):
+    """Yalnız verilen zorlukta (easy, normal, hard) çalışan betikler; verilmezse NW_ZORLUK ortam değişkeni, o da yoksa zor."""
+    import os; z = z or os.environ.get('NW_ZORLUK', 'hard'); return [b for b in betikler if b[z]]
